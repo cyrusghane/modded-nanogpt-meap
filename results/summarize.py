@@ -13,6 +13,7 @@ import json
 import math
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(HERE, "runs")
@@ -210,44 +211,66 @@ def lookup():
     return rows
 
 
-def main():
-    rate = exchange_rate()
+def build():
+    """Every number, as one nested dict."""
+    runs = copy_runs()
+    gains = [r["gain_millinats"] for r in runs]
+    return {"exchange_rate": exchange_rate(), "masking": masking(),
+            "copy": {"runs": runs, "mean_gain_millinats": mean(gains), "sd_gain_millinats": sd(gains),
+                     "shorter_run_test": shorter_run_test(runs)},
+            "copy_table": copy_table(), "lookup": lookup()}
+
+
+def tidy(obj, digits=9):
+    """Round every float, so the JSON is byte-identical on any machine (math libraries differ in the last bits)."""
+    if isinstance(obj, float):
+        return round(obj, digits)
+    if isinstance(obj, dict):
+        return {k: tidy(v, digits) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [tidy(v, digits) for v in obj]
+    return obj
+
+
+def dumps(summary):
+    return json.dumps(tidy(summary), indent=1) + "\n"
+
+
+def report(s):
+    rate, m, look, t = s["exchange_rate"], s["masking"], s["lookup"], s["copy_table"]
+    runs, cut = s["copy"]["runs"], s["copy"]["shorter_run_test"]
     per_step = rate["millinats_per_step"]
     print("What a step is worth (upstream record logs, same stack)")
     print("  1,375 steps: %.5f (n=%d)   1,390 steps: %.5f (n=%d)" % (rate["mean_1375"], rate["n_1375"], rate["mean_1390"], rate["n_1390"]))
     print("  %.3f millinats per step, so 1 millinat is worth %.1f steps" % (per_step, rate["steps_per_millinat"]))
 
-    m = masking()
     print("\nMasking the input, 15% fading to 0% (same-seed pairs, 1xH100, 1,285 steps)")
     for p in m["pairs"]:
         print("  seed %d: %.4f -> %.4f   %+.1f millinats" % (p["seed"], p["baseline"], p["masked"], p["gain_millinats"]))
     print("  mean %+.2f (sd %.2f), about %.1f training steps lost" % (m["mean_gain_millinats"], m["sd_gain_millinats"], -m["mean_gain_millinats"] / per_step))
     print("  gap over training (masked minus baseline, mean of 3 seeds):")
-    print("   " + "   ".join("step %d: %.1f" % (s, g) for s, g in m["mean_gap_by_step"]))
+    print("   " + "   ".join("step %d: %.1f" % (st, g) for st, g in m["mean_gap_by_step"]))
 
     print("\nRun-to-run noise (the same code and seed, run twice)")
     for r in m["replicates"]:
         print("  seed %d: %.4f vs %.4f   differ by %.1f millinats" % (r["seed"], r["first"], r["second"], r["diff_millinats"]))
     print("  single-run sd %.2f, so a difference between two runs has sd %.2f" % (m["single_run_sd_millinats"], m["paired_difference_sd_millinats"]))
 
-    runs = copy_runs()
-    gains = [r["gain_millinats"] for r in runs]
     print("\nCopying within a document (scored on the same weights as its baseline)")
     for r in runs:
         print("  seed %d, %d GPU%s, %d steps: %.6f -> %.6f   %+.2f millinats   fit %d ms (%.1f steps)" % (
             r["seed"], r["gpus"], "s" if r["gpus"] > 1 else "", r["steps"], r["model_alone"], r["with_copy"], r["gain_millinats"], r["fit_ms"], r["fit_cost_steps"]))
+    gains = [r["gain_millinats"] for r in runs]
     one = next(r for r in runs if r["tag"] == "baseline_p0.0-0.0_seed4_copymix")
-    print("  mean %+.3f (sd %.3f, n=%d), range %.2f to %.2f" % (mean(gains), sd(gains), len(gains), min(gains), max(gains)))
+    print("  mean %+.3f (sd %.3f, n=%d), range %.2f to %.2f" % (s["copy"]["mean_gain_millinats"], s["copy"]["sd_gain_millinats"], len(gains), min(gains), max(gains)))
     print("  worth %.1f steps, minus %.1f to fit the weights on the clock: about %.0f steps net" % (
         one["gain_millinats"] / per_step, one["fit_cost_steps"], one["gain_millinats"] / per_step - one["fit_cost_steps"]))
 
-    cut = shorter_run_test(runs)
     print("\nStopping 15 steps early (1,275 steps, n=%d, one-sided t-test against %.2f)" % (cut["n"], TARGET))
     for key, label in (("with_copy", "with copying"), ("model_alone", "model alone ")):
         c = cut[key]
         print("  %s: %.5f (sd %.5f)   p = %.2g   %s" % (label, c["mean"], c["sd"], c["p_one_sided"], "clears it" if c["p_one_sided"] < 0.01 else "does not"))
 
-    t = copy_table()
     print("\nWhere the copy gain comes from (one run, %s tokens)" % format(t["tokens"], ","))
     for d in t["by_distance"]:
         print("  %-18s %5.1f%% of tokens   %5.1f%% of the gain" % (d["where"], d["token_share_pct"], d["gain_share_pct"]))
@@ -256,18 +279,29 @@ def main():
     for r in t["by_repeat_length"]:
         print("  %6d   %14.3f   %18.3f   %20.3f   %18s" % (r["len"], r["in_view_model"], r["out_of_view_model"], r["out_of_view_copy"], format(r["n_out_of_view"], ",")))
 
-    look = lookup()
     print("\nLooking up training text (offline estimate, on top of the copy gain)")
     for r in look:
         print("  %d shard%s: %+.3f millinats   %.1f%% of positions matched" % (r["shards"], "" if r["shards"] == 1 else "s", r["gain_millinats"], r["positions_matched_pct"]))
 
-    summary = {"exchange_rate": rate, "masking": m, "copy": {"runs": runs, "mean_gain_millinats": mean(gains),
-               "sd_gain_millinats": sd(gains), "shorter_run_test": cut}, "copy_table": t, "lookup": look}
-    with open(os.path.join(HERE, "summary.json"), "w") as f:
-        json.dump(summary, f, indent=1)
-        f.write("\n")
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    summary = build()
+    text = dumps(summary)
+    path = os.path.join(HERE, "summary.json")
+    if "--check" in argv:
+        current = open(path).read() if os.path.exists(path) else ""
+        if current != text:
+            print("results/summary.json is out of date: run python3 results/summarize.py")
+            return 1
+        print("results/summary.json matches the logs")
+        return 0
+    report(summary)
+    with open(path, "w") as f:
+        f.write(text)
     print("\nwrote results/summary.json")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
