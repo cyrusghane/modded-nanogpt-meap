@@ -1,0 +1,8 @@
+commit:  92375137671b69bacf4a9de13b62e8318f049652
+dirty:   0 tracked change(s) to train_gpt.py
+arm:     baseline
+p:       0.0 -> 0.0
+seed:    2 (init and mask)
+steps:   default
+rep:     1
+gpus:    1
