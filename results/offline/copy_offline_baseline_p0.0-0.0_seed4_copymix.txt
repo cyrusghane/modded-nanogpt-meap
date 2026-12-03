@@ -1,0 +1,14 @@
+baseline_p0.0-0.0_seed4_copymix: base 3.279048, shipped design rescored offline: mix 3.275974 gain 0.003074; max |lam - the run's lam| = 0.00e+00
+design                                                     buckets  train, cross-fit  validation    oracle
+shipped: length x distance (768, 2560)                          31          0.002137    0.003074  0.003123
+length only (the memo's definition)                             11          0.001625    0.002384  0.002416
+distance only                                                    4          0.001600    0.002155  0.002178
++ edge at the trained long window: (768, 1664, 2560)            41          0.002129    0.003077  0.003129
++ edge at the paired heads' reach: (384, 768, 1664, 2560)       51          0.002128    0.003079  0.003135
++ far edge: (768, 1664, 2560, 5120)                             51          0.002023    0.003039  0.003132
+shipped + previous occurrence agrees                            91          0.002328    0.003303  0.003407
+(768, 1664, 2560) + previous occurrence agrees                 121          0.002309    0.003298  0.003415
+shipped, prior_miss 1                                           31          0.002148    0.003091  0.003123
+shipped, prior_miss 20                                          31          0.002089    0.003009  0.003121
+shipped, lam_max 0.995                                          31          0.002137    0.003074  0.003123
+shipped, weights fitted on half the fit tokens                  31                      0.003021

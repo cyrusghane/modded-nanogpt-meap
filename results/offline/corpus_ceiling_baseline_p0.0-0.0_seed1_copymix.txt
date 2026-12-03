@@ -1,0 +1,43 @@
+baseline_p0.0-0.0_seed1_copymix: model alone 3.276373; a match needs 8 tokens, the 4 most recent occurrences are tried, lengths are capped at 64
+
+source (a corpus row sits on the two above it)  coverage  hit rate        gain    oracle   val loss
+document-local matcher, as shipped                 57.7%     20.6%    0.003069  0.003117   3.273305
++ the stream's own past, across documents           1.2%     75.2%    0.000244  0.000982   3.273061
++ corpus of 1 train shard                           1.5%     67.2%    0.008862  0.008905   3.264199
++ corpus of 2 train shards                          2.0%     66.3%    0.013160  0.013210   3.259901
++ corpus of 3 train shards                          2.4%     66.1%    0.016950  0.016997   3.256111
++ corpus of 4 train shards                          2.7%     66.2%    0.020266  0.020303   3.252795
++ corpus of 6 train shards                          3.3%     67.0%    0.029162  0.029206   3.243899
++ corpus of 8 train shards                          3.7%     67.3%    0.035405  0.035442   3.237656
+
+the corpus lookup's gain by what it is stacked on (weights fitted on train tokens):
+shards       model alone    after document-local   after document-local + own past
+1               0.008857                0.008919                          0.008862
+2               0.013163                0.013234                          0.013160
+3               0.016922                0.017030                          0.016950
+4               0.020224                0.020355                          0.020266
+6               0.029129                0.029290                          0.029162
+8               0.035357                0.035546                          0.035405
+
+straight-line fit of gain against log2(shards); a run like record #92 reads 329M tokens, PR 367 looks up all 103 shards:
+stacked on                          per doubling at a run's size     at 103 shards
+model alone                             0.008766        0.020800          0.064363
+document-local                          0.008810        0.020921          0.064706
+document-local + own past               0.008782        0.020825          0.064469
+(the last column extrapolates far past the data: read it as an order of magnitude)
+
+share of validation positions with a match in each shard on its own (shard 1 is the one after the validation shard):
+  1: 1.50%  2: 1.44%  3: 1.46%  4: 1.44%  5: 1.44%  6: 1.57%  7: 1.45%  8: 1.56%
+
+by match length, corpus of 8 shards, stacked on document-local + own past:
+length           share  hit rate   loss before    loss after
+8-11             1.93%     45.2%        2.6953        2.4291
+12-15            0.40%     79.7%        2.2895        1.1426
+16-23            0.39%     88.7%        2.2258        0.7372
+24-31            0.21%     93.3%        2.1824        0.4854
+32-47            0.23%     95.9%        2.1139        0.3214
+48-63            0.13%     97.5%        2.1595        0.2077
+64+              0.43%     98.9%        2.3931        0.1140
+
+the stream's own past on the bare model (no document-local stage): gain 0.001884
+[133s]
