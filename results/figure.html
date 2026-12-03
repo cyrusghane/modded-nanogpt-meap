@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Masking vs. copying for nanoGPT speedups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>
+/* Layout: one paper-style figure. EB Garamond (the face of cyrusghane.com) for every word and number,
+   a monospace for tokens. Each row of the plot is labelled by a small token schematic of the change it
+   measures, then a lollipop from zero shows what that change did to the loss. */
+:root {
+  --surface: #ffffff;
+  --plane: #f4f2ed;
+  --ink: #262320;
+  --ink2: #6b6865;
+  --grid: #cdc9c3;
+  --rule: rgba(38, 35, 32, 0.3);
+  --neutral: #f4f2ed;
+  --chip-line: rgba(38, 35, 32, 0.4);
+  --better: #257de0;
+  --better-ink: #1b64be;
+  --worse: #ec4647;
+  --worse-ink: #c93334;
+  --better-soft: color-mix(in srgb, var(--better) 14%, var(--surface));
+  --worse-soft: color-mix(in srgb, var(--worse) 13%, var(--surface));
+  --on-accent: #ffffff;
+  --tip-bg: #262320;
+  --tip-ink: #ffffff;
+  --tip-ink2: #c2beb8;
+  --serif: "EB Garamond", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #191919;
+    --plane: #262524;
+    --ink: #efece6;
+    --ink2: #a5a19b;
+    --grid: #403e3b;
+    --rule: rgba(255, 250, 240, 0.28);
+    --neutral: #242322;
+    --chip-line: rgba(255, 250, 240, 0.36);
+    --better: #338ced;
+    --better-ink: #7db5f3;
+    --worse: #eb6263;
+    --worse-ink: #f19192;
+    --tip-bg: #f1eee8;
+    --tip-ink: #191919;
+    --tip-ink2: #5f5b56;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #191919;
+  --plane: #262524;
+  --ink: #efece6;
+  --ink2: #a5a19b;
+  --grid: #403e3b;
+  --rule: rgba(255, 250, 240, 0.28);
+  --neutral: #242322;
+  --chip-line: rgba(255, 250, 240, 0.36);
+  --better: #338ced;
+  --better-ink: #7db5f3;
+  --worse: #eb6263;
+  --worse-ink: #f19192;
+  --tip-bg: #f1eee8;
+  --tip-ink: #191919;
+  --tip-ink2: #5f5b56;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-block: 52px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.fig { margin: 0; }
+
+.eyebrow { margin: 0 0 10px; color: var(--ink2); font-size: 16px; }
+h1 {
+  margin: 0;
+  font-size: clamp(29px, 4.2vw, 41px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.deck { margin: 14px 0 0; max-width: 39em; font-size: 19px; line-height: 1.48; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 34px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink2);
+  font-size: 15.5px;
+}
+.legend li { display: inline-flex; align-items: center; gap: 7px; }
+.sw { width: 14px; height: 14px; flex: none; }
+.sw.pair { width: 25px; }
+.sw-worse { fill: color-mix(in srgb, var(--worse) 82%, var(--surface)); stroke: var(--worse-ink); stroke-width: 1.25; }
+.sw-better { fill: color-mix(in srgb, var(--better) 82%, var(--surface)); stroke: var(--better-ink); stroke-width: 1.25; }
+.sw-est { fill: var(--surface); stroke: var(--better); stroke-width: 1.75; }
+
+.seg { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--rule); border-radius: 7px; }
+.seg button {
+  padding: 2px 12px 3px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink2);
+  font: 500 15px/1.35 var(--serif);
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--plane); color: var(--ink); }
+.seg button:focus-visible { outline: 2px solid var(--better); outline-offset: 1px; }
+
+.plot { margin-top: 8px; }
+.plot svg { display: block; max-width: 100%; touch-action: pan-y; }
+.band { fill: var(--neutral); }
+.grid { stroke: var(--grid); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0.01 6; }
+.zero { stroke: var(--ink); stroke-opacity: 0.45; stroke-width: 1; shape-rendering: crispEdges; }
+.axisline { stroke: var(--ink); stroke-width: 1; shape-rendering: crispEdges; }
+.plot text { font-variant-numeric: lining-nums tabular-nums; }
+.t-row { font: 600 17.5px/1 var(--serif); fill: var(--ink); }
+.t-lab { font: italic 400 14px/1 var(--serif); fill: var(--ink2); }
+.t-sub { font: italic 400 14.5px/1 var(--serif); }
+.t-sub.worse { fill: var(--worse-ink); }
+.t-sub.better { fill: var(--better-ink); }
+.t-dir { font: 600 15px/1 var(--serif); fill: var(--ink); }
+.t-dir .arr { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 400; font-size: 12px; }
+.t-tick { font: 400 14.5px/1 var(--serif); fill: var(--ink2); }
+.t-axis { font: 500 15px/1 var(--serif); fill: var(--ink); }
+.t-note { font: 400 14.5px/1 var(--serif); fill: var(--ink2); }
+.t-note.it { font-style: italic; }
+.v-num { font: 600 22px/1 var(--serif); }
+.v-num.worse { fill: var(--worse-ink); }
+.v-num.better { fill: var(--better-ink); }
+.v-q { font: italic 400 16px/1 var(--serif); fill: var(--ink); }
+.mid { text-anchor: middle; }
+.end { text-anchor: end; }
+/* A surface-coloured halo lets labels sit on the dotted grid without being struck through. */
+.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.row { transition: opacity 0.15s ease; }
+svg.dim .row:not(.is-on) { opacity: 0.26; }
+
+.chip { fill: var(--surface); stroke: var(--chip-line); stroke-width: 1; }
+.chip.hide { fill: var(--worse-soft); stroke: var(--worse); }
+.chip-bar { fill: var(--worse); opacity: 0.8; }
+.chip.span { fill: var(--better-soft); stroke: color-mix(in srgb, var(--better) 55%, var(--surface)); }
+.chip.src { fill: var(--better); stroke: var(--better-ink); }
+.chip.tgt { fill: var(--surface); stroke: var(--better); stroke-dasharray: 3 2.5; }
+.chip-t { font: 400 11px/1 var(--mono); fill: var(--ink); }
+.chip-t.src { fill: var(--on-accent); font-weight: 500; }
+.chip-t.tgt { fill: var(--better-ink); }
+.flow { fill: none; stroke: var(--better); stroke-width: 1.5; }
+.flow-head { fill: var(--better); }
+
+.stem { fill: none; stroke-width: 2; stroke-linecap: round; stroke-opacity: 0.55; }
+.stem.worse { stroke: var(--worse); }
+.stem.better { stroke: var(--better); }
+.stem.far { stroke-dasharray: 0.5 5.5; }
+.dot { stroke-width: 1.25; outline: none; }
+.dot.worse { fill: color-mix(in srgb, var(--worse) 82%, var(--surface)); stroke: var(--worse-ink); }
+.dot.better { fill: color-mix(in srgb, var(--better) 82%, var(--surface)); stroke: var(--better-ink); }
+.dot.est { fill: var(--surface); stroke: var(--better); stroke-width: 1.75; }
+.dot.est.far { stroke-opacity: 0.6; }
+.dot.is-hot, .dot:focus-visible { stroke: var(--ink); stroke-width: 2.25; stroke-opacity: 1; }
+
+.tablewrap { margin-top: 16px; overflow-x: auto; }
+table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 16px; font-variant-numeric: lining-nums tabular-nums; }
+th {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--ink);
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+td { padding: 5px 10px; border-bottom: 1px solid color-mix(in srgb, var(--grid) 60%, var(--surface)); white-space: nowrap; }
+th.num, td.num { text-align: right; }
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 26px 40px;
+  margin-top: 30px;
+}
+.note { min-width: 0; padding-top: 14px; border-top: 1px solid var(--rule); transition: border-color 0.15s ease; }
+.note.is-on { border-top-color: var(--ink); }
+.note h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.key { box-sizing: border-box; width: 10px; height: 10px; flex: none; border-radius: 50%; }
+.key.worse { background: color-mix(in srgb, var(--worse) 82%, var(--surface)); border: 1.25px solid var(--worse-ink); }
+.key.better { background: color-mix(in srgb, var(--better) 82%, var(--surface)); border: 1.25px solid var(--better-ink); }
+.key.est { border: 1.75px solid var(--better); }
+.note p { margin: 0; font-size: 17px; line-height: 1.46; }
+.note .ev { margin-top: 7px; color: var(--ink2); font-size: 15.5px; font-style: italic; }
+
+figcaption { margin-top: 30px; max-width: 46em; color: var(--ink2); font-size: 16px; line-height: 1.45; }
+figcaption b { color: var(--ink); font-weight: 600; }
+figcaption p { margin: 0; }
+figcaption p + p { margin-top: 5px; }
+
+.tip {
+  position: fixed;
+  z-index: 20;
+  max-width: 290px;
+  padding: 8px 12px 10px;
+  border-radius: 7px;
+  background: var(--tip-bg);
+  color: var(--tip-ink);
+  font-size: 15px;
+  line-height: 1.35;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+.tip b { display: block; font-size: 16.5px; font-weight: 600; }
+.tip .l { color: var(--tip-ink2); font-style: italic; }
+.tip .kv { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 14px; margin-top: 5px; }
+.tip .kv .n { font: 400 12px/1.7 var(--mono); }
+
+/* Second figure: why copying works. A line chart beside a small table of bars. */
+.fig2 { margin-top: 64px; padding-top: 46px; border-top: 1px solid var(--rule); }
+.fig2 h2.title {
+  margin: 0;
+  font-size: clamp(25px, 3.4vw, 33px);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 30px 48px;
+  align-items: start;
+  margin-top: 32px;
+}
+.split > * { min-width: 0; }
+.split .toolbar { margin-top: 0; }
+@media (max-width: 800px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+.lk { width: 26px; height: 14px; flex: none; }
+.lk line { stroke-width: 2.25; stroke-linecap: round; }
+.lk-in line { stroke: var(--ink2); stroke-width: 1.75; }
+.lk-in circle { fill: var(--ink2); }
+.lk-out line { stroke: var(--ink); }
+.lk-out circle { fill: var(--ink); }
+.lk-mix line { stroke: var(--better); }
+.lk-mix circle { fill: var(--better); }
+.hgrid { stroke: var(--grid); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 0.01 6; }
+.wedge { fill: var(--better); opacity: 0.1; }
+.cross { stroke: var(--ink); stroke-opacity: 0.35; stroke-width: 1; shape-rendering: crispEdges; }
+.ser { transition: opacity 0.15s ease; }
+.ser-line { fill: none; stroke-width: 2.25; stroke-linejoin: round; stroke-linecap: round; }
+.ser-dot { stroke: var(--surface); stroke-width: 1.5; }
+.ser.in .ser-line { stroke: var(--ink2); stroke-width: 1.75; }
+.ser.in .ser-dot { fill: var(--ink2); }
+.ser.out .ser-line { stroke: var(--ink); }
+.ser.out .ser-dot { fill: var(--ink); }
+.ser.mix .ser-line { stroke: var(--better); }
+.ser.mix .ser-dot { fill: var(--better); }
+.end-lab { font: 600 15px/1 var(--serif); }
+.end-lab.in { fill: var(--ink2); font-weight: 500; }
+.end-lab.out { fill: var(--ink); }
+.end-lab.mix { fill: var(--better-ink); }
+svg.only-in .ser:not(.in), svg.only-in .wedge { opacity: 0.16; }
+svg.only-out .ser.in { opacity: 0.16; }
+.col-hit { fill: transparent; outline: none; }
+.col-hit:focus-visible { stroke: var(--better); stroke-width: 1.5; }
+
+.where h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.bars { width: 100%; min-width: 0; font-size: 16px; }
+.bars th, .bars td {
+  padding: 7px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--grid) 60%, var(--surface));
+  font-weight: 400;
+  text-align: left;
+}
+.bars td { padding-left: 14px; }
+.bars thead th { padding: 0 0 5px; border-bottom: 1px solid var(--ink); color: var(--ink2); font-size: 15px; font-style: italic; }
+.bars thead th + th { padding-left: 14px; }
+.bars tr.key th, .bars tr.key td { font-weight: 600; }
+.bars tbody tr { transition: background-color 0.15s ease; }
+.bars tbody tr[data-g]:hover { background: var(--plane); }
+.cellbar { display: flex; align-items: center; gap: 7px; }
+.track { flex: none; width: 46px; height: 9px; border-left: 1px solid var(--ink); }
+.fillbar { display: block; width: calc(var(--v) * 1%); height: 100%; border-radius: 0 3px 3px 0; }
+.fillbar.tok { background: var(--ink2); opacity: 0.6; }
+.fillbar.gain { background: var(--better); }
+.where .ev { margin: 10px 0 0; color: var(--ink2); font-size: 15.5px; font-style: italic; }
+
+@media (prefers-reduced-motion: reduce) {
+  .row, .note, .ser, .bars tbody tr { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <figure class="fig" aria-labelledby="fig-title">
+    <header>
+      <p class="eyebrow">modded-nanoGPT speedrun · 17 training runs on H100s · September 2026</p>
+      <h1 id="fig-title">Masking made the model worse. Copying made it better.</h1>
+      <p class="deck">I tested three changes to the modded-nanoGPT speedrun (train a GPT-2-size model to 3.28 validation loss, as fast as possible), each against the unchanged record. The diffusion-style idea I started with cost ~112 training steps.</p>
+    </header>
+
+    <div class="toolbar">
+      <ul class="legend" aria-label="Legend">
+        <li><svg class="sw pair" viewBox="0 0 25 14" aria-hidden="true"><circle cx="6" cy="7" r="4.4" class="sw-worse"/><circle cx="18" cy="7" r="4.4" class="sw-better"/></svg>Timed training run</li>
+        <li><svg class="sw" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4" class="sw-est"/></svg>Offline estimate</li>
+      </ul>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="view-chart" aria-pressed="true">Chart</button>
+        <button type="button" id="view-table" aria-pressed="false">Table</button>
+      </div>
+    </div>
+
+    <div class="plot" id="plot"></div>
+
+    <div class="tablewrap" id="tablewrap" hidden>
+      <table id="table">
+        <thead>
+          <tr>
+            <th scope="col">Change</th>
+            <th scope="col">Run</th>
+            <th scope="col">Hardware</th>
+            <th scope="col" class="num">Steps</th>
+            <th scope="col" class="num">Loss before</th>
+            <th scope="col" class="num">Loss after</th>
+            <th scope="col" class="num">Millinats</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="notes">
+      <section class="note" data-row="mask">
+        <h2><span class="key worse"></span>Mask the input</h2>
+        <p>My original (diffusion-style) idea. Hide 15% of the input tokens and fade the mask to zero over training, hoping a harder task teaches more per step. It taught less. The gap only shrank as the mask went away, and it never closed.</p>
+        <p class="ev">3 paired runs: same seed, with and without the mask.</p>
+      </section>
+      <section class="note" data-row="copy">
+        <h2><span class="key better"></span>Copy within a document</h2>
+        <p>No retraining. When the last few tokens repeat an earlier passage in the same document, I blend the model's prediction with whatever followed that passage last time. ~80% of the gain comes from repeats more than 2,560 tokens back (further than the model can see).</p>
+        <p class="ev">9 runs. It also lets a run stop 15 steps early and still clear 3.28 (n = 6, p = 0.00002).</p>
+      </section>
+      <section class="note" data-row="lookup">
+        <h2><span class="key est"></span>Look up training text</h2>
+        <p>The same trick, pointed at training text the run has already read (a shard is 100M tokens, and a run reads ~3). The gain stacks on top of copying and keeps growing with more text. I haven't run it on the clock yet.</p>
+        <p class="ev">Offline estimate from one run's saved per-token losses.</p>
+      </section>
+    </div>
+
+    <figcaption>
+      <p><b>Notes.</b> Each dot is one run's change in final validation loss against an unchanged run. The grey band is run-to-run noise (two identical runs differ by ~2 millinats), so anything inside it could be luck. Copy and lookup are scored on the same trained weights, which is why nine runs land within 0.1 of each other.</p>
+      <p>Runs used the code of speedrun records #89 and #91 on Modal H100s. Hover a dot for its numbers, or switch to the table.</p>
+    </figcaption>
+  </figure>
+
+  <figure class="fig fig2" aria-labelledby="fig2-title">
+    <header>
+      <p class="eyebrow">One run, 10.5M validation tokens</p>
+      <h2 class="title" id="fig2-title">The model already copies what it can see.</h2>
+      <p class="deck">The longer a repeated passage, the easier the next token, and the model learns that by itself. But only while the earlier copy sits inside its 2,560-token attention window (in view). Past that (out of view) it gets no help, which is the gap my copy rule fills.</p>
+    </header>
+
+    <div class="split">
+      <div>
+        <div class="toolbar">
+          <ul class="legend" aria-label="Legend">
+            <li><svg class="lk lk-in" viewBox="0 0 26 14" aria-hidden="true"><line x1="2" y1="7" x2="24" y2="7"/><circle cx="13" cy="7" r="3"/></svg>In view, model alone</li>
+            <li><svg class="lk lk-out" viewBox="0 0 26 14" aria-hidden="true"><line x1="2" y1="7" x2="24" y2="7"/><circle cx="13" cy="7" r="3"/></svg>Out of view, model alone</li>
+            <li><svg class="lk lk-mix" viewBox="0 0 26 14" aria-hidden="true"><line x1="2" y1="7" x2="24" y2="7"/><circle cx="13" cy="7" r="3"/></svg>Out of view, with copying</li>
+          </ul>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" id="view2-chart" aria-pressed="true">Chart</button>
+            <button type="button" id="view2-table" aria-pressed="false">Table</button>
+          </div>
+        </div>
+        <div class="plot" id="plot2"></div>
+        <div class="tablewrap" id="tablewrap2" hidden>
+          <table id="table2">
+            <thead>
+              <tr>
+                <th scope="col">Repeat length</th>
+                <th scope="col" class="num">In view, model</th>
+                <th scope="col" class="num">Out of view, model</th>
+                <th scope="col" class="num">Out of view, copying</th>
+                <th scope="col" class="num">Tokens in view</th>
+                <th scope="col" class="num">Tokens out of view</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="where">
+        <h3>Where the gain comes from</h3>
+        <table class="bars">
+          <thead>
+            <tr><th scope="col">The earlier copy is</th><th scope="col">Tokens</th><th scope="col">Gain</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">nowhere (no repeat)</th>
+              <td><div class="cellbar"><span class="track"><span class="fillbar tok" style="--v:42.3"></span></span>42.3%</div></td>
+              <td><div class="cellbar"><span class="track"><span class="fillbar gain" style="--v:0"></span></span>0%</div></td>
+            </tr>
+            <tr data-g="in">
+              <th scope="row">within 768 tokens</th>
+              <td><div class="cellbar"><span class="track"><span class="fillbar tok" style="--v:52"></span></span>52.0%</div></td>
+              <td><div class="cellbar"><span class="track"><span class="fillbar gain" style="--v:12.9"></span></span>13%</div></td>
+            </tr>
+            <tr data-g="in">
+              <th scope="row">768 to 2,560 back</th>
+              <td><div class="cellbar"><span class="track"><span class="fillbar tok" style="--v:4.1"></span></span>4.1%</div></td>
+              <td><div class="cellbar"><span class="track"><span class="fillbar gain" style="--v:8.4"></span></span>8%</div></td>
+            </tr>
+            <tr class="key" data-g="out">
+              <th scope="row">past 2,560 back</th>
+              <td><div class="cellbar"><span class="track"><span class="fillbar tok" style="--v:1.6"></span></span>1.6%</div></td>
+              <td><div class="cellbar"><span class="track"><span class="fillbar gain" style="--v:78.7"></span></span>79%</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="ev">1.6% of tokens carry ~80% of the gain (!).</p>
+      </aside>
+    </div>
+
+    <figcaption>
+      <p><b>Notes.</b> Each point is the average loss on tokens that follow a repeat of at least that many tokens, from one run (seed 1, record #91 code). Lower is better. Points for long, far-back repeats rest on ~400 to ~1,100 tokens each, so they wobble.</p>
+    </figcaption>
+  </figure>
+</main>
+
+<div class="tip" id="tip" aria-hidden="true" hidden></div>
+<div class="tip" id="tip2" aria-hidden="true" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var NOISE = 2.1, D0 = -20, D1 = 40, R = 4.5;
+  var TICKS = [-20, -10, 0, 10, 20, 30, 40];
+  // Token chips are set in a monospace, so their widths follow from the character count.
+  var CH = 6.6, CPAD = 6, CGAP = 4, LINE = 20, LGAP = 10, LABW = 80;
+
+  var PHRASE = ['the', 'double', 'pendulum'];
+  function matchLines() {
+    return [
+      [{ t: PHRASE[0], k: 'span' }, { t: PHRASE[1], k: 'span' }, { t: PHRASE[2], k: 'src' }],
+      [{ t: PHRASE[0], k: 'span' }, { t: PHRASE[1], k: 'span' }, { t: PHRASE[2], k: 'tgt' }]
+    ];
+  }
+
+  // g is the gain in millinats: positive means validation loss went down.
+  var ROWS = [
+    {
+      id: 'mask', tone: 'worse', est: false, dec: 1,
+      title: 'Mask the input',
+      labels: ['the text', 'model reads'],
+      lines: [
+        [{ t: 'The' }, { t: 'cat' }, { t: 'sat' }, { t: 'on' }, { t: 'the' }, { t: 'mat' }],
+        [{ t: 'The' }, { t: 'cat', k: 'hide' }, { t: 'sat' }, { t: 'on' }, { t: 'the' }, { t: 'mat', k: 'hide' }]
+      ],
+      sub: '15% of input tokens hidden, fading to 0%',
+      kBefore: 'Unchanged run', kAfter: 'With masking',
+      points: [
+        { g: -14.2, run: 'Seed 1', hw: 'One H100', steps: '1,285', before: '3.2792', after: '3.2934' },
+        { g: -15.4, run: 'Seed 2', hw: 'One H100', steps: '1,285', before: '3.2775', after: '3.2929' },
+        { g: -14.7, run: 'Seed 3', hw: 'One H100', steps: '1,285', before: '3.2789', after: '3.2936' }
+      ]
+    },
+    {
+      id: 'copy', tone: 'better', est: false, dec: 2,
+      title: 'Copy within a document',
+      labels: ['earlier', 'being scored'],
+      lines: matchLines(),
+      sub: 'copy what followed, even 2,560+ tokens back',
+      kBefore: 'Model alone', kAfter: 'With copying',
+      points: [
+        { g: 3.074, run: 'Seed 4', hw: 'One H100', steps: '1,285', before: '3.279048', after: '3.275974' },
+        { g: 3.069, run: 'Seed 1', hw: 'One H100', steps: '1,290', before: '3.276373', after: '3.273305' },
+        { g: 3.143, run: 'Seed 2', hw: 'One H100', steps: '1,275', before: '3.280668', after: '3.277526' },
+        { g: 3.166, run: 'Seed 3', hw: 'One H100', steps: '1,275', before: '3.280198', after: '3.277032' },
+        { g: 3.148, run: 'Seed 4', hw: 'One H100', steps: '1,275', before: '3.279821', after: '3.276674' },
+        { g: 3.107, run: 'Seed 5', hw: 'One H100', steps: '1,275', before: '3.280316', after: '3.277208' },
+        { g: 3.080, run: 'Seed 6', hw: 'One H100', steps: '1,275', before: '3.279609', after: '3.276529' },
+        { g: 3.120, run: 'Seed 7', hw: 'One H100', steps: '1,275', before: '3.281076', after: '3.277956' },
+        { g: 3.138, run: 'Seed 8', hw: 'Eight H100s', steps: '1,275', before: '3.280600', after: '3.277462' }
+      ]
+    },
+    {
+      id: 'lookup', tone: 'better', est: true, dec: 1,
+      title: 'Look up training text',
+      labels: ['in training', 'being scored'],
+      lines: matchLines(),
+      sub: 'the same trick, across text already read',
+      kBefore: 'Copy only', kAfter: 'With lookup',
+      points: [
+        { g: 8.862, n: 1, cover: '1.5%', run: '1 shard', hw: 'Offline', steps: '1,290', before: '3.273061', after: '3.264199' },
+        { g: 13.160, n: 2, cover: '2.0%', run: '2 shards', hw: 'Offline', steps: '1,290', before: '3.273061', after: '3.259901' },
+        { g: 16.950, n: 3, cover: '2.4%', run: '3 shards', hw: 'Offline', steps: '1,290', before: '3.273061', after: '3.256111' },
+        { g: 20.266, n: 4, cover: '2.7%', run: '4 shards', hw: 'Offline', steps: '1,290', before: '3.273061', after: '3.252795' },
+        { g: 29.162, n: 6, cover: '3.3%', run: '6 shards', hw: 'Offline', steps: '1,290', before: '3.273061', after: '3.243899' },
+        { g: 35.405, n: 8, cover: '3.7%', run: '8 shards', hw: 'Offline', steps: '1,290', before: '3.273061', after: '3.237656' }
+      ]
+    }
+  ];
+
+  var host = document.getElementById('plot');
+  var tip = document.getElementById('tip');
+  var notes = Array.prototype.slice.call(document.querySelectorAll('.note'));
+  var svg = null, hits = [], bands = [], lastW = 0;
+
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  // Round half up on the decimal value, so 16.950 reads 17.0 and matches the chart label.
+  function mag(row, p) {
+    var k = Math.pow(10, row.dec);
+    return (Math.round(Math.abs(p.g) * k + 1e-9) / k).toFixed(row.dec);
+  }
+  function amount(row, p) {
+    return mag(row, p) + ' millinats ' + (p.g < 0 ? 'worse' : 'better');
+  }
+  function headline(row, p) {
+    return row.est ? amount(row, p) + ', estimated' : amount(row, p);
+  }
+  function meta(row, p) {
+    if (row.est) return p.run + ' searched, ' + p.cover + ' of positions matched';
+    return p.run + ', ' + p.hw.toLowerCase().replace('h100', 'H100') + ', ' + p.steps + ' steps';
+  }
+  function mean(a) {
+    return a.reduce(function (s, v) { return s + v; }, 0) / a.length;
+  }
+
+  // Keep each dot at its true x and push it up or down until it clears its neighbours.
+  function swarm(xs, minD) {
+    var order = xs.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return a.x - b.x; });
+    var placed = [], out = [];
+    order.forEach(function (o) {
+      var k = 0, dy = 0;
+      for (;;) {
+        dy = k === 0 ? 0 : (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.5;
+        var clear = placed.every(function (q) {
+          return (q.x - o.x) * (q.x - o.x) + (q.dy - dy) * (q.dy - dy) >= minD * minD;
+        });
+        if (clear) break;
+        k += 1;
+      }
+      placed.push({ x: o.x, dy: dy });
+      out[o.i] = dy;
+    });
+    return out;
+  }
+
+  // The row label: a title, two lines of token chips, and one italic line saying what the change is.
+  function schematic(g, row, x0, T) {
+    var srcX = null;
+    g.appendChild(el('text', { x: x0, y: T - 11, 'class': 't-row' }, row.title));
+    row.lines.forEach(function (chips, li) {
+      var yTop = T + li * (LINE + LGAP), cx = x0 + LABW;
+      g.appendChild(el('text', { x: x0, y: yTop + 14.5, 'class': 't-lab' }, row.labels[li]));
+      chips.forEach(function (c) {
+        var w = c.t.length * CH + 2 * CPAD, kind = c.k || 'plain';
+        g.appendChild(el('rect', { x: cx + 0.5, y: yTop + 0.5, width: w - 1, height: LINE - 1, rx: 5, 'class': 'chip ' + kind }));
+        if (kind === 'hide') {
+          g.appendChild(el('rect', { x: cx + 6, y: yTop + 7.5, width: w - 12, height: 5, rx: 2.5, 'class': 'chip-bar' }));
+        } else {
+          g.appendChild(el('text', { x: cx + w / 2, y: yTop + 14, 'class': 'chip-t mid ' + kind }, c.t));
+        }
+        if (kind === 'src') srcX = cx + w / 2;
+        cx += w + CGAP;
+      });
+    });
+    if (srcX != null) {
+      var ya = T + LINE + 1.5, yb = T + LINE + LGAP - 1;
+      g.appendChild(el('line', { x1: srcX, x2: srcX, y1: ya, y2: yb - 4, 'class': 'flow' }));
+      g.appendChild(el('path', { d: 'M' + (srcX - 3.5) + ' ' + (yb - 5) + ' L' + srcX + ' ' + yb + ' L' + (srcX + 3.5) + ' ' + (yb - 5) + ' Z', 'class': 'flow-head' }));
+    }
+    g.appendChild(el('text', { x: x0, y: T + 2 * LINE + LGAP + 19, 'class': 't-sub ' + row.tone }, row.sub));
+  }
+
+  function render() {
+    var W = Math.floor(host.clientWidth);
+    if (!W) return;
+    lastW = W;
+    var wide = W >= 760;
+    var gut = wide ? 300 : 0, padL = wide ? 0 : 10, padR = wide ? 24 : 14;
+    var L = gut + padL, PW = W - L - padR;
+    var top = 34, head = wide ? 0 : 108, strip = wide ? 124 : 112, gap = wide ? 0 : 20, rowH = head + strip + gap;
+    var ay = top + ROWS.length * rowH - gap, H = ay + 78;
+    var x = function (v) { return L + (v - D0) / (D1 - D0) * PW; };
+    var crisp = function (v) { return Math.round(v) + 0.5; };
+
+    host.textContent = '';
+    svg = el('svg', {
+      width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'group',
+      'aria-label': 'Change in final validation loss for three changes. Masking the input: about 14.8 millinats worse. Copying within a document: about 3.1 better. Looking up training text: estimated 8.9 to 35.4 better.'
+    });
+    hits = [];
+    bands = [];
+
+    var back = el('g', { 'aria-hidden': 'true' });
+    svg.appendChild(back);
+
+    // Noise band and dotted grid: one continuous run on wide screens, one per strip on narrow ones.
+    var spans = wide ? [[top, ay]] : ROWS.map(function (r, i) { return [top + i * rowH + head, top + i * rowH + head + strip]; });
+    spans.forEach(function (s) {
+      back.appendChild(el('rect', { x: x(-NOISE), y: s[0], width: x(NOISE) - x(-NOISE), height: s[1] - s[0], 'class': 'band' }));
+      TICKS.forEach(function (t) {
+        if (t === 0) back.appendChild(el('line', { x1: crisp(x(0)), x2: crisp(x(0)), y1: s[0], y2: s[1], 'class': 'zero' }));
+        else back.appendChild(el('line', { x1: x(t), x2: x(t), y1: s[0] + 3, y2: s[1], 'class': 'grid' }));
+      });
+    });
+
+    var off = wide ? 30 : 16;
+    var dirL = el('text', { x: x(-NOISE) - off, y: 16, 'class': 't-dir end' });
+    dirL.appendChild(el('tspan', { 'class': 'arr' }, '←'));
+    dirL.appendChild(el('tspan', { dx: 5 }, 'worse'));
+    back.appendChild(dirL);
+    back.appendChild(el('text', { x: x(0), y: 16, 'class': 't-note it mid' }, wide ? 'noise ±2.1' : 'noise'));
+    var dirR = el('text', { x: x(NOISE) + off, y: 16, 'class': 't-dir' });
+    dirR.appendChild(el('tspan', {}, 'better'));
+    dirR.appendChild(el('tspan', { 'class': 'arr', dx: 5 }, '→'));
+    back.appendChild(dirR);
+
+    ROWS.forEach(function (row, i) {
+      var y0 = top + i * rowH, s0 = y0 + head, s1 = s0 + strip, cy = (s0 + s1) / 2;
+      bands.push({ id: row.id, y0: y0, y1: s1 });
+
+      var g = el('g', { 'class': 'row', 'data-row': row.id });
+      svg.appendChild(g);
+      schematic(g, row, wide ? 0 : padL, wide ? cy - 24 : y0 + 30);
+
+      var xs = row.points.map(function (p) { return x(p.g); });
+      var dys = row.est ? xs.map(function () { return 0; }) : swarm(xs, 2 * R + 1.5);
+      var say = function (px, py, cls, s) { g.appendChild(el('text', { x: px, y: py, 'class': cls + ' halo' }, s)); };
+      var val = function (px, py, cls, num, word) {
+        var t = el('text', { x: px, y: py, 'class': (cls ? cls + ' ' : '') + 'halo' });
+        t.appendChild(el('tspan', { 'class': 'v-num ' + row.tone }, num));
+        t.appendChild(el('tspan', { 'class': 'v-q', dx: 5 }, word));
+        g.appendChild(t);
+      };
+      var path = function (pts, cls) {
+        g.appendChild(el('polyline', {
+          points: pts.map(function (v) { return v.toFixed(1) + ',' + cy; }).join(' '), 'class': cls
+        }));
+      };
+
+      // Stem from zero: to the mean for timed runs, through every point for the estimates.
+      if (row.est) {
+        path([x(0), xs[0], xs[1], xs[2]], 'stem better');
+        path([xs[2], xs[3], xs[4], xs[5]], 'stem better far');
+      } else {
+        path([x(0), x(mean(row.points.map(function (p) { return p.g; })))], 'stem ' + row.tone);
+      }
+
+      if (row.id === 'mask') {
+        var ax = Math.max.apply(null, xs) + R + 10;
+        if (x(-NOISE) - ax >= 100) {
+          val(ax, cy - 10, '', '14.8', 'worse');
+          say(ax, cy + 21, 't-note', '~112 steps lost');
+        } else {
+          var bx = Math.max(L + 2, Math.min(Math.min.apply(null, xs) - R, x(-NOISE) - 100));
+          val(bx, cy + 35, '', '14.8', 'worse');
+          say(bx, cy + 52, 't-note', '~112 steps lost');
+        }
+      } else if (row.id === 'copy') {
+        var cx2 = Math.max.apply(null, xs) + R + 12;
+        val(cx2, cy - 1, '', '3.1', 'better');
+        say(cx2, cy + 18, 't-note', '~21 steps saved, 9 of 9 runs');
+      } else {
+        row.points.forEach(function (p, j) { say(xs[j], cy + 25, 't-tick mid', String(p.n)); });
+        say(xs[0] - 3, cy + 43, 't-note it', 'shards searched');
+        val(xs[2], cy - 32, 'mid', '17.0', 'better');
+        say(xs[2], cy - 14, 't-note mid', wide ? 'estimate, at what one run reads' : 'what one run reads');
+        say(xs[5], cy - 14, 't-note mid', '35.4');
+      }
+
+      row.points.forEach(function (p, j) {
+        var c = el('circle', {
+          cx: xs[j].toFixed(1), cy: (cy + dys[j]).toFixed(1), r: row.est ? R - 0.4 : R,
+          'class': 'dot ' + (row.est ? 'est' + (p.n > 3 ? ' far' : '') : row.tone),
+          tabindex: 0, role: 'img', 'data-i': hits.length,
+          'aria-label': row.title + ': ' + headline(row, p) + '. ' + meta(row, p) + '. ' +
+            row.kBefore + ' ' + p.before + ', ' + row.kAfter.toLowerCase() + ' ' + p.after + '.'
+        });
+        g.appendChild(c);
+        hits.push({ cx: xs[j], cy: cy + dys[j], row: row, p: p, node: c });
+      });
+    });
+
+    back.appendChild(el('line', { x1: x(D0), x2: x(D1), y1: crisp(ay), y2: crisp(ay), 'class': 'axisline' }));
+    TICKS.forEach(function (t) {
+      back.appendChild(el('line', { x1: crisp(x(t)), x2: crisp(x(t)), y1: ay, y2: ay + 5, 'class': 'axisline' }));
+      back.appendChild(el('text', { x: x(t), y: ay + 22, 'class': 't-tick mid' }, String(Math.abs(t))));
+    });
+    back.appendChild(el('text', { x: L + PW / 2, y: ay + 48, 'class': 't-axis mid' },
+      wide ? 'Change in final validation loss, in millinats' : 'Change in validation loss, millinats'));
+    back.appendChild(el('text', { x: L + PW / 2, y: ay + 67, 'class': 't-note it mid' },
+      wide ? '1 millinat = 0.001 nats per token, worth ~8 training steps' : '1 millinat is worth ~8 training steps'));
+
+    host.appendChild(svg);
+  }
+
+  function setFocus(rowId, hit) {
+    if (svg) {
+      svg.classList.toggle('dim', !!rowId);
+      Array.prototype.forEach.call(svg.querySelectorAll('.row'), function (n) {
+        n.classList.toggle('is-on', n.getAttribute('data-row') === rowId);
+      });
+      hits.forEach(function (h) { h.node.classList.toggle('is-hot', h === hit); });
+    }
+    notes.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-row') === rowId); });
+  }
+
+  function line(cls, s) {
+    var d = document.createElement('div');
+    if (cls) d.className = cls;
+    d.textContent = s;
+    return d;
+  }
+  function showTip(h, px, py) {
+    tip.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = headline(h.row, h.p);
+    tip.appendChild(b);
+    tip.appendChild(line('l', meta(h.row, h.p)));
+    var kv = document.createElement('div');
+    kv.className = 'kv';
+    [[h.row.kBefore, h.p.before], [h.row.kAfter, h.p.after]].forEach(function (pair) {
+      var k = document.createElement('span');
+      k.textContent = pair[0];
+      var v = document.createElement('span');
+      v.className = 'n';
+      v.textContent = pair[1];
+      kv.appendChild(k);
+      kv.appendChild(v);
+    });
+    tip.appendChild(kv);
+    if (h.row.est && h.p.n > 3) tip.appendChild(line('l', 'More text than one run reads.'));
+    tip.hidden = false;
+    var tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    var left = Math.min(Math.max(8, px - tw / 2), vw - tw - 8);
+    var topPx = py - th - 14;
+    if (topPx < 8) topPx = py + 16;
+    tip.style.left = left + 'px';
+    tip.style.top = topPx + 'px';
+  }
+  function hideTip() { tip.hidden = true; }
+
+  function onPoint(e) {
+    if (!svg) return;
+    var r = svg.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    var best = null, bd = 20 * 20, band = null;
+    hits.forEach(function (h) {
+      var d = (h.cx - px) * (h.cx - px) + (h.cy - py) * (h.cy - py);
+      if (d < bd) { bd = d; best = h; }
+    });
+    bands.forEach(function (bnd) { if (py >= bnd.y0 && py < bnd.y1) band = bnd; });
+    setFocus(best ? best.row.id : (band ? band.id : null), best);
+    if (best) showTip(best, r.left + best.cx, r.top + best.cy); else hideTip();
+  }
+  host.addEventListener('pointermove', onPoint);
+  host.addEventListener('pointerdown', onPoint);
+  host.addEventListener('pointerleave', function () { setFocus(null, null); hideTip(); });
+  host.addEventListener('focusin', function (e) {
+    var i = e.target && e.target.getAttribute ? e.target.getAttribute('data-i') : null;
+    if (i == null || !svg) return;
+    var h = hits[+i], r = svg.getBoundingClientRect();
+    setFocus(h.row.id, h);
+    showTip(h, r.left + h.cx, r.top + h.cy);
+  });
+  host.addEventListener('focusout', function () { setFocus(null, null); hideTip(); });
+  document.addEventListener('pointerdown', function (e) {
+    if (!host.contains(e.target)) { setFocus(null, null); hideTip(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideTip(); });
+  window.addEventListener('scroll', hideTip, { passive: true });
+
+  notes.forEach(function (c) {
+    var id = c.getAttribute('data-row');
+    c.addEventListener('pointerenter', function () { setFocus(id, null); });
+    c.addEventListener('pointerleave', function () { setFocus(null, null); });
+  });
+
+  // Table view: the same 18 points as rows.
+  var tbody = document.querySelector('#table tbody');
+  ROWS.forEach(function (row) {
+    row.points.forEach(function (p) {
+      var tr = document.createElement('tr');
+      [[row.title, ''], [p.run, ''], [row.est ? 'Offline estimate' : p.hw, ''], [p.steps, 'num'],
+        [p.before, 'num'], [p.after, 'num'],
+        [mag(row, p) + (p.g < 0 ? ' worse' : ' better'), 'num']].forEach(function (cell) {
+        var td = document.createElement('td');
+        if (cell[1]) td.className = cell[1];
+        td.textContent = cell[0];
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  });
+
+  var btnChart = document.getElementById('view-chart');
+  var btnTable = document.getElementById('view-table');
+  var tableWrap = document.getElementById('tablewrap');
+  function setView(showTable) {
+    btnChart.setAttribute('aria-pressed', String(!showTable));
+    btnTable.setAttribute('aria-pressed', String(showTable));
+    host.hidden = showTable;
+    tableWrap.hidden = !showTable;
+    setFocus(null, null);
+    hideTip();
+    if (!showTable) render();
+  }
+  btnChart.addEventListener('click', function () { setView(false); });
+  btnTable.addEventListener('click', function () { setView(true); });
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (!host.hidden && Math.floor(host.clientWidth) !== lastW) render();
+    }).observe(host);
+  } else {
+    window.addEventListener('resize', render);
+  }
+  render();
+})();
+</script>
+
+<script>
+// Figure 2: loss after a repeated passage, by how long the repeat is.
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  // From the final per-bucket table of one run (seed 1, record #91 code, step 1290).
+  // inv: model alone, earlier copy within 2,560 tokens. out: model alone, past 2,560. mix: past 2,560 with copying.
+  var D = [
+    { len: 1, inv: 3.571, out: 3.286, mix: 3.247, nIn: 3856181, nOut: 52109 },
+    { len: 2, inv: 3.238, out: 3.638, mix: 3.580, nIn: 1183728, nOut: 57257 },
+    { len: 3, inv: 2.666, out: 3.400, mix: 3.279, nIn: 405030, nOut: 25692 },
+    { len: 4, inv: 2.322, out: 3.049, mix: 2.791, nIn: 270229, nOut: 16450 },
+    { len: 6, inv: 1.878, out: 2.878, mix: 2.408, nIn: 78778, nOut: 5310 },
+    { len: 8, inv: 1.441, out: 2.730, mix: 1.748, nIn: 50093, nOut: 2901 },
+    { len: 12, inv: 1.055, out: 2.717, mix: 1.125, nIn: 16946, nOut: 1134 },
+    { len: 16, inv: 0.897, out: 2.950, mix: 1.062, nIn: 12567, nOut: 939 },
+    { len: 24, inv: 0.546, out: 2.981, mix: 0.446, nIn: 5023, nOut: 432 },
+    { len: 32, inv: 0.508, out: 3.329, mix: 0.417, nIn: 6335, nOut: 897 }
+  ];
+  var SER = [
+    { k: 'inv', cls: 'in', name: 'In view, model alone', end: 'in view', dy: -8 },
+    { k: 'out', cls: 'out', name: 'Out of view, model alone', end: 'out of view', dy: 5 },
+    { k: 'mix', cls: 'mix', name: 'Out of view, with copying', end: 'with copying', dy: 17 }
+  ];
+  var YMAX = 4;
+
+  var host = document.getElementById('plot2');
+  var tip = document.getElementById('tip2');
+  var svg = null, cross = null, cols = [], lastW = 0, geo = null;
+
+  function el(name, attrs, text) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function tick(d) { return d.len === 32 ? '32+' : String(d.len); }
+  function count(n) { return n.toLocaleString('en-US'); }
+
+  function render() {
+    var W = Math.floor(host.clientWidth);
+    if (!W) return;
+    lastW = W;
+    var wide = W >= 470;
+    var mL = 30, mR = wide ? 96 : 14, mT = 34, PH = 240, mB = 64;
+    var PW = W - mL - mR, H = mT + PH + mB;
+    var xi = function (i) { return mL + 14 + i * (PW - 28) / (D.length - 1); };
+    var y = function (v) { return mT + (YMAX - v) / YMAX * PH; };
+    var crisp = function (v) { return Math.round(v) + 0.5; };
+    geo = { xi: xi, y: y, mT: mT, PH: PH };
+
+    host.textContent = '';
+    svg = el('svg', {
+      width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'group',
+      'aria-label': 'Loss on the token after a repeated passage, by repeat length. With the earlier copy in view, the model alone falls from 3.6 to 0.5 nats. Out of view it stays near 3. Out of view with copying it falls to 0.4.'
+    });
+
+    var back = el('g', { 'aria-hidden': 'true' });
+    svg.appendChild(back);
+    back.appendChild(el('text', { x: 0, y: 15, 'class': 't-axis' }, 'Loss on the next token, in nats'));
+    for (var v = 1; v <= YMAX; v += 1) {
+      back.appendChild(el('line', { x1: mL, x2: mL + PW, y1: y(v), y2: y(v), 'class': 'hgrid' }));
+    }
+    for (var t = 0; t <= YMAX; t += 1) {
+      back.appendChild(el('text', { x: mL - 10, y: y(t) + 4.5, 'class': 't-tick end' }, String(t)));
+    }
+    var ay = y(0);
+    back.appendChild(el('line', { x1: mL, x2: mL + PW, y1: crisp(ay), y2: crisp(ay), 'class': 'axisline' }));
+    D.forEach(function (d, i) {
+      back.appendChild(el('line', { x1: crisp(xi(i)), x2: crisp(xi(i)), y1: ay, y2: ay + 5, 'class': 'axisline' }));
+      back.appendChild(el('text', { x: xi(i), y: ay + 22, 'class': 't-tick mid' }, tick(d)));
+    });
+    back.appendChild(el('text', { x: mL + PW / 2, y: ay + 48, 'class': 't-axis mid' }, 'Length of the repeat, in tokens'));
+
+    // The wedge between the two out-of-view lines is what copying adds.
+    var poly = D.map(function (d, i) { return xi(i).toFixed(1) + ',' + y(d.out).toFixed(1); })
+      .concat(D.map(function (d, i) { return xi(i).toFixed(1) + ',' + y(d.mix).toFixed(1); }).reverse());
+    svg.appendChild(el('polygon', { points: poly.join(' '), 'class': 'wedge' }));
+    svg.appendChild(el('text', { x: xi(7) + 0.35 * (xi(8) - xi(7)), y: y(1.62) + 4, 'class': 't-sub better mid', 'aria-hidden': 'true' }, 'what copying adds'));
+
+    cross = el('line', { x1: 0, x2: 0, y1: mT, y2: ay, 'class': 'cross', visibility: 'hidden' });
+    svg.appendChild(cross);
+
+    SER.forEach(function (s) {
+      var g = el('g', { 'class': 'ser ' + s.cls });
+      g.appendChild(el('polyline', {
+        points: D.map(function (d, i) { return xi(i).toFixed(1) + ',' + y(d[s.k]).toFixed(1); }).join(' '), 'class': 'ser-line'
+      }));
+      D.forEach(function (d, i) {
+        g.appendChild(el('circle', { cx: xi(i).toFixed(1), cy: y(d[s.k]).toFixed(1), r: 3.25, 'class': 'ser-dot', 'data-i': i }));
+      });
+      if (wide) {
+        var last = D[D.length - 1];
+        g.appendChild(el('text', { x: xi(D.length - 1) + 12, y: y(last[s.k]) + s.dy, 'class': 'end-lab ' + s.cls }, s.end));
+      }
+      svg.appendChild(g);
+    });
+
+    // One focusable column per repeat length carries the hover and keyboard readout.
+    cols = D.map(function (d, i) {
+      var half = (PW - 28) / (D.length - 1) / 2;
+      var c = el('rect', {
+        x: xi(i) - half, y: mT, width: half * 2, height: PH, 'class': 'col-hit', tabindex: 0, role: 'img', 'data-i': i,
+        'aria-label': 'Repeat of at least ' + d.len + ' tokens. In view, model alone ' + d.inv.toFixed(2) +
+          ' nats. Out of view, model alone ' + d.out.toFixed(2) + '. Out of view, with copying ' + d.mix.toFixed(2) + '.'
+      });
+      svg.appendChild(c);
+      return c;
+    });
+
+    host.appendChild(svg);
+  }
+
+  function show(i) {
+    if (!svg || !geo) return;
+    var d = D[i], r = svg.getBoundingClientRect(), cx = geo.xi(i);
+    cross.setAttribute('x1', Math.round(cx) + 0.5);
+    cross.setAttribute('x2', Math.round(cx) + 0.5);
+    cross.setAttribute('visibility', 'visible');
+    Array.prototype.forEach.call(svg.querySelectorAll('.ser-dot'), function (n) {
+      n.setAttribute('r', +n.getAttribute('data-i') === i ? 4.75 : 3.25);
+    });
+
+    tip.textContent = '';
+    var b = document.createElement('b');
+    b.textContent = 'Repeat of at least ' + d.len + (d.len === 1 ? ' token' : ' tokens');
+    tip.appendChild(b);
+    var kv = document.createElement('div');
+    kv.className = 'kv';
+    SER.forEach(function (s) {
+      var k = document.createElement('span');
+      k.textContent = s.name;
+      var val = document.createElement('span');
+      val.className = 'n';
+      val.textContent = d[s.k].toFixed(3);
+      kv.appendChild(k);
+      kv.appendChild(val);
+    });
+    tip.appendChild(kv);
+    var foot = document.createElement('div');
+    foot.className = 'l';
+    foot.textContent = count(d.nOut) + ' tokens out of view, ' + count(d.nIn) + ' in view';
+    tip.appendChild(foot);
+    tip.hidden = false;
+    var tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth;
+    var px = r.left + cx, py = r.top + geo.y(Math.max(d.inv, d.out, d.mix));
+    var left = px + 14;
+    if (left + tw > vw - 8) left = px - tw - 14;
+    left = Math.min(Math.max(8, left), vw - tw - 8);
+    var topPx = Math.max(8, py - th / 2);
+    tip.style.left = left + 'px';
+    tip.style.top = topPx + 'px';
+  }
+  function hide() {
+    tip.hidden = true;
+    if (cross) cross.setAttribute('visibility', 'hidden');
+    if (svg) Array.prototype.forEach.call(svg.querySelectorAll('.ser-dot'), function (n) { n.setAttribute('r', 3.25); });
+  }
+
+  function onPoint(e) {
+    if (!svg || !geo) return;
+    var r = svg.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (py < geo.mT - 6 || py > geo.mT + geo.PH + 30) { hide(); return; }
+    var best = 0, bd = Infinity;
+    D.forEach(function (d, i) { var dist = Math.abs(geo.xi(i) - px); if (dist < bd) { bd = dist; best = i; } });
+    show(best);
+  }
+  host.addEventListener('pointermove', onPoint);
+  host.addEventListener('pointerdown', onPoint);
+  host.addEventListener('pointerleave', hide);
+  host.addEventListener('focusin', function (e) {
+    var i = e.target && e.target.getAttribute ? e.target.getAttribute('data-i') : null;
+    if (i != null) show(+i);
+  });
+  host.addEventListener('focusout', hide);
+  document.addEventListener('pointerdown', function (e) { if (!host.contains(e.target)) hide(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  window.addEventListener('scroll', hide, { passive: true });
+
+  // Hovering a row of the bar table fades the lines it does not describe.
+  Array.prototype.forEach.call(document.querySelectorAll('.bars tbody tr[data-g]'), function (tr) {
+    var g = tr.getAttribute('data-g');
+    tr.addEventListener('pointerenter', function () { if (svg) svg.classList.add('only-' + g); });
+    tr.addEventListener('pointerleave', function () { if (svg) svg.classList.remove('only-in', 'only-out'); });
+  });
+
+  var tbody = document.querySelector('#table2 tbody');
+  D.forEach(function (d) {
+    var tr = document.createElement('tr');
+    [[tick(d) + (d.len === 1 ? ' token' : ' tokens'), ''], [d.inv.toFixed(3), 'num'], [d.out.toFixed(3), 'num'],
+      [d.mix.toFixed(3), 'num'], [count(d.nIn), 'num'], [count(d.nOut), 'num']].forEach(function (cell) {
+      var td = document.createElement('td');
+      if (cell[1]) td.className = cell[1];
+      td.textContent = cell[0];
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  var btnChart = document.getElementById('view2-chart');
+  var btnTable = document.getElementById('view2-table');
+  var tableWrap = document.getElementById('tablewrap2');
+  function setView(showTable) {
+    btnChart.setAttribute('aria-pressed', String(!showTable));
+    btnTable.setAttribute('aria-pressed', String(showTable));
+    host.hidden = showTable;
+    tableWrap.hidden = !showTable;
+    hide();
+    if (!showTable) render();
+  }
+  btnChart.addEventListener('click', function () { setView(false); });
+  btnTable.addEventListener('click', function () { setView(true); });
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (!host.hidden && Math.floor(host.clientWidth) !== lastW) render();
+    }).observe(host);
+  } else {
+    window.addEventListener('resize', render);
+  }
+  render();
+})();
+</script>
+</body>
+</html>
