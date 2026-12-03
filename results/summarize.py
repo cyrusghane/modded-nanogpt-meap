@@ -20,6 +20,7 @@ RUNS = os.path.join(HERE, "runs")
 OFFLINE = os.path.join(HERE, "offline")
 UPSTREAM = os.path.join(HERE, "..", "records", "track_1_short", "2026-07-13_PrefixTokenPrediction")
 TARGET = 3.28  # the speedrun's validation loss target
+MASK_START = 0.15  # the masked runs hide 15% of input tokens at step 0 and fade linearly to 0
 
 VAL = re.compile(r"^step:(\d+)/(\d+) val_loss:([\d.]+) train_time:(\d+)ms")
 COPY_FINAL = re.compile(r"^step:(\d+)/(\d+) val_loss_no_copy:([\d.]+) val_loss_copy:([\d.]+) copy_gain:([\d.]+) copy_fit_ms:(\d+)")
@@ -123,7 +124,8 @@ def masking():
     gap = [(s, mean([g for p in pairs for st, g in p["gap_by_step"] if st == s])) for s in steps]
     return {"pairs": pairs, "mean_gain_millinats": mean(gains), "sd_gain_millinats": sd(gains),
             "replicates": replicates, "single_run_sd_millinats": run_sd,
-            "paired_difference_sd_millinats": run_sd * math.sqrt(2), "mean_gap_by_step": gap}
+            "paired_difference_sd_millinats": run_sd * math.sqrt(2), "mean_gap_by_step": gap,
+            "mask_ratio_by_step": [(s, MASK_START * (1 - min(1.0, s / max(steps)))) for s in steps]}
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -248,8 +250,10 @@ def report(s):
     for p in m["pairs"]:
         print("  seed %d: %.4f -> %.4f   %+.1f millinats" % (p["seed"], p["baseline"], p["masked"], p["gain_millinats"]))
     print("  mean %+.2f (sd %.2f), about %.1f training steps lost" % (m["mean_gain_millinats"], m["sd_gain_millinats"], -m["mean_gain_millinats"] / per_step))
-    print("  gap over training (masked minus baseline, mean of 3 seeds):")
-    print("   " + "   ".join("step %d: %.1f" % (st, g) for st, g in m["mean_gap_by_step"]))
+    print("  gap over training (masked minus baseline, mean of 3 seeds), beside the mask ratio at that step:")
+    ratio = dict(m["mask_ratio_by_step"])
+    for st, g in m["mean_gap_by_step"]:
+        print("    step %4d   mask %4.1f%%   gap %5.1f millinats" % (st, 100 * ratio[st], g))
 
     print("\nRun-to-run noise (the same code and seed, run twice)")
     for r in m["replicates"]:

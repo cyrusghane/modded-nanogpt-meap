@@ -34,6 +34,11 @@ class Results(unittest.TestCase):
         self.assertTrue(all(g > 0 for g in gap))
         self.assertGreater(gap[0], 4 * gap[-1])
 
+    def test_the_mask_fades_linearly_to_zero(self):
+        ratio = dict(self.s["masking"]["mask_ratio_by_step"])
+        self.assertAlmostEqual(ratio[250], 0.15 * (1 - 250 / 1285), places=12)
+        self.assertEqual(ratio[1285], 0.0)
+
     def test_noise_between_identical_runs(self):
         m = self.s["masking"]
         self.assertEqual([round(r["diff_millinats"], 6) for r in m["replicates"]], [3.0, 0.2])
