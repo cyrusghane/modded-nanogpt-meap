@@ -1,3 +1,63 @@
+# Masking vs. copying on the nanoGPT speedrun
+
+This is my fork of [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt), the nanoGPT speedrun (train a GPT-2-size model to 3.28 validation loss on FineWeb, as fast as possible).
+I tested three changes against the unchanged record.
+The diffusion-style idea I started with made the model worse.
+Letting the model copy made it better.
+
+![Change in final validation loss for masking, copying and a training-text lookup](results/figure-1.png)
+
+| Change | What happened | Evidence |
+|---|---|---|
+| Mask the input (hide 15% of the input tokens, fading to 0%) | 14.8 millinats worse, ~112 training steps lost | 3 paired runs |
+| Copy within a document (no retraining) | 3.1 millinats better, and a run 15 steps shorter still clears 3.28 (p = 0.00002) | 9 runs |
+| Look up training text | ~17 millinats better at 3 shards | offline estimate from 1 run |
+
+A millinat is 0.001 nats of validation loss per token, worth ~8 training steps at the end of a run.
+Two identical runs differ by ~2 millinats, so anything inside that band could be luck.
+
+## Why copying works
+
+![Loss on the token after a repeated passage, by repeat length](results/figure-2.png)
+
+The model already learns to copy by itself, as long as the earlier passage sits inside its 2,560-token attention window.
+Past that it gets no help, and that is where my copy rule earns its keep: 1.6% of tokens carry ~80% of the gain (!).
+
+## Where things are
+
+| Where | What |
+|---|---|
+| branch [`meap-masking`](https://github.com/cyrusghane/modded-nanogpt-meap/tree/meap-masking) | input masking on record #89 code, CPU tests, the paired-run harness |
+| branch [`copy-mixture`](https://github.com/cyrusghane/modded-nanogpt-meap/tree/copy-mixture) | the copy rule on record #91 code (upstream PR [#376](https://github.com/KellerJordan/modded-nanogpt/pull/376)) |
+| branch [`copy-mixture-harness`](https://github.com/cyrusghane/modded-nanogpt-meap/tree/copy-mixture-harness) | the same, plus the Modal launcher and analysis scripts |
+| [`results/runs/`](results/runs) | console logs for every run in the figures (17 full training runs on H100s) |
+| [`results/offline/`](results/offline) | the offline reports behind the lookup estimate |
+| [`results/summarize.py`](results/summarize.py) | recomputes every number above from those logs |
+| [`results/figure.html`](results/figure.html) | the interactive figures (download it and open it in a browser) |
+
+## Check the numbers
+
+```
+python3 results/summarize.py
+```
+
+It needs only the standard library.
+It reads the logs, prints each table, and rewrites `results/summary.json`.
+
+## Caveats
+
+- The lookup number is an offline estimate from one run's saved per-token losses.
+  I haven't run it on the clock yet.
+- The copy gain is scored on the same trained weights as its baseline, so run-to-run noise cancels.
+  The masking comparison is across runs with the same seed, which is noisier (hence the two replicates).
+- The steps-per-millinat rate comes from upstream's own record logs at 1,375 vs. 1,390 steps (`records/track_1_short/2026-07-13_PrefixTokenPrediction`), not from my runs.
+- Everything here ran on record #89 and #91 code.
+  The speedrun has moved on since.
+
+Everything below this line is the upstream README, unchanged.
+
+---
+
 # Modded-NanoGPT
 
 This repository hosts the *NanoGPT speedrun*, in which we (collaboratively|competitively) search for the fastest algorithm to use 8 NVIDIA H100 GPUs to train a language model that attains 3.28 cross-entropy loss on the [FineWeb](https://huggingface.co/datasets/HuggingFaceFW/fineweb) validation set.
