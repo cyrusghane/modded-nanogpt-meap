@@ -116,7 +116,8 @@ def masking():
         if os.path.isdir(rep):
             r = get("baseline_p0.0-0.0_seed%d_rep2" % seed)
             replicates.append({"seed": seed, "first": base[-1][1], "second": r[-1][1],
-                               "diff_millinats": abs(mn(base[-1][1] - r[-1][1]))})
+                               "diff_millinats": abs(mn(base[-1][1] - r[-1][1])),
+                               "diff_by_step": [(b[0], abs(mn(b[1] - x[1]))) for b, x in zip(base, r)]})
     gains = [p["gain_millinats"] for p in pairs]
     # Same-seed reruns: each pair of identical runs gives one estimate of the single-run variance, d^2 / 2.
     run_sd = math.sqrt(mean([r["diff_millinats"] ** 2 / 2 for r in replicates]))
@@ -258,6 +259,7 @@ def report(s):
     print("\nRun-to-run noise (the same code and seed, run twice)")
     for r in m["replicates"]:
         print("  seed %d: %.4f vs %.4f   differ by %.1f millinats" % (r["seed"], r["first"], r["second"], r["diff_millinats"]))
+        print("    at each checkpoint: " + "   ".join("%d: %.1f" % (st, d) for st, d in r["diff_by_step"]))
     print("  single-run sd %.2f, so a difference between two runs has sd %.2f" % (m["single_run_sd_millinats"], m["paired_difference_sd_millinats"]))
 
     print("\nCopying within a document (scored on the same weights as its baseline)")

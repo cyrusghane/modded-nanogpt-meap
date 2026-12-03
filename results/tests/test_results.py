@@ -45,6 +45,14 @@ class Results(unittest.TestCase):
         self.assertAlmostEqual(m["single_run_sd_millinats"], 1.50, places=2)
         self.assertAlmostEqual(m["paired_difference_sd_millinats"], 2.13, places=2)
 
+    def test_identical_runs_start_identical_and_drift(self):
+        for r in self.s["masking"]["replicates"]:
+            steps = [st for st, _ in r["diff_by_step"]]
+            self.assertEqual(steps, [0, 250, 500, 750, 1000, 1250, 1285])
+            self.assertEqual(r["diff_by_step"][0][1], 0.0)
+            self.assertAlmostEqual(r["diff_by_step"][-1][1], r["diff_millinats"], places=9)
+            self.assertGreater(max(d for _, d in r["diff_by_step"]), 3.0)
+
     def test_copying_gains_in_all_nine_runs(self):
         runs = self.s["copy"]["runs"]
         self.assertEqual(len(runs), 9)
