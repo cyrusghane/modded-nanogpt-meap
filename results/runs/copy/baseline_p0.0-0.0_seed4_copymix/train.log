@@ -1,0 +1,1546 @@
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+You are using version 1 of 'kernels-community/flash-attn3', but version 2 is available.
+
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]
+Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 816.59it/s]
+logs/4872e769-3edb-438d-ac06-c8fea108bf6c.txt
+Compiling model and warming up kernels (~7 minutes on first execution)
+Sampling steps [0, 1, 421, 422, 423, 424, 845, 846, 847, 848, 1268, 1269, 1270, 1271] for warmup
+Resetting Model
+step:0/1285 val_loss:10.8295 train_time:1396ms step_avg:1395.84ms
+step:0/1285 copy_mix base:10.829471 mix:9.807298 gain:1.022173 match_ms:226 fit_ms:1339
+copy_mix_table step:0 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:0 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:10.8303 mix:10.8303 gain:0.000000 p_miss:4403266,0,0,0,0 p_hit:34463,0,0,0,0
+copy_mix_table step:0 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.127 loss:10.8280 mix:9.8210 gain:0.353467 p_miss:3207792,0,0,0,0 p_hit:472555,0,0,0,0
+copy_mix_table step:0 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.136 loss:10.8301 mix:9.7374 gain:0.018324 p_miss:151586,0,0,0,0 p_hit:24248,0,0,0,0
+copy_mix_table step:0 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.140 loss:10.8305 mix:9.7059 gain:0.005589 p_miss:44738,0,0,0,0 p_hit:7371,0,0,0,0
+copy_mix_table step:0 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.268 loss:10.8313 mix:8.5074 gain:0.231306 p_miss:763860,0,0,0,0 p_hit:279852,0,0,0,0
+copy_mix_table step:0 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.212 loss:10.8295 mix:9.0787 gain:0.023379 p_miss:110759,0,0,0,0 p_hit:29257,0,0,0,0
+copy_mix_table step:0 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.198 loss:10.8286 mix:9.1598 gain:0.009113 p_miss:45783,0,0,0,0 p_hit:11474,0,0,0,0
+copy_mix_table step:0 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.394 loss:10.8306 mix:7.2429 gain:0.120491 p_miss:213729,0,0,0,0 p_hit:138433,0,0,0,0
+copy_mix_table step:0 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.343 loss:10.8314 mix:7.7450 gain:0.015562 p_miss:34667,0,0,0,0 p_hit:18201,0,0,0,0
+copy_mix_table step:0 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.309 loss:10.8292 mix:8.2512 gain:0.006316 p_miss:18139,0,0,0,0 p_hit:7553,0,0,0,0
+copy_mix_table step:0 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.478 loss:10.8286 mix:6.3321 gain:0.100699 p_miss:122299,0,0,0,0 p_hit:112525,0,0,0,0
+copy_mix_table step:0 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.409 loss:10.8295 mix:6.8165 gain:0.013550 p_miss:20044,0,0,0,0 p_hit:15361,0,0,0,0
+copy_mix_table step:0 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.399 loss:10.8309 mix:7.0468 gain:0.005937 p_miss:9674,0,0,0,0 p_hit:6776,0,0,0,0
+copy_mix_table step:0 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.604 loss:10.8279 mix:4.9951 gain:0.038016 p_miss:27285,0,0,0,0 p_hit:41058,0,0,0,0
+copy_mix_table step:0 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.555 loss:10.8286 mix:5.4882 gain:0.005315 p_miss:4627,0,0,0,0 p_hit:5808,0,0,0,0
+copy_mix_table step:0 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.504 loss:10.8294 mix:5.9148 gain:0.002489 p_miss:2561,0,0,0,0 p_hit:2749,0,0,0,0
+copy_mix_table step:0 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.699 loss:10.8264 mix:3.8144 gain:0.029147 p_miss:12910,0,0,0,0 p_hit:30676,0,0,0,0
+copy_mix_table step:0 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.660 loss:10.8283 mix:3.8487 gain:0.004331 p_miss:1945,0,0,0,0 p_hit:4562,0,0,0,0
+copy_mix_table step:0 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.611 loss:10.8289 mix:4.0078 gain:0.001887 p_miss:904,0,0,0,0 p_hit:1997,0,0,0,0
+copy_mix_table step:0 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.819 loss:10.8224 mix:2.5849 gain:0.011379 p_miss:2800,0,0,0,0 p_hit:11685,0,0,0,0
+copy_mix_table step:0 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.837 loss:10.8281 mix:2.7465 gain:0.001897 p_miss:507,0,0,0,0 p_hit:1954,0,0,0,0
+copy_mix_table step:0 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.745 loss:10.8347 mix:2.6569 gain:0.000884 p_miss:225,0,0,0,0 p_hit:909,0,0,0,0
+copy_mix_table step:0 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.869 loss:10.8232 mix:2.1153 gain:0.008812 p_miss:1648,0,0,0,0 p_hit:8963,0,0,0,0
+copy_mix_table step:0 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.893 loss:10.8229 mix:1.9211 gain:0.001661 p_miss:274,0,0,0,0 p_hit:1682,0,0,0,0
+copy_mix_table step:0 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.698 loss:10.8278 mix:2.1098 gain:0.000781 p_miss:141,0,0,0,0 p_hit:798,0,0,0,0
+copy_mix_table step:0 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.884 loss:10.8238 mix:1.1287 gain:0.003890 p_miss:329,0,0,0,0 p_hit:3878,0,0,0,0
+copy_mix_table step:0 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.902 loss:10.8356 mix:1.2719 gain:0.000744 p_miss:73,0,0,0,0 p_hit:743,0,0,0,0
+copy_mix_table step:0 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.793 loss:10.8275 mix:0.8794 gain:0.000410 p_miss:23,0,0,0,0 p_hit:409,0,0,0,0
+copy_mix_table step:0 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.920 loss:10.8247 mix:1.0708 gain:0.004612 p_miss:369,0,0,0,0 p_hit:4589,0,0,0,0
+copy_mix_table step:0 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.917 loss:10.8318 mix:0.6925 gain:0.001332 p_miss:63,0,0,0,0 p_hit:1314,0,0,0,0
+copy_mix_table step:0 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.767 loss:10.8270 mix:0.8279 gain:0.000855 p_miss:42,0,0,0,0 p_hit:855,0,0,0,0
+step:1/1285 train_time:1682ms step_avg:1681.84ms
+step:2/1285 train_time:1896ms step_avg:948.00ms
+step:3/1285 train_time:2129ms step_avg:709.64ms
+step:4/1285 train_time:2361ms step_avg:590.29ms
+step:5/1285 train_time:2599ms step_avg:519.87ms
+step:6/1285 train_time:2835ms step_avg:472.55ms
+step:7/1285 train_time:3070ms step_avg:438.56ms
+step:8/1285 train_time:3303ms step_avg:412.86ms
+step:9/1285 train_time:3539ms step_avg:393.20ms
+step:10/1285 train_time:3777ms step_avg:377.65ms
+step:11/1285 train_time:4012ms step_avg:364.77ms
+step:12/1285 train_time:4246ms step_avg:353.86ms
+step:13/1285 train_time:4483ms step_avg:344.83ms
+step:14/1285 train_time:4719ms step_avg:337.10ms
+step:15/1285 train_time:4956ms step_avg:330.43ms
+step:16/1285 train_time:5191ms step_avg:324.46ms
+step:17/1285 train_time:5426ms step_avg:319.20ms
+step:18/1285 train_time:5663ms step_avg:314.59ms
+step:19/1285 train_time:5899ms step_avg:310.48ms
+step:20/1285 train_time:6135ms step_avg:306.76ms
+step:21/1285 train_time:6371ms step_avg:303.39ms
+step:22/1285 train_time:6606ms step_avg:300.29ms
+step:23/1285 train_time:6842ms step_avg:297.48ms
+step:24/1285 train_time:7077ms step_avg:294.89ms
+step:25/1285 train_time:7313ms step_avg:292.52ms
+step:26/1285 train_time:7549ms step_avg:290.33ms
+step:27/1285 train_time:7785ms step_avg:288.33ms
+step:28/1285 train_time:8021ms step_avg:286.47ms
+step:29/1285 train_time:8257ms step_avg:284.71ms
+step:30/1285 train_time:8493ms step_avg:283.11ms
+step:31/1285 train_time:8729ms step_avg:281.57ms
+step:32/1285 train_time:8965ms step_avg:280.15ms
+step:33/1285 train_time:9201ms step_avg:278.81ms
+step:34/1285 train_time:9436ms step_avg:277.53ms
+step:35/1285 train_time:9672ms step_avg:276.34ms
+step:36/1285 train_time:9907ms step_avg:275.19ms
+step:37/1285 train_time:10142ms step_avg:274.10ms
+step:38/1285 train_time:10376ms step_avg:273.06ms
+step:39/1285 train_time:10612ms step_avg:272.10ms
+step:40/1285 train_time:10847ms step_avg:271.17ms
+step:41/1285 train_time:11083ms step_avg:270.33ms
+step:42/1285 train_time:11319ms step_avg:269.50ms
+step:43/1285 train_time:11555ms step_avg:268.73ms
+step:44/1285 train_time:11791ms step_avg:267.97ms
+step:45/1285 train_time:12026ms step_avg:267.25ms
+step:46/1285 train_time:12262ms step_avg:266.56ms
+step:47/1285 train_time:12497ms step_avg:265.89ms
+step:48/1285 train_time:12732ms step_avg:265.26ms
+step:49/1285 train_time:12968ms step_avg:264.66ms
+step:50/1285 train_time:13205ms step_avg:264.11ms
+step:51/1285 train_time:13441ms step_avg:263.54ms
+step:52/1285 train_time:13675ms step_avg:262.99ms
+step:53/1285 train_time:13912ms step_avg:262.49ms
+step:54/1285 train_time:14147ms step_avg:261.98ms
+step:55/1285 train_time:14383ms step_avg:261.50ms
+step:56/1285 train_time:14617ms step_avg:261.02ms
+step:57/1285 train_time:14853ms step_avg:260.58ms
+step:58/1285 train_time:15088ms step_avg:260.14ms
+step:59/1285 train_time:15325ms step_avg:259.74ms
+step:60/1285 train_time:15560ms step_avg:259.34ms
+step:61/1285 train_time:15796ms step_avg:258.95ms
+step:62/1285 train_time:16032ms step_avg:258.58ms
+step:63/1285 train_time:16267ms step_avg:258.20ms
+step:64/1285 train_time:16503ms step_avg:257.85ms
+step:65/1285 train_time:16738ms step_avg:257.50ms
+step:66/1285 train_time:16975ms step_avg:257.19ms
+step:67/1285 train_time:17211ms step_avg:256.88ms
+step:68/1285 train_time:17447ms step_avg:256.57ms
+step:69/1285 train_time:17683ms step_avg:256.28ms
+step:70/1285 train_time:17918ms step_avg:255.98ms
+step:71/1285 train_time:18155ms step_avg:255.70ms
+step:72/1285 train_time:18391ms step_avg:255.43ms
+step:73/1285 train_time:18627ms step_avg:255.16ms
+step:74/1285 train_time:18862ms step_avg:254.89ms
+step:75/1285 train_time:19097ms step_avg:254.63ms
+step:76/1285 train_time:19334ms step_avg:254.40ms
+step:77/1285 train_time:19570ms step_avg:254.16ms
+step:78/1285 train_time:19805ms step_avg:253.91ms
+step:79/1285 train_time:20041ms step_avg:253.68ms
+step:80/1285 train_time:20276ms step_avg:253.45ms
+step:81/1285 train_time:20513ms step_avg:253.25ms
+step:82/1285 train_time:20748ms step_avg:253.02ms
+step:83/1285 train_time:20984ms step_avg:252.82ms
+step:84/1285 train_time:21220ms step_avg:252.62ms
+step:85/1285 train_time:21457ms step_avg:252.43ms
+step:86/1285 train_time:21692ms step_avg:252.23ms
+step:87/1285 train_time:21927ms step_avg:252.04ms
+step:88/1285 train_time:22164ms step_avg:251.86ms
+step:89/1285 train_time:22399ms step_avg:251.68ms
+step:90/1285 train_time:22636ms step_avg:251.51ms
+step:91/1285 train_time:22871ms step_avg:251.33ms
+step:92/1285 train_time:23106ms step_avg:251.16ms
+step:93/1285 train_time:23343ms step_avg:251.00ms
+step:94/1285 train_time:23578ms step_avg:250.83ms
+step:95/1285 train_time:23815ms step_avg:250.68ms
+step:96/1285 train_time:24051ms step_avg:250.53ms
+step:97/1285 train_time:24286ms step_avg:250.37ms
+step:98/1285 train_time:24521ms step_avg:250.22ms
+step:99/1285 train_time:24757ms step_avg:250.07ms
+step:100/1285 train_time:24993ms step_avg:249.93ms
+step:101/1285 train_time:25229ms step_avg:249.79ms
+step:102/1285 train_time:25464ms step_avg:249.65ms
+step:103/1285 train_time:25700ms step_avg:249.52ms
+step:104/1285 train_time:25935ms step_avg:249.38ms
+step:105/1285 train_time:26173ms step_avg:249.27ms
+step:106/1285 train_time:26409ms step_avg:249.14ms
+step:107/1285 train_time:26645ms step_avg:249.02ms
+step:108/1285 train_time:26881ms step_avg:248.89ms
+step:109/1285 train_time:27117ms step_avg:248.78ms
+step:110/1285 train_time:27353ms step_avg:248.67ms
+step:111/1285 train_time:27589ms step_avg:248.55ms
+step:112/1285 train_time:27824ms step_avg:248.43ms
+step:113/1285 train_time:28060ms step_avg:248.32ms
+step:114/1285 train_time:28295ms step_avg:248.20ms
+step:115/1285 train_time:28531ms step_avg:248.10ms
+step:116/1285 train_time:28768ms step_avg:248.00ms
+step:117/1285 train_time:29003ms step_avg:247.89ms
+step:118/1285 train_time:29239ms step_avg:247.78ms
+step:119/1285 train_time:29475ms step_avg:247.69ms
+step:120/1285 train_time:29711ms step_avg:247.59ms
+step:121/1285 train_time:29946ms step_avg:247.49ms
+step:122/1285 train_time:30182ms step_avg:247.40ms
+step:123/1285 train_time:30418ms step_avg:247.30ms
+step:124/1285 train_time:30654ms step_avg:247.21ms
+step:125/1285 train_time:30890ms step_avg:247.12ms
+step:126/1285 train_time:31126ms step_avg:247.03ms
+step:127/1285 train_time:31362ms step_avg:246.95ms
+step:128/1285 train_time:31597ms step_avg:246.85ms
+step:129/1285 train_time:31832ms step_avg:246.76ms
+step:130/1285 train_time:32069ms step_avg:246.68ms
+step:131/1285 train_time:32304ms step_avg:246.60ms
+step:132/1285 train_time:32540ms step_avg:246.51ms
+step:133/1285 train_time:32776ms step_avg:246.44ms
+step:134/1285 train_time:33012ms step_avg:246.36ms
+step:135/1285 train_time:33248ms step_avg:246.28ms
+step:136/1285 train_time:33484ms step_avg:246.21ms
+step:137/1285 train_time:33719ms step_avg:246.13ms
+step:138/1285 train_time:33956ms step_avg:246.06ms
+step:139/1285 train_time:34191ms step_avg:245.98ms
+step:140/1285 train_time:34428ms step_avg:245.91ms
+step:141/1285 train_time:34663ms step_avg:245.84ms
+step:142/1285 train_time:34899ms step_avg:245.77ms
+step:143/1285 train_time:35133ms step_avg:245.69ms
+step:144/1285 train_time:35370ms step_avg:245.62ms
+step:145/1285 train_time:35605ms step_avg:245.55ms
+step:146/1285 train_time:35841ms step_avg:245.49ms
+step:147/1285 train_time:36077ms step_avg:245.42ms
+step:148/1285 train_time:36313ms step_avg:245.36ms
+step:149/1285 train_time:36549ms step_avg:245.29ms
+step:150/1285 train_time:36786ms step_avg:245.24ms
+step:151/1285 train_time:37022ms step_avg:245.18ms
+step:152/1285 train_time:37257ms step_avg:245.11ms
+step:153/1285 train_time:37493ms step_avg:245.05ms
+step:154/1285 train_time:37729ms step_avg:245.00ms
+step:155/1285 train_time:37965ms step_avg:244.94ms
+step:156/1285 train_time:38200ms step_avg:244.87ms
+step:157/1285 train_time:38435ms step_avg:244.81ms
+step:158/1285 train_time:38671ms step_avg:244.76ms
+step:159/1285 train_time:38907ms step_avg:244.70ms
+step:160/1285 train_time:39143ms step_avg:244.64ms
+step:161/1285 train_time:39377ms step_avg:244.58ms
+step:162/1285 train_time:39614ms step_avg:244.53ms
+step:163/1285 train_time:39850ms step_avg:244.48ms
+step:164/1285 train_time:40086ms step_avg:244.43ms
+step:165/1285 train_time:40323ms step_avg:244.38ms
+step:166/1285 train_time:40559ms step_avg:244.33ms
+step:167/1285 train_time:40795ms step_avg:244.28ms
+step:168/1285 train_time:41031ms step_avg:244.23ms
+step:169/1285 train_time:41266ms step_avg:244.18ms
+step:170/1285 train_time:41500ms step_avg:244.12ms
+step:171/1285 train_time:41736ms step_avg:244.07ms
+step:172/1285 train_time:41973ms step_avg:244.03ms
+step:173/1285 train_time:42208ms step_avg:243.97ms
+step:174/1285 train_time:42445ms step_avg:243.93ms
+step:175/1285 train_time:42680ms step_avg:243.88ms
+step:176/1285 train_time:42915ms step_avg:243.84ms
+step:177/1285 train_time:43151ms step_avg:243.79ms
+step:178/1285 train_time:43387ms step_avg:243.75ms
+step:179/1285 train_time:43623ms step_avg:243.70ms
+step:180/1285 train_time:43858ms step_avg:243.66ms
+step:181/1285 train_time:44094ms step_avg:243.62ms
+step:182/1285 train_time:44330ms step_avg:243.57ms
+step:183/1285 train_time:44566ms step_avg:243.53ms
+step:184/1285 train_time:44803ms step_avg:243.49ms
+step:185/1285 train_time:45039ms step_avg:243.46ms
+step:186/1285 train_time:45276ms step_avg:243.42ms
+step:187/1285 train_time:45511ms step_avg:243.37ms
+step:188/1285 train_time:45746ms step_avg:243.33ms
+step:189/1285 train_time:45983ms step_avg:243.29ms
+step:190/1285 train_time:46218ms step_avg:243.25ms
+step:191/1285 train_time:46455ms step_avg:243.22ms
+step:192/1285 train_time:46690ms step_avg:243.18ms
+step:193/1285 train_time:46925ms step_avg:243.13ms
+step:194/1285 train_time:47161ms step_avg:243.10ms
+step:195/1285 train_time:47398ms step_avg:243.07ms
+step:196/1285 train_time:47634ms step_avg:243.03ms
+step:197/1285 train_time:47869ms step_avg:242.99ms
+step:198/1285 train_time:48105ms step_avg:242.95ms
+step:199/1285 train_time:48341ms step_avg:242.92ms
+step:200/1285 train_time:48577ms step_avg:242.88ms
+step:201/1285 train_time:48813ms step_avg:242.85ms
+step:202/1285 train_time:49050ms step_avg:242.82ms
+step:203/1285 train_time:49286ms step_avg:242.79ms
+step:204/1285 train_time:49521ms step_avg:242.75ms
+step:205/1285 train_time:49757ms step_avg:242.71ms
+step:206/1285 train_time:49993ms step_avg:242.68ms
+step:207/1285 train_time:50228ms step_avg:242.65ms
+step:208/1285 train_time:50465ms step_avg:242.62ms
+step:209/1285 train_time:50700ms step_avg:242.58ms
+step:210/1285 train_time:50935ms step_avg:242.55ms
+step:211/1285 train_time:51172ms step_avg:242.52ms
+step:212/1285 train_time:51407ms step_avg:242.48ms
+step:213/1285 train_time:51642ms step_avg:242.45ms
+step:214/1285 train_time:51878ms step_avg:242.42ms
+step:215/1285 train_time:52114ms step_avg:242.39ms
+step:216/1285 train_time:52351ms step_avg:242.37ms
+step:217/1285 train_time:52586ms step_avg:242.33ms
+step:218/1285 train_time:52822ms step_avg:242.30ms
+step:219/1285 train_time:53057ms step_avg:242.27ms
+step:220/1285 train_time:53294ms step_avg:242.24ms
+step:221/1285 train_time:53530ms step_avg:242.21ms
+step:222/1285 train_time:53766ms step_avg:242.19ms
+step:223/1285 train_time:54001ms step_avg:242.16ms
+step:224/1285 train_time:54236ms step_avg:242.13ms
+step:225/1285 train_time:54473ms step_avg:242.10ms
+step:226/1285 train_time:54708ms step_avg:242.07ms
+step:227/1285 train_time:54943ms step_avg:242.04ms
+step:228/1285 train_time:55178ms step_avg:242.01ms
+step:229/1285 train_time:55415ms step_avg:241.99ms
+step:230/1285 train_time:55652ms step_avg:241.96ms
+step:231/1285 train_time:55887ms step_avg:241.93ms
+step:232/1285 train_time:56123ms step_avg:241.91ms
+step:233/1285 train_time:56360ms step_avg:241.89ms
+step:234/1285 train_time:56597ms step_avg:241.87ms
+step:235/1285 train_time:56833ms step_avg:241.84ms
+step:236/1285 train_time:57068ms step_avg:241.82ms
+step:237/1285 train_time:57304ms step_avg:241.79ms
+step:238/1285 train_time:57541ms step_avg:241.77ms
+step:239/1285 train_time:57777ms step_avg:241.74ms
+step:240/1285 train_time:58013ms step_avg:241.72ms
+step:241/1285 train_time:58248ms step_avg:241.69ms
+step:242/1285 train_time:58484ms step_avg:241.67ms
+step:243/1285 train_time:58720ms step_avg:241.64ms
+step:244/1285 train_time:58956ms step_avg:241.62ms
+step:245/1285 train_time:59193ms step_avg:241.60ms
+step:246/1285 train_time:59428ms step_avg:241.58ms
+step:247/1285 train_time:59664ms step_avg:241.55ms
+step:248/1285 train_time:59899ms step_avg:241.53ms
+step:249/1285 train_time:60136ms step_avg:241.51ms
+step:250/1285 train_time:60371ms step_avg:241.49ms
+step:250/1285 val_loss:4.5020 train_time:61775ms step_avg:247.10ms
+step:250/1285 copy_mix base:4.502010 mix:4.455799 gain:0.046212 match_ms:198 fit_ms:1403
+copy_mix_table step:250 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:250 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:4.4616 mix:4.4616 gain:0.000000 p_miss:1769166,1333631,1186200,114265,4 p_hit:1475,11849,19656,1482,1
+copy_mix_table step:250 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.017 loss:4.7871 mix:4.7758 gain:0.003967 p_miss:1669438,947538,556060,34756,0 p_hit:20848,82310,261687,107706,4
+copy_mix_table step:250 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.067 loss:4.5812 mix:4.4611 gain:0.002014 p_miss:67910,47505,34575,1596,0 p_hit:4892,6116,11334,1906,0
+copy_mix_table step:250 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.065 loss:4.5383 mix:4.4138 gain:0.000619 p_miss:19628,13849,10657,604,0 p_hit:1449,1830,3588,504,0
+copy_mix_table step:250 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.072 loss:4.3489 mix:4.2966 gain:0.005205 p_miss:418203,223015,106990,15652,0 p_hit:10900,36242,142156,90553,1
+copy_mix_table step:250 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.112 loss:4.8730 mix:4.6579 gain:0.002873 p_miss:60026,32931,17197,605,0 p_hit:5789,6261,12393,4814,0
+copy_mix_table step:250 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.101 loss:4.8754 mix:4.6726 gain:0.001107 p_miss:24374,13372,7806,231,0 p_hit:2286,2485,5302,1401,0
+copy_mix_table step:250 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.159 loss:3.7508 mix:3.6340 gain:0.003924 p_miss:110584,66187,35715,1243,0 p_hit:5119,14228,72889,46196,1
+copy_mix_table step:250 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.221 loss:4.4348 mix:3.9463 gain:0.002463 p_miss:17856,10625,5989,197,0 p_hit:3893,3467,6866,3975,0
+copy_mix_table step:250 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.199 loss:4.6445 mix:4.2608 gain:0.000940 p_miss:9685,5351,3004,99,0 p_hit:1595,1544,2988,1426,0
+copy_mix_table step:250 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.252 loss:3.4157 mix:3.2179 gain:0.004429 p_miss:62832,38039,20751,677,0 p_hit:4415,11158,60323,36626,3
+copy_mix_table step:250 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.301 loss:4.2634 mix:3.4829 gain:0.002635 p_miss:10086,6221,3567,170,0 p_hit:3718,3144,5460,3038,1
+copy_mix_table step:250 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.294 loss:4.3628 mix:3.6482 gain:0.001121 p_miss:4989,2944,1676,65,0 p_hit:1608,1444,2399,1325,0
+copy_mix_table step:250 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.408 loss:3.0010 mix:2.6368 gain:0.002374 p_miss:14272,8185,4640,188,0 p_hit:1850,3955,22638,12615,0
+copy_mix_table step:250 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.468 loss:4.2224 mix:2.9541 gain:0.001262 p_miss:2389,1368,826,44,0 p_hit:1615,1216,2083,894,0
+copy_mix_table step:250 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.418 loss:4.2481 mix:3.1271 gain:0.000568 p_miss:1338,767,425,31,0 p_hit:761,583,897,508,0
+copy_mix_table step:250 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.544 loss:2.6595 mix:2.0889 gain:0.002372 p_miss:6822,3835,2154,99,0 p_hit:1540,3155,16742,9239,0
+copy_mix_table step:250 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.597 loss:4.0493 mix:2.1233 gain:0.001195 p_miss:979,559,386,21,0 p_hit:1401,946,1582,633,0
+copy_mix_table step:250 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.545 loss:4.1930 mix:2.2309 gain:0.000543 p_miss:464,239,186,15,0 p_hit:621,498,691,187,0
+copy_mix_table step:250 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.731 loss:2.3630 mix:1.4943 gain:0.001200 p_miss:1566,736,480,18,0 p_hit:709,1275,6206,3495,0
+copy_mix_table step:250 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.806 loss:4.1551 mix:1.5238 gain:0.000618 p_miss:238,161,102,6,0 p_hit:647,490,615,202,0
+copy_mix_table step:250 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.704 loss:4.1865 mix:1.4425 gain:0.000297 p_miss:99,65,59,2,0 p_hit:330,223,281,75,0
+copy_mix_table step:250 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.802 loss:2.2614 mix:1.2519 gain:0.001021 p_miss:949,443,229,27,0 p_hit:577,1035,4809,2542,0
+copy_mix_table step:250 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.876 loss:4.3959 mix:1.1676 gain:0.000602 p_miss:150,81,43,0,0 p_hit:658,416,485,123,0
+copy_mix_table step:250 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.645 loss:4.3003 mix:1.2650 gain:0.000272 p_miss:74,39,28,0,0 p_hit:303,200,246,49,0
+copy_mix_table step:250 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.830 loss:2.0453 mix:0.6914 gain:0.000543 p_miss:179,85,59,6,0 p_hit:288,517,2018,1050,5
+copy_mix_table step:250 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.887 loss:4.5176 mix:0.8305 gain:0.000287 p_miss:41,20,12,0,0 p_hit:300,187,211,45,0
+copy_mix_table step:250 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.768 loss:4.4173 mix:0.4877 gain:0.000162 p_miss:7,4,11,1,0 p_hit:166,109,115,19,0
+copy_mix_table step:250 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.895 loss:2.2125 mix:0.6605 gain:0.000734 p_miss:214,94,59,2,0 p_hit:429,672,2381,1107,0
+copy_mix_table step:250 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.907 loss:4.4661 mix:0.4506 gain:0.000527 p_miss:38,13,12,0,0 p_hit:536,361,384,33,0
+copy_mix_table step:250 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.757 loss:4.4597 mix:0.4962 gain:0.000339 p_miss:12,19,11,0,0 p_hit:331,287,216,21,0
+step:251/1285 train_time:61986ms step_avg:246.96ms
+step:252/1285 train_time:62212ms step_avg:246.87ms
+step:253/1285 train_time:62447ms step_avg:246.83ms
+step:254/1285 train_time:62683ms step_avg:246.78ms
+step:255/1285 train_time:62921ms step_avg:246.75ms
+step:256/1285 train_time:63155ms step_avg:246.70ms
+step:257/1285 train_time:63392ms step_avg:246.66ms
+step:258/1285 train_time:63629ms step_avg:246.62ms
+step:259/1285 train_time:63866ms step_avg:246.59ms
+step:260/1285 train_time:64101ms step_avg:246.54ms
+step:261/1285 train_time:64337ms step_avg:246.50ms
+step:262/1285 train_time:64574ms step_avg:246.46ms
+step:263/1285 train_time:64811ms step_avg:246.43ms
+step:264/1285 train_time:65047ms step_avg:246.39ms
+step:265/1285 train_time:65282ms step_avg:246.35ms
+step:266/1285 train_time:65518ms step_avg:246.31ms
+step:267/1285 train_time:65755ms step_avg:246.27ms
+step:268/1285 train_time:65990ms step_avg:246.23ms
+step:269/1285 train_time:66226ms step_avg:246.19ms
+step:270/1285 train_time:66462ms step_avg:246.15ms
+step:271/1285 train_time:66698ms step_avg:246.12ms
+step:272/1285 train_time:66934ms step_avg:246.08ms
+step:273/1285 train_time:67170ms step_avg:246.04ms
+step:274/1285 train_time:67405ms step_avg:246.00ms
+step:275/1285 train_time:67641ms step_avg:245.97ms
+step:276/1285 train_time:67878ms step_avg:245.93ms
+step:277/1285 train_time:68113ms step_avg:245.90ms
+step:278/1285 train_time:68349ms step_avg:245.86ms
+step:279/1285 train_time:68585ms step_avg:245.82ms
+step:280/1285 train_time:68821ms step_avg:245.79ms
+step:281/1285 train_time:69057ms step_avg:245.76ms
+step:282/1285 train_time:69294ms step_avg:245.72ms
+step:283/1285 train_time:69529ms step_avg:245.68ms
+step:284/1285 train_time:69765ms step_avg:245.65ms
+step:285/1285 train_time:70000ms step_avg:245.62ms
+step:286/1285 train_time:70236ms step_avg:245.58ms
+step:287/1285 train_time:70471ms step_avg:245.55ms
+step:288/1285 train_time:70708ms step_avg:245.51ms
+step:289/1285 train_time:70944ms step_avg:245.48ms
+step:290/1285 train_time:71179ms step_avg:245.45ms
+step:291/1285 train_time:71421ms step_avg:245.43ms
+step:292/1285 train_time:71649ms step_avg:245.37ms
+step:293/1285 train_time:71885ms step_avg:245.34ms
+step:294/1285 train_time:72120ms step_avg:245.31ms
+step:295/1285 train_time:72356ms step_avg:245.28ms
+step:296/1285 train_time:72592ms step_avg:245.24ms
+step:297/1285 train_time:72828ms step_avg:245.21ms
+step:298/1285 train_time:73065ms step_avg:245.18ms
+step:299/1285 train_time:73300ms step_avg:245.15ms
+step:300/1285 train_time:73536ms step_avg:245.12ms
+step:301/1285 train_time:73772ms step_avg:245.09ms
+step:302/1285 train_time:74007ms step_avg:245.06ms
+step:303/1285 train_time:74243ms step_avg:245.03ms
+step:304/1285 train_time:74478ms step_avg:244.99ms
+step:305/1285 train_time:74715ms step_avg:244.97ms
+step:306/1285 train_time:74950ms step_avg:244.94ms
+step:307/1285 train_time:75186ms step_avg:244.91ms
+step:308/1285 train_time:75422ms step_avg:244.88ms
+step:309/1285 train_time:75657ms step_avg:244.85ms
+step:310/1285 train_time:75893ms step_avg:244.82ms
+step:311/1285 train_time:76129ms step_avg:244.79ms
+step:312/1285 train_time:76365ms step_avg:244.76ms
+step:313/1285 train_time:76600ms step_avg:244.73ms
+step:314/1285 train_time:76835ms step_avg:244.70ms
+step:315/1285 train_time:77071ms step_avg:244.67ms
+step:316/1285 train_time:77307ms step_avg:244.64ms
+step:317/1285 train_time:77544ms step_avg:244.62ms
+step:318/1285 train_time:77779ms step_avg:244.59ms
+step:319/1285 train_time:78014ms step_avg:244.56ms
+step:320/1285 train_time:78249ms step_avg:244.53ms
+step:321/1285 train_time:78486ms step_avg:244.50ms
+step:322/1285 train_time:78721ms step_avg:244.48ms
+step:323/1285 train_time:78956ms step_avg:244.45ms
+step:324/1285 train_time:79192ms step_avg:244.42ms
+step:325/1285 train_time:79428ms step_avg:244.39ms
+step:326/1285 train_time:79664ms step_avg:244.37ms
+step:327/1285 train_time:79900ms step_avg:244.34ms
+step:328/1285 train_time:80136ms step_avg:244.32ms
+step:329/1285 train_time:80372ms step_avg:244.29ms
+step:330/1285 train_time:80608ms step_avg:244.27ms
+step:331/1285 train_time:80844ms step_avg:244.24ms
+step:332/1285 train_time:81079ms step_avg:244.21ms
+step:333/1285 train_time:81314ms step_avg:244.19ms
+step:334/1285 train_time:81549ms step_avg:244.16ms
+step:335/1285 train_time:81785ms step_avg:244.14ms
+step:336/1285 train_time:82020ms step_avg:244.11ms
+step:337/1285 train_time:82255ms step_avg:244.08ms
+step:338/1285 train_time:82491ms step_avg:244.06ms
+step:339/1285 train_time:82728ms step_avg:244.03ms
+step:340/1285 train_time:82963ms step_avg:244.01ms
+step:341/1285 train_time:83198ms step_avg:243.98ms
+step:342/1285 train_time:83434ms step_avg:243.96ms
+step:343/1285 train_time:83670ms step_avg:243.94ms
+step:344/1285 train_time:83905ms step_avg:243.91ms
+step:345/1285 train_time:84140ms step_avg:243.88ms
+step:346/1285 train_time:84375ms step_avg:243.86ms
+step:347/1285 train_time:84609ms step_avg:243.83ms
+step:348/1285 train_time:84845ms step_avg:243.81ms
+step:349/1285 train_time:85080ms step_avg:243.78ms
+step:350/1285 train_time:85317ms step_avg:243.76ms
+step:351/1285 train_time:85552ms step_avg:243.74ms
+step:352/1285 train_time:85788ms step_avg:243.72ms
+step:353/1285 train_time:86023ms step_avg:243.69ms
+step:354/1285 train_time:86257ms step_avg:243.66ms
+step:355/1285 train_time:86492ms step_avg:243.64ms
+step:356/1285 train_time:86727ms step_avg:243.62ms
+step:357/1285 train_time:86964ms step_avg:243.60ms
+step:358/1285 train_time:87198ms step_avg:243.57ms
+step:359/1285 train_time:87433ms step_avg:243.55ms
+step:360/1285 train_time:87668ms step_avg:243.52ms
+step:361/1285 train_time:87904ms step_avg:243.50ms
+step:362/1285 train_time:88140ms step_avg:243.48ms
+step:363/1285 train_time:88375ms step_avg:243.46ms
+step:364/1285 train_time:88610ms step_avg:243.43ms
+step:365/1285 train_time:88846ms step_avg:243.41ms
+step:366/1285 train_time:89081ms step_avg:243.39ms
+step:367/1285 train_time:89316ms step_avg:243.37ms
+step:368/1285 train_time:89551ms step_avg:243.35ms
+step:369/1285 train_time:89787ms step_avg:243.32ms
+step:370/1285 train_time:90023ms step_avg:243.30ms
+step:371/1285 train_time:90257ms step_avg:243.28ms
+step:372/1285 train_time:90494ms step_avg:243.26ms
+step:373/1285 train_time:90729ms step_avg:243.24ms
+step:374/1285 train_time:90964ms step_avg:243.22ms
+step:375/1285 train_time:91199ms step_avg:243.20ms
+step:376/1285 train_time:91435ms step_avg:243.18ms
+step:377/1285 train_time:91670ms step_avg:243.16ms
+step:378/1285 train_time:91906ms step_avg:243.14ms
+step:379/1285 train_time:92140ms step_avg:243.11ms
+step:380/1285 train_time:92375ms step_avg:243.09ms
+step:381/1285 train_time:92610ms step_avg:243.07ms
+step:382/1285 train_time:92846ms step_avg:243.05ms
+step:383/1285 train_time:93081ms step_avg:243.03ms
+step:384/1285 train_time:93317ms step_avg:243.01ms
+step:385/1285 train_time:93552ms step_avg:242.99ms
+step:386/1285 train_time:93789ms step_avg:242.98ms
+step:387/1285 train_time:94024ms step_avg:242.96ms
+step:388/1285 train_time:94259ms step_avg:242.94ms
+step:389/1285 train_time:94494ms step_avg:242.92ms
+step:390/1285 train_time:94729ms step_avg:242.90ms
+step:391/1285 train_time:94965ms step_avg:242.88ms
+step:392/1285 train_time:95200ms step_avg:242.86ms
+step:393/1285 train_time:95435ms step_avg:242.84ms
+step:394/1285 train_time:95670ms step_avg:242.82ms
+step:395/1285 train_time:95906ms step_avg:242.80ms
+step:396/1285 train_time:96141ms step_avg:242.78ms
+step:397/1285 train_time:96376ms step_avg:242.76ms
+step:398/1285 train_time:96611ms step_avg:242.74ms
+step:399/1285 train_time:96847ms step_avg:242.72ms
+step:400/1285 train_time:97082ms step_avg:242.70ms
+step:401/1285 train_time:97316ms step_avg:242.68ms
+step:402/1285 train_time:97551ms step_avg:242.66ms
+step:403/1285 train_time:97787ms step_avg:242.65ms
+step:404/1285 train_time:98022ms step_avg:242.63ms
+step:405/1285 train_time:98258ms step_avg:242.61ms
+step:406/1285 train_time:98493ms step_avg:242.59ms
+step:407/1285 train_time:98727ms step_avg:242.57ms
+step:408/1285 train_time:98962ms step_avg:242.55ms
+step:409/1285 train_time:99197ms step_avg:242.54ms
+step:410/1285 train_time:99433ms step_avg:242.52ms
+step:411/1285 train_time:99667ms step_avg:242.50ms
+step:412/1285 train_time:99902ms step_avg:242.48ms
+step:413/1285 train_time:100137ms step_avg:242.46ms
+step:414/1285 train_time:100373ms step_avg:242.45ms
+step:415/1285 train_time:100609ms step_avg:242.43ms
+step:416/1285 train_time:100845ms step_avg:242.42ms
+step:417/1285 train_time:101081ms step_avg:242.40ms
+step:418/1285 train_time:101316ms step_avg:242.38ms
+step:419/1285 train_time:101550ms step_avg:242.36ms
+step:420/1285 train_time:101785ms step_avg:242.35ms
+step:421/1285 train_time:102020ms step_avg:242.33ms
+step:422/1285 train_time:102255ms step_avg:242.31ms
+step:423/1285 train_time:102490ms step_avg:242.29ms
+step:424/1285 train_time:102905ms step_avg:242.70ms
+step:425/1285 train_time:103338ms step_avg:243.15ms
+step:426/1285 train_time:103770ms step_avg:243.59ms
+step:427/1285 train_time:104208ms step_avg:244.05ms
+step:428/1285 train_time:104643ms step_avg:244.49ms
+step:429/1285 train_time:105078ms step_avg:244.94ms
+step:430/1285 train_time:105510ms step_avg:245.37ms
+step:431/1285 train_time:105945ms step_avg:245.81ms
+step:432/1285 train_time:106379ms step_avg:246.25ms
+step:433/1285 train_time:106814ms step_avg:246.68ms
+step:434/1285 train_time:107248ms step_avg:247.12ms
+step:435/1285 train_time:107683ms step_avg:247.55ms
+step:436/1285 train_time:108120ms step_avg:247.98ms
+step:437/1285 train_time:108557ms step_avg:248.41ms
+step:438/1285 train_time:108992ms step_avg:248.84ms
+step:439/1285 train_time:109429ms step_avg:249.27ms
+step:440/1285 train_time:109864ms step_avg:249.69ms
+step:441/1285 train_time:110298ms step_avg:250.11ms
+step:442/1285 train_time:110731ms step_avg:250.52ms
+step:443/1285 train_time:111167ms step_avg:250.94ms
+step:444/1285 train_time:111600ms step_avg:251.35ms
+step:445/1285 train_time:112036ms step_avg:251.77ms
+step:446/1285 train_time:112471ms step_avg:252.18ms
+step:447/1285 train_time:112906ms step_avg:252.59ms
+step:448/1285 train_time:113339ms step_avg:252.99ms
+step:449/1285 train_time:113773ms step_avg:253.39ms
+step:450/1285 train_time:114210ms step_avg:253.80ms
+step:451/1285 train_time:114644ms step_avg:254.20ms
+step:452/1285 train_time:115079ms step_avg:254.60ms
+step:453/1285 train_time:115514ms step_avg:255.00ms
+step:454/1285 train_time:115950ms step_avg:255.40ms
+step:455/1285 train_time:116386ms step_avg:255.79ms
+step:456/1285 train_time:116819ms step_avg:256.18ms
+step:457/1285 train_time:117254ms step_avg:256.57ms
+step:458/1285 train_time:117689ms step_avg:256.96ms
+step:459/1285 train_time:118123ms step_avg:257.35ms
+step:460/1285 train_time:118559ms step_avg:257.74ms
+step:461/1285 train_time:118995ms step_avg:258.12ms
+step:462/1285 train_time:119431ms step_avg:258.51ms
+step:463/1285 train_time:119870ms step_avg:258.90ms
+step:464/1285 train_time:120304ms step_avg:259.28ms
+step:465/1285 train_time:120738ms step_avg:259.65ms
+step:466/1285 train_time:121174ms step_avg:260.03ms
+step:467/1285 train_time:121610ms step_avg:260.41ms
+step:468/1285 train_time:122044ms step_avg:260.78ms
+step:469/1285 train_time:122478ms step_avg:261.15ms
+step:470/1285 train_time:122912ms step_avg:261.52ms
+step:471/1285 train_time:123348ms step_avg:261.88ms
+step:472/1285 train_time:123784ms step_avg:262.25ms
+step:473/1285 train_time:124220ms step_avg:262.62ms
+step:474/1285 train_time:124654ms step_avg:262.98ms
+step:475/1285 train_time:125091ms step_avg:263.35ms
+step:476/1285 train_time:125527ms step_avg:263.71ms
+step:477/1285 train_time:125996ms step_avg:264.14ms
+step:478/1285 train_time:126428ms step_avg:264.49ms
+step:479/1285 train_time:126870ms step_avg:264.86ms
+step:480/1285 train_time:127301ms step_avg:265.21ms
+step:481/1285 train_time:127738ms step_avg:265.57ms
+step:482/1285 train_time:128171ms step_avg:265.92ms
+step:483/1285 train_time:128606ms step_avg:266.27ms
+step:484/1285 train_time:129041ms step_avg:266.61ms
+step:485/1285 train_time:129475ms step_avg:266.96ms
+step:486/1285 train_time:129910ms step_avg:267.30ms
+step:487/1285 train_time:130344ms step_avg:267.65ms
+step:488/1285 train_time:130778ms step_avg:267.99ms
+step:489/1285 train_time:131214ms step_avg:268.33ms
+step:490/1285 train_time:131648ms step_avg:268.67ms
+step:491/1285 train_time:132086ms step_avg:269.01ms
+step:492/1285 train_time:132519ms step_avg:269.35ms
+step:493/1285 train_time:132955ms step_avg:269.69ms
+step:494/1285 train_time:133391ms step_avg:270.02ms
+step:495/1285 train_time:133827ms step_avg:270.36ms
+step:496/1285 train_time:134262ms step_avg:270.69ms
+step:497/1285 train_time:134698ms step_avg:271.02ms
+step:498/1285 train_time:135132ms step_avg:271.35ms
+step:499/1285 train_time:135569ms step_avg:271.68ms
+step:500/1285 train_time:136004ms step_avg:272.01ms
+step:500/1285 val_loss:4.1527 train_time:137454ms step_avg:274.91ms
+step:500/1285 copy_mix base:4.152704 mix:4.128411 gain:0.024292 match_ms:200 fit_ms:1449
+copy_mix_table step:500 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:500 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:4.1269 mix:4.1269 gain:0.000000 p_miss:1597750,1351869,1249620,203935,92 p_hit:1768,11482,18602,2610,1
+copy_mix_table step:500 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.009 loss:4.4394 mix:4.4360 gain:0.001163 p_miss:1524235,1006731,619807,57004,15 p_hit:11976,75899,255024,129608,48
+copy_mix_table step:500 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.052 loss:4.2072 mix:4.1373 gain:0.001173 p_miss:61756,49409,37240,3181,0 p_hit:3323,5530,11928,3466,1
+copy_mix_table step:500 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.057 loss:4.1887 mix:4.0977 gain:0.000452 p_miss:17917,14285,11421,1114,1 p_hit:1180,1789,3467,934,1
+copy_mix_table step:500 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.047 loss:3.9966 mix:3.9789 gain:0.001763 p_miss:382394,241998,120846,18622,0 p_hit:4306,32035,135962,107520,29
+copy_mix_table step:500 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.087 loss:4.4537 mix:4.3273 gain:0.001687 p_miss:55103,35321,19288,1047,0 p_hit:3745,5658,12959,6893,2
+copy_mix_table step:500 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.087 loss:4.5020 mix:4.3555 gain:0.000800 p_miss:22374,14382,8569,458,0 p_hit:1797,2380,5232,2065,0
+copy_mix_table step:500 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.117 loss:3.3911 mix:3.3487 gain:0.001423 p_miss:99977,71416,40258,2078,0 p_hit:1407,11346,69843,55818,19
+copy_mix_table step:500 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.185 loss:3.9556 mix:3.6580 gain:0.001500 p_miss:16330,11376,6608,353,0 p_hit:2473,3098,7249,5377,4
+copy_mix_table step:500 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.176 loss:4.2579 mix:3.9761 gain:0.000691 p_miss:8889,5810,3252,188,0 p_hit:1236,1441,3059,1817,0
+copy_mix_table step:500 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.202 loss:3.0430 mix:2.9614 gain:0.001826 p_miss:56368,41387,23452,1091,1 p_hit:990,8357,58017,45140,21
+copy_mix_table step:500 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.259 loss:3.7265 mix:3.2327 gain:0.001667 p_miss:9154,6698,3951,241,0 p_hit:2383,2633,6138,4206,1
+copy_mix_table step:500 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.271 loss:3.9384 mix:3.4001 gain:0.000845 p_miss:4567,3147,1835,125,0 p_hit:1228,1372,2537,1638,1
+copy_mix_table step:500 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.358 loss:2.5903 mix:2.4174 gain:0.001127 p_miss:12851,8867,5319,248,0 p_hit:311,2665,22196,15865,21
+copy_mix_table step:500 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.426 loss:3.5745 mix:2.7376 gain:0.000833 p_miss:2217,1438,905,67,0 p_hit:1033,1083,2293,1394,5
+copy_mix_table step:500 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.399 loss:3.8293 mix:2.9281 gain:0.000456 p_miss:1223,815,481,42,0 p_hit:613,568,959,609,0
+copy_mix_table step:500 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.498 loss:2.1959 mix:1.9059 gain:0.001205 p_miss:5980,4293,2488,149,0 p_hit:213,1889,16699,11869,6
+copy_mix_table step:500 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.556 loss:3.3452 mix:1.9661 gain:0.000856 p_miss:900,598,424,23,0 p_hit:948,836,1693,1078,7
+copy_mix_table step:500 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.533 loss:3.7378 mix:2.0953 gain:0.000454 p_miss:436,261,191,16,0 p_hit:524,472,668,333,0
+copy_mix_table step:500 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.702 loss:1.8215 mix:1.3712 gain:0.000622 p_miss:1368,850,554,28,0 p_hit:84,649,6553,4396,3
+copy_mix_table step:500 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.787 loss:3.3707 mix:1.4171 gain:0.000459 p_miss:221,173,102,11,0 p_hit:468,411,685,390,0
+copy_mix_table step:500 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.692 loss:3.7343 mix:1.3734 gain:0.000255 p_miss:93,70,59,3,0 p_hit:269,233,282,125,0
+copy_mix_table step:500 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.779 loss:1.6997 mix:1.1541 gain:0.000552 p_miss:861,467,300,20,0 p_hit:75,554,4945,3387,2
+copy_mix_table step:500 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.862 loss:3.5490 mix:1.0971 gain:0.000457 p_miss:140,82,49,3,0 p_hit:452,416,526,288,0
+copy_mix_table step:500 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.629 loss:3.8830 mix:1.1831 gain:0.000242 p_miss:70,36,35,0,0 p_hit:263,205,252,78,0
+copy_mix_table step:500 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.800 loss:1.3508 mix:0.6444 gain:0.000283 p_miss:154,99,72,4,0 p_hit:27,200,2259,1388,4
+copy_mix_table step:500 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.874 loss:3.6524 mix:0.8063 gain:0.000221 p_miss:38,23,12,0,0 p_hit:216,183,241,103,0
+copy_mix_table step:500 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.764 loss:4.0228 mix:0.4703 gain:0.000146 p_miss:6,4,13,0,0 p_hit:146,116,120,27,0
+copy_mix_table step:500 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.867 loss:1.3915 mix:0.6281 gain:0.000361 p_miss:192,119,56,2,0 p_hit:50,265,2590,1684,0
+copy_mix_table step:500 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.898 loss:3.9459 mix:0.4279 gain:0.000462 p_miss:34,16,13,0,0 p_hit:449,354,421,90,0
+copy_mix_table step:500 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.760 loss:4.0912 mix:0.4824 gain:0.000309 p_miss:14,16,12,0,0 p_hit:313,270,238,34,0
+step:501/1285 train_time:137824ms step_avg:275.10ms
+step:502/1285 train_time:138258ms step_avg:275.42ms
+step:503/1285 train_time:138696ms step_avg:275.74ms
+step:504/1285 train_time:139131ms step_avg:276.05ms
+step:505/1285 train_time:139568ms step_avg:276.37ms
+step:506/1285 train_time:140000ms step_avg:276.68ms
+step:507/1285 train_time:140438ms step_avg:277.00ms
+step:508/1285 train_time:140872ms step_avg:277.31ms
+step:509/1285 train_time:141306ms step_avg:277.62ms
+step:510/1285 train_time:141740ms step_avg:277.92ms
+step:511/1285 train_time:142176ms step_avg:278.23ms
+step:512/1285 train_time:142611ms step_avg:278.54ms
+step:513/1285 train_time:143048ms step_avg:278.85ms
+step:514/1285 train_time:143482ms step_avg:279.15ms
+step:515/1285 train_time:143918ms step_avg:279.45ms
+step:516/1285 train_time:144352ms step_avg:279.75ms
+step:517/1285 train_time:144787ms step_avg:280.05ms
+step:518/1285 train_time:145222ms step_avg:280.35ms
+step:519/1285 train_time:145656ms step_avg:280.65ms
+step:520/1285 train_time:146090ms step_avg:280.94ms
+step:521/1285 train_time:146526ms step_avg:281.24ms
+step:522/1285 train_time:146961ms step_avg:281.53ms
+step:523/1285 train_time:147396ms step_avg:281.83ms
+step:524/1285 train_time:147831ms step_avg:282.12ms
+step:525/1285 train_time:148266ms step_avg:282.41ms
+step:526/1285 train_time:148701ms step_avg:282.70ms
+step:527/1285 train_time:149137ms step_avg:282.99ms
+step:528/1285 train_time:149570ms step_avg:283.28ms
+step:529/1285 train_time:150005ms step_avg:283.56ms
+step:530/1285 train_time:150438ms step_avg:283.85ms
+step:531/1285 train_time:150873ms step_avg:284.13ms
+step:532/1285 train_time:151306ms step_avg:284.41ms
+step:533/1285 train_time:151740ms step_avg:284.69ms
+step:534/1285 train_time:152174ms step_avg:284.97ms
+step:535/1285 train_time:152609ms step_avg:285.25ms
+step:536/1285 train_time:153043ms step_avg:285.53ms
+step:537/1285 train_time:153477ms step_avg:285.80ms
+step:538/1285 train_time:153912ms step_avg:286.08ms
+step:539/1285 train_time:154348ms step_avg:286.36ms
+step:540/1285 train_time:154783ms step_avg:286.64ms
+step:541/1285 train_time:155219ms step_avg:286.91ms
+step:542/1285 train_time:155650ms step_avg:287.18ms
+step:543/1285 train_time:156085ms step_avg:287.45ms
+step:544/1285 train_time:156518ms step_avg:287.72ms
+step:545/1285 train_time:156952ms step_avg:287.99ms
+step:546/1285 train_time:157384ms step_avg:288.25ms
+step:547/1285 train_time:157818ms step_avg:288.51ms
+step:548/1285 train_time:158251ms step_avg:288.78ms
+step:549/1285 train_time:158685ms step_avg:289.04ms
+step:550/1285 train_time:159118ms step_avg:289.31ms
+step:551/1285 train_time:159551ms step_avg:289.57ms
+step:552/1285 train_time:159985ms step_avg:289.83ms
+step:553/1285 train_time:160421ms step_avg:290.09ms
+step:554/1285 train_time:160858ms step_avg:290.36ms
+step:555/1285 train_time:161293ms step_avg:290.62ms
+step:556/1285 train_time:161727ms step_avg:290.88ms
+step:557/1285 train_time:162162ms step_avg:291.13ms
+step:558/1285 train_time:162597ms step_avg:291.39ms
+step:559/1285 train_time:163033ms step_avg:291.65ms
+step:560/1285 train_time:163465ms step_avg:291.90ms
+step:561/1285 train_time:163899ms step_avg:292.16ms
+step:562/1285 train_time:164334ms step_avg:292.41ms
+step:563/1285 train_time:164770ms step_avg:292.66ms
+step:564/1285 train_time:165205ms step_avg:292.92ms
+step:565/1285 train_time:165637ms step_avg:293.16ms
+step:566/1285 train_time:166071ms step_avg:293.41ms
+step:567/1285 train_time:166506ms step_avg:293.66ms
+step:568/1285 train_time:166940ms step_avg:293.91ms
+step:569/1285 train_time:167377ms step_avg:294.16ms
+step:570/1285 train_time:167811ms step_avg:294.41ms
+step:571/1285 train_time:168248ms step_avg:294.65ms
+step:572/1285 train_time:168681ms step_avg:294.90ms
+step:573/1285 train_time:169117ms step_avg:295.14ms
+step:574/1285 train_time:169551ms step_avg:295.38ms
+step:575/1285 train_time:169985ms step_avg:295.63ms
+step:576/1285 train_time:170416ms step_avg:295.86ms
+step:577/1285 train_time:170850ms step_avg:296.10ms
+step:578/1285 train_time:171286ms step_avg:296.34ms
+step:579/1285 train_time:171719ms step_avg:296.58ms
+step:580/1285 train_time:172153ms step_avg:296.82ms
+step:581/1285 train_time:172588ms step_avg:297.05ms
+step:582/1285 train_time:173023ms step_avg:297.29ms
+step:583/1285 train_time:173457ms step_avg:297.52ms
+step:584/1285 train_time:173891ms step_avg:297.76ms
+step:585/1285 train_time:174327ms step_avg:298.00ms
+step:586/1285 train_time:174763ms step_avg:298.23ms
+step:587/1285 train_time:175197ms step_avg:298.46ms
+step:588/1285 train_time:175631ms step_avg:298.69ms
+step:589/1285 train_time:176068ms step_avg:298.93ms
+step:590/1285 train_time:176501ms step_avg:299.15ms
+step:591/1285 train_time:176937ms step_avg:299.39ms
+step:592/1285 train_time:177370ms step_avg:299.61ms
+step:593/1285 train_time:177804ms step_avg:299.84ms
+step:594/1285 train_time:178239ms step_avg:300.07ms
+step:595/1285 train_time:178676ms step_avg:300.30ms
+step:596/1285 train_time:179112ms step_avg:300.52ms
+step:597/1285 train_time:179548ms step_avg:300.75ms
+step:598/1285 train_time:179983ms step_avg:300.97ms
+step:599/1285 train_time:180418ms step_avg:301.20ms
+step:600/1285 train_time:180851ms step_avg:301.42ms
+step:601/1285 train_time:181286ms step_avg:301.64ms
+step:602/1285 train_time:181721ms step_avg:301.86ms
+step:603/1285 train_time:182157ms step_avg:302.09ms
+step:604/1285 train_time:182590ms step_avg:302.30ms
+step:605/1285 train_time:183025ms step_avg:302.52ms
+step:606/1285 train_time:183460ms step_avg:302.74ms
+step:607/1285 train_time:183895ms step_avg:302.96ms
+step:608/1285 train_time:184331ms step_avg:303.18ms
+step:609/1285 train_time:184765ms step_avg:303.39ms
+step:610/1285 train_time:185198ms step_avg:303.60ms
+step:611/1285 train_time:185633ms step_avg:303.82ms
+step:612/1285 train_time:186069ms step_avg:304.03ms
+step:613/1285 train_time:186504ms step_avg:304.25ms
+step:614/1285 train_time:186938ms step_avg:304.46ms
+step:615/1285 train_time:187374ms step_avg:304.67ms
+step:616/1285 train_time:187809ms step_avg:304.88ms
+step:617/1285 train_time:188245ms step_avg:305.10ms
+step:618/1285 train_time:188679ms step_avg:305.31ms
+step:619/1285 train_time:189116ms step_avg:305.52ms
+step:620/1285 train_time:189550ms step_avg:305.73ms
+step:621/1285 train_time:189985ms step_avg:305.93ms
+step:622/1285 train_time:190419ms step_avg:306.14ms
+step:623/1285 train_time:190854ms step_avg:306.35ms
+step:624/1285 train_time:191291ms step_avg:306.56ms
+step:625/1285 train_time:191726ms step_avg:306.76ms
+step:626/1285 train_time:192162ms step_avg:306.97ms
+step:627/1285 train_time:192596ms step_avg:307.17ms
+step:628/1285 train_time:193031ms step_avg:307.37ms
+step:629/1285 train_time:193468ms step_avg:307.58ms
+step:630/1285 train_time:193903ms step_avg:307.78ms
+step:631/1285 train_time:194338ms step_avg:307.98ms
+step:632/1285 train_time:194771ms step_avg:308.18ms
+step:633/1285 train_time:195207ms step_avg:308.38ms
+step:634/1285 train_time:195642ms step_avg:308.58ms
+step:635/1285 train_time:196078ms step_avg:308.78ms
+step:636/1285 train_time:196513ms step_avg:308.98ms
+step:637/1285 train_time:196948ms step_avg:309.18ms
+step:638/1285 train_time:197383ms step_avg:309.38ms
+step:639/1285 train_time:197816ms step_avg:309.57ms
+step:640/1285 train_time:198253ms step_avg:309.77ms
+step:641/1285 train_time:198688ms step_avg:309.97ms
+step:642/1285 train_time:199124ms step_avg:310.16ms
+step:643/1285 train_time:199559ms step_avg:310.36ms
+step:644/1285 train_time:199994ms step_avg:310.55ms
+step:645/1285 train_time:200430ms step_avg:310.74ms
+step:646/1285 train_time:200864ms step_avg:310.93ms
+step:647/1285 train_time:201300ms step_avg:311.13ms
+step:648/1285 train_time:201734ms step_avg:311.32ms
+step:649/1285 train_time:202170ms step_avg:311.51ms
+step:650/1285 train_time:202605ms step_avg:311.70ms
+step:651/1285 train_time:203040ms step_avg:311.89ms
+step:652/1285 train_time:203474ms step_avg:312.08ms
+step:653/1285 train_time:203911ms step_avg:312.27ms
+step:654/1285 train_time:204345ms step_avg:312.45ms
+step:655/1285 train_time:204780ms step_avg:312.64ms
+step:656/1285 train_time:205214ms step_avg:312.83ms
+step:657/1285 train_time:205650ms step_avg:313.01ms
+step:658/1285 train_time:206085ms step_avg:313.20ms
+step:659/1285 train_time:206519ms step_avg:313.38ms
+step:660/1285 train_time:206953ms step_avg:313.56ms
+step:661/1285 train_time:207390ms step_avg:313.75ms
+step:662/1285 train_time:207824ms step_avg:313.93ms
+step:663/1285 train_time:208259ms step_avg:314.12ms
+step:664/1285 train_time:208693ms step_avg:314.30ms
+step:665/1285 train_time:209128ms step_avg:314.48ms
+step:666/1285 train_time:209563ms step_avg:314.66ms
+step:667/1285 train_time:209997ms step_avg:314.84ms
+step:668/1285 train_time:210431ms step_avg:315.02ms
+step:669/1285 train_time:210867ms step_avg:315.20ms
+step:670/1285 train_time:211301ms step_avg:315.37ms
+step:671/1285 train_time:211736ms step_avg:315.55ms
+step:672/1285 train_time:212170ms step_avg:315.73ms
+step:673/1285 train_time:212606ms step_avg:315.91ms
+step:674/1285 train_time:213039ms step_avg:316.08ms
+step:675/1285 train_time:213475ms step_avg:316.26ms
+step:676/1285 train_time:213911ms step_avg:316.44ms
+step:677/1285 train_time:214345ms step_avg:316.61ms
+step:678/1285 train_time:214780ms step_avg:316.78ms
+step:679/1285 train_time:215216ms step_avg:316.96ms
+step:680/1285 train_time:215650ms step_avg:317.13ms
+step:681/1285 train_time:216085ms step_avg:317.30ms
+step:682/1285 train_time:216517ms step_avg:317.47ms
+step:683/1285 train_time:216951ms step_avg:317.64ms
+step:684/1285 train_time:217386ms step_avg:317.82ms
+step:685/1285 train_time:217818ms step_avg:317.98ms
+step:686/1285 train_time:218252ms step_avg:318.15ms
+step:687/1285 train_time:218686ms step_avg:318.32ms
+step:688/1285 train_time:219121ms step_avg:318.49ms
+step:689/1285 train_time:219556ms step_avg:318.66ms
+step:690/1285 train_time:219990ms step_avg:318.83ms
+step:691/1285 train_time:220426ms step_avg:319.00ms
+step:692/1285 train_time:220858ms step_avg:319.16ms
+step:693/1285 train_time:221291ms step_avg:319.32ms
+step:694/1285 train_time:221725ms step_avg:319.49ms
+step:695/1285 train_time:222161ms step_avg:319.66ms
+step:696/1285 train_time:222594ms step_avg:319.82ms
+step:697/1285 train_time:223030ms step_avg:319.99ms
+step:698/1285 train_time:223465ms step_avg:320.15ms
+step:699/1285 train_time:223899ms step_avg:320.31ms
+step:700/1285 train_time:224332ms step_avg:320.47ms
+step:701/1285 train_time:224766ms step_avg:320.64ms
+step:702/1285 train_time:225200ms step_avg:320.80ms
+step:703/1285 train_time:225636ms step_avg:320.96ms
+step:704/1285 train_time:226071ms step_avg:321.12ms
+step:705/1285 train_time:226505ms step_avg:321.28ms
+step:706/1285 train_time:226939ms step_avg:321.44ms
+step:707/1285 train_time:227374ms step_avg:321.60ms
+step:708/1285 train_time:227811ms step_avg:321.77ms
+step:709/1285 train_time:228244ms step_avg:321.92ms
+step:710/1285 train_time:228677ms step_avg:322.08ms
+step:711/1285 train_time:229111ms step_avg:322.24ms
+step:712/1285 train_time:229545ms step_avg:322.39ms
+step:713/1285 train_time:229979ms step_avg:322.55ms
+step:714/1285 train_time:230414ms step_avg:322.71ms
+step:715/1285 train_time:230848ms step_avg:322.86ms
+step:716/1285 train_time:231281ms step_avg:323.02ms
+step:717/1285 train_time:231716ms step_avg:323.17ms
+step:718/1285 train_time:232149ms step_avg:323.33ms
+step:719/1285 train_time:232584ms step_avg:323.48ms
+step:720/1285 train_time:233018ms step_avg:323.64ms
+step:721/1285 train_time:233452ms step_avg:323.79ms
+step:722/1285 train_time:233886ms step_avg:323.94ms
+step:723/1285 train_time:234321ms step_avg:324.10ms
+step:724/1285 train_time:234755ms step_avg:324.25ms
+step:725/1285 train_time:235190ms step_avg:324.40ms
+step:726/1285 train_time:235625ms step_avg:324.55ms
+step:727/1285 train_time:236059ms step_avg:324.70ms
+step:728/1285 train_time:236492ms step_avg:324.85ms
+step:729/1285 train_time:236926ms step_avg:325.00ms
+step:730/1285 train_time:237359ms step_avg:325.15ms
+step:731/1285 train_time:237795ms step_avg:325.30ms
+step:732/1285 train_time:238230ms step_avg:325.45ms
+step:733/1285 train_time:238665ms step_avg:325.60ms
+step:734/1285 train_time:239098ms step_avg:325.75ms
+step:735/1285 train_time:239535ms step_avg:325.90ms
+step:736/1285 train_time:239968ms step_avg:326.04ms
+step:737/1285 train_time:240405ms step_avg:326.19ms
+step:738/1285 train_time:240837ms step_avg:326.34ms
+step:739/1285 train_time:241270ms step_avg:326.48ms
+step:740/1285 train_time:241703ms step_avg:326.63ms
+step:741/1285 train_time:242136ms step_avg:326.77ms
+step:742/1285 train_time:242571ms step_avg:326.91ms
+step:743/1285 train_time:243005ms step_avg:327.06ms
+step:744/1285 train_time:243440ms step_avg:327.20ms
+step:745/1285 train_time:243876ms step_avg:327.35ms
+step:746/1285 train_time:244311ms step_avg:327.49ms
+step:747/1285 train_time:244744ms step_avg:327.64ms
+step:748/1285 train_time:245179ms step_avg:327.78ms
+step:749/1285 train_time:245613ms step_avg:327.92ms
+step:750/1285 train_time:246049ms step_avg:328.06ms
+step:750/1285 val_loss:3.6888 train_time:247497ms step_avg:330.00ms
+step:750/1285 copy_mix base:3.688837 mix:3.677344 gain:0.011493 match_ms:191 fit_ms:1447
+copy_mix_table step:750 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:750 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:3.6528 mix:3.6528 gain:0.000000 p_miss:1377334,1153940,1252684,593695,25613 p_hit:1365,7423,17517,7908,250
+copy_mix_table step:750 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.002 loss:3.9809 mix:3.9804 gain:0.000176 p_miss:1329560,933792,735471,197790,11179 p_hit:7030,42623,164603,222135,36164
+copy_mix_table step:750 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.035 loss:3.7382 mix:3.6923 gain:0.000770 p_miss:53771,43233,41517,12772,293 p_hit:2545,3777,8998,8635,293
+copy_mix_table step:750 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.039 loss:3.7208 mix:3.6571 gain:0.000316 p_miss:15519,12622,12234,4236,127 p_hit:930,1241,2684,2455,61
+copy_mix_table step:750 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.007 loss:3.5511 mix:3.5496 gain:0.000154 p_miss:336312,227160,154724,40303,5361 p_hit:2043,15522,72389,159308,30590
+copy_mix_table step:750 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.055 loss:3.9967 mix:3.9143 gain:0.001099 p_miss:48443,32752,24518,4934,112 p_hit:2911,3927,9062,11310,2047
+copy_mix_table step:750 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.062 loss:4.0495 mix:3.9480 gain:0.000554 p_miss:19734,13404,10284,2311,50 p_hit:1420,1715,3771,4112,456
+copy_mix_table step:750 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.015 loss:2.9493 mix:2.9465 gain:0.000094 p_miss:88956,64707,48855,10937,274 p_hit:538,5049,31105,85693,16048
+copy_mix_table step:750 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.127 loss:3.4999 mix:3.2965 gain:0.001026 p_miss:14436,10511,7887,1805,28 p_hit:1942,2217,4679,7518,1845
+copy_mix_table step:750 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.131 loss:3.8204 mix:3.6153 gain:0.000502 p_miss:7927,5330,3981,874,27 p_hit:1010,1060,2107,2762,614
+copy_mix_table step:750 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.039 loss:2.5934 mix:2.5874 gain:0.000134 p_miss:50373,37608,28179,6056,83 p_hit:352,3327,23347,72956,12543
+copy_mix_table step:750 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.191 loss:3.2528 mix:2.9085 gain:0.001163 p_miss:8070,6109,4680,1159,26 p_hit:1890,1991,3708,6437,1335
+copy_mix_table step:750 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.218 loss:3.4918 mix:3.0851 gain:0.000638 p_miss:4062,2891,2170,541,10 p_hit:1045,998,1645,2580,508
+copy_mix_table step:750 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.110 loss:2.1200 mix:2.1005 gain:0.000127 p_miss:11432,8299,6132,1404,18 p_hit:104,944,7747,28048,4215
+copy_mix_table step:750 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.346 loss:3.0894 mix:2.4758 gain:0.000611 p_miss:1933,1375,1051,257,11 p_hit:824,862,1342,2369,411
+copy_mix_table step:750 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.344 loss:3.3654 mix:2.6673 gain:0.000354 p_miss:1099,752,544,164,2 p_hit:523,438,658,937,193
+copy_mix_table step:750 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.212 loss:1.6926 mix:1.6508 gain:0.000174 p_miss:5388,3968,2874,668,12 p_hit:73,584,4956,21686,3377
+copy_mix_table step:750 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.479 loss:2.8304 mix:1.7852 gain:0.000649 p_miss:785,567,462,125,6 p_hit:783,654,989,1798,338
+copy_mix_table step:750 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.487 loss:3.2481 mix:1.9277 gain:0.000365 p_miss:387,224,220,72,1 p_hit:443,352,512,602,88
+copy_mix_table step:750 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.481 loss:1.2952 mix:1.2065 gain:0.000122 p_miss:1292,759,587,161,1 p_hit:28,205,1608,8405,1439
+copy_mix_table step:750 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.745 loss:2.8720 mix:1.2874 gain:0.000372 p_miss:191,145,132,37,2 p_hit:399,315,463,651,126
+copy_mix_table step:750 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.642 loss:3.2453 mix:1.2593 gain:0.000215 p_miss:88,54,64,18,1 p_hit:242,170,221,243,33
+copy_mix_table step:750 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.585 loss:1.1294 mix:1.0121 gain:0.000119 p_miss:785,455,322,86,0 p_hit:29,162,1101,6393,1278
+copy_mix_table step:750 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.830 loss:3.0696 mix:1.0166 gain:0.000383 p_miss:124,74,55,21,0 p_hit:397,329,357,514,85
+copy_mix_table step:750 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.567 loss:3.4725 mix:1.1377 gain:0.000209 p_miss:63,37,35,6,0 p_hit:237,165,206,171,19
+copy_mix_table step:750 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.602 loss:0.7548 mix:0.5761 gain:0.000072 p_miss:156,80,72,21,0 p_hit:7,53,397,2905,516
+copy_mix_table step:750 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.843 loss:3.2988 mix:0.7729 gain:0.000197 p_miss:37,10,24,2,0 p_hit:190,154,180,195,24
+copy_mix_table step:750 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.751 loss:3.5899 mix:0.4385 gain:0.000130 p_miss:5,6,8,4,0 p_hit:120,108,113,67,1
+copy_mix_table step:750 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.727 loss:0.7591 mix:0.5639 gain:0.000092 p_miss:188,99,70,12,0 p_hit:14,81,462,3270,762
+copy_mix_table step:750 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.882 loss:3.4468 mix:0.4144 gain:0.000398 p_miss:30,17,13,3,0 p_hit:379,316,341,245,33
+copy_mix_table step:750 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.758 loss:3.6973 mix:0.4448 gain:0.000278 p_miss:11,13,15,3,0 p_hit:261,249,223,118,4
+step:751/1285 train_time:247866ms step_avg:330.05ms
+step:752/1285 train_time:248302ms step_avg:330.19ms
+step:753/1285 train_time:248734ms step_avg:330.32ms
+step:754/1285 train_time:249169ms step_avg:330.46ms
+step:755/1285 train_time:249605ms step_avg:330.60ms
+step:756/1285 train_time:250036ms step_avg:330.74ms
+step:757/1285 train_time:250473ms step_avg:330.88ms
+step:758/1285 train_time:250906ms step_avg:331.01ms
+step:759/1285 train_time:251340ms step_avg:331.15ms
+step:760/1285 train_time:251775ms step_avg:331.28ms
+step:761/1285 train_time:252210ms step_avg:331.42ms
+step:762/1285 train_time:252644ms step_avg:331.55ms
+step:763/1285 train_time:253079ms step_avg:331.69ms
+step:764/1285 train_time:253513ms step_avg:331.82ms
+step:765/1285 train_time:253947ms step_avg:331.96ms
+step:766/1285 train_time:254382ms step_avg:332.09ms
+step:767/1285 train_time:254818ms step_avg:332.23ms
+step:768/1285 train_time:255253ms step_avg:332.36ms
+step:769/1285 train_time:255686ms step_avg:332.49ms
+step:770/1285 train_time:256121ms step_avg:332.63ms
+step:771/1285 train_time:256556ms step_avg:332.76ms
+step:772/1285 train_time:256991ms step_avg:332.89ms
+step:773/1285 train_time:257426ms step_avg:333.02ms
+step:774/1285 train_time:257860ms step_avg:333.15ms
+step:775/1285 train_time:258296ms step_avg:333.28ms
+step:776/1285 train_time:258731ms step_avg:333.42ms
+step:777/1285 train_time:259166ms step_avg:333.55ms
+step:778/1285 train_time:259599ms step_avg:333.67ms
+step:779/1285 train_time:260032ms step_avg:333.80ms
+step:780/1285 train_time:260466ms step_avg:333.93ms
+step:781/1285 train_time:260902ms step_avg:334.06ms
+step:782/1285 train_time:261335ms step_avg:334.19ms
+step:783/1285 train_time:261769ms step_avg:334.32ms
+step:784/1285 train_time:262203ms step_avg:334.44ms
+step:785/1285 train_time:262637ms step_avg:334.57ms
+step:786/1285 train_time:263070ms step_avg:334.69ms
+step:787/1285 train_time:263506ms step_avg:334.82ms
+step:788/1285 train_time:263940ms step_avg:334.95ms
+step:789/1285 train_time:264375ms step_avg:335.08ms
+step:790/1285 train_time:264809ms step_avg:335.20ms
+step:791/1285 train_time:265245ms step_avg:335.33ms
+step:792/1285 train_time:265681ms step_avg:335.46ms
+step:793/1285 train_time:266115ms step_avg:335.58ms
+step:794/1285 train_time:266578ms step_avg:335.74ms
+step:795/1285 train_time:267010ms step_avg:335.86ms
+step:796/1285 train_time:267451ms step_avg:335.99ms
+step:797/1285 train_time:267883ms step_avg:336.11ms
+step:798/1285 train_time:268319ms step_avg:336.24ms
+step:799/1285 train_time:268751ms step_avg:336.36ms
+step:800/1285 train_time:269185ms step_avg:336.48ms
+step:801/1285 train_time:269619ms step_avg:336.60ms
+step:802/1285 train_time:270052ms step_avg:336.72ms
+step:803/1285 train_time:270489ms step_avg:336.85ms
+step:804/1285 train_time:270922ms step_avg:336.97ms
+step:805/1285 train_time:271355ms step_avg:337.09ms
+step:806/1285 train_time:271788ms step_avg:337.21ms
+step:807/1285 train_time:272221ms step_avg:337.32ms
+step:808/1285 train_time:272654ms step_avg:337.44ms
+step:809/1285 train_time:273087ms step_avg:337.56ms
+step:810/1285 train_time:273521ms step_avg:337.68ms
+step:811/1285 train_time:273956ms step_avg:337.80ms
+step:812/1285 train_time:274390ms step_avg:337.92ms
+step:813/1285 train_time:274825ms step_avg:338.04ms
+step:814/1285 train_time:275258ms step_avg:338.16ms
+step:815/1285 train_time:275693ms step_avg:338.27ms
+step:816/1285 train_time:276128ms step_avg:338.39ms
+step:817/1285 train_time:276563ms step_avg:338.51ms
+step:818/1285 train_time:276996ms step_avg:338.63ms
+step:819/1285 train_time:277432ms step_avg:338.74ms
+step:820/1285 train_time:277866ms step_avg:338.86ms
+step:821/1285 train_time:278300ms step_avg:338.98ms
+step:822/1285 train_time:278732ms step_avg:339.09ms
+step:823/1285 train_time:279167ms step_avg:339.21ms
+step:824/1285 train_time:279600ms step_avg:339.32ms
+step:825/1285 train_time:280034ms step_avg:339.44ms
+step:826/1285 train_time:280466ms step_avg:339.55ms
+step:827/1285 train_time:280899ms step_avg:339.66ms
+step:828/1285 train_time:281334ms step_avg:339.78ms
+step:829/1285 train_time:281768ms step_avg:339.89ms
+step:830/1285 train_time:282203ms step_avg:340.00ms
+step:831/1285 train_time:282637ms step_avg:340.12ms
+step:832/1285 train_time:283072ms step_avg:340.23ms
+step:833/1285 train_time:283506ms step_avg:340.34ms
+step:834/1285 train_time:283940ms step_avg:340.46ms
+step:835/1285 train_time:284374ms step_avg:340.57ms
+step:836/1285 train_time:284805ms step_avg:340.68ms
+step:837/1285 train_time:285241ms step_avg:340.79ms
+step:838/1285 train_time:285673ms step_avg:340.90ms
+step:839/1285 train_time:286106ms step_avg:341.01ms
+step:840/1285 train_time:286540ms step_avg:341.12ms
+step:841/1285 train_time:286972ms step_avg:341.23ms
+step:842/1285 train_time:287406ms step_avg:341.34ms
+step:843/1285 train_time:287841ms step_avg:341.45ms
+step:844/1285 train_time:288273ms step_avg:341.56ms
+step:845/1285 train_time:288707ms step_avg:341.67ms
+step:846/1285 train_time:289141ms step_avg:341.77ms
+step:847/1285 train_time:289572ms step_avg:341.88ms
+step:848/1285 train_time:290188ms step_avg:342.20ms
+step:849/1285 train_time:290826ms step_avg:342.55ms
+step:850/1285 train_time:291466ms step_avg:342.90ms
+step:851/1285 train_time:292104ms step_avg:343.25ms
+step:852/1285 train_time:292744ms step_avg:343.60ms
+step:853/1285 train_time:293385ms step_avg:343.94ms
+step:854/1285 train_time:294023ms step_avg:344.29ms
+step:855/1285 train_time:294661ms step_avg:344.63ms
+step:856/1285 train_time:295296ms step_avg:344.97ms
+step:857/1285 train_time:295930ms step_avg:345.31ms
+step:858/1285 train_time:296565ms step_avg:345.65ms
+step:859/1285 train_time:297205ms step_avg:345.99ms
+step:860/1285 train_time:297844ms step_avg:346.33ms
+step:861/1285 train_time:298485ms step_avg:346.67ms
+step:862/1285 train_time:299125ms step_avg:347.01ms
+step:863/1285 train_time:299764ms step_avg:347.35ms
+step:864/1285 train_time:300405ms step_avg:347.69ms
+step:865/1285 train_time:301043ms step_avg:348.03ms
+step:866/1285 train_time:301683ms step_avg:348.36ms
+step:867/1285 train_time:302324ms step_avg:348.70ms
+step:868/1285 train_time:302963ms step_avg:349.04ms
+step:869/1285 train_time:303604ms step_avg:349.37ms
+step:870/1285 train_time:304244ms step_avg:349.71ms
+step:871/1285 train_time:304882ms step_avg:350.04ms
+step:872/1285 train_time:305525ms step_avg:350.37ms
+step:873/1285 train_time:306163ms step_avg:350.70ms
+step:874/1285 train_time:306806ms step_avg:351.04ms
+step:875/1285 train_time:307444ms step_avg:351.36ms
+step:876/1285 train_time:308083ms step_avg:351.69ms
+step:877/1285 train_time:308722ms step_avg:352.02ms
+step:878/1285 train_time:309363ms step_avg:352.35ms
+step:879/1285 train_time:310002ms step_avg:352.68ms
+step:880/1285 train_time:310642ms step_avg:353.00ms
+step:881/1285 train_time:311283ms step_avg:353.33ms
+step:882/1285 train_time:311925ms step_avg:353.66ms
+step:883/1285 train_time:312565ms step_avg:353.98ms
+step:884/1285 train_time:313203ms step_avg:354.30ms
+step:885/1285 train_time:313845ms step_avg:354.63ms
+step:886/1285 train_time:314485ms step_avg:354.95ms
+step:887/1285 train_time:315126ms step_avg:355.27ms
+step:888/1285 train_time:315765ms step_avg:355.59ms
+step:889/1285 train_time:316404ms step_avg:355.91ms
+step:890/1285 train_time:317046ms step_avg:356.23ms
+step:891/1285 train_time:317686ms step_avg:356.55ms
+step:892/1285 train_time:318326ms step_avg:356.87ms
+step:893/1285 train_time:318966ms step_avg:357.18ms
+step:894/1285 train_time:319607ms step_avg:357.50ms
+step:895/1285 train_time:320245ms step_avg:357.82ms
+step:896/1285 train_time:320887ms step_avg:358.13ms
+step:897/1285 train_time:321526ms step_avg:358.45ms
+step:898/1285 train_time:322165ms step_avg:358.76ms
+step:899/1285 train_time:322805ms step_avg:359.07ms
+step:900/1285 train_time:323447ms step_avg:359.39ms
+step:901/1285 train_time:324085ms step_avg:359.70ms
+step:902/1285 train_time:324726ms step_avg:360.01ms
+step:903/1285 train_time:325365ms step_avg:360.32ms
+step:904/1285 train_time:326006ms step_avg:360.63ms
+step:905/1285 train_time:326645ms step_avg:360.93ms
+step:906/1285 train_time:327285ms step_avg:361.24ms
+step:907/1285 train_time:327927ms step_avg:361.55ms
+step:908/1285 train_time:328567ms step_avg:361.86ms
+step:909/1285 train_time:329207ms step_avg:362.16ms
+step:910/1285 train_time:329845ms step_avg:362.47ms
+step:911/1285 train_time:330485ms step_avg:362.77ms
+step:912/1285 train_time:331127ms step_avg:363.08ms
+step:913/1285 train_time:331766ms step_avg:363.38ms
+step:914/1285 train_time:332406ms step_avg:363.68ms
+step:915/1285 train_time:333046ms step_avg:363.98ms
+step:916/1285 train_time:333687ms step_avg:364.29ms
+step:917/1285 train_time:334326ms step_avg:364.59ms
+step:918/1285 train_time:334966ms step_avg:364.89ms
+step:919/1285 train_time:335606ms step_avg:365.19ms
+step:920/1285 train_time:336246ms step_avg:365.49ms
+step:921/1285 train_time:336886ms step_avg:365.78ms
+step:922/1285 train_time:337527ms step_avg:366.08ms
+step:923/1285 train_time:338167ms step_avg:366.38ms
+step:924/1285 train_time:338805ms step_avg:366.67ms
+step:925/1285 train_time:339445ms step_avg:366.97ms
+step:926/1285 train_time:340086ms step_avg:367.26ms
+step:927/1285 train_time:340725ms step_avg:367.56ms
+step:928/1285 train_time:341365ms step_avg:367.85ms
+step:929/1285 train_time:342006ms step_avg:368.14ms
+step:930/1285 train_time:342646ms step_avg:368.44ms
+step:931/1285 train_time:343285ms step_avg:368.73ms
+step:932/1285 train_time:343925ms step_avg:369.02ms
+step:933/1285 train_time:344564ms step_avg:369.31ms
+step:934/1285 train_time:345205ms step_avg:369.60ms
+step:935/1285 train_time:345843ms step_avg:369.89ms
+step:936/1285 train_time:346485ms step_avg:370.18ms
+step:937/1285 train_time:347125ms step_avg:370.46ms
+step:938/1285 train_time:347767ms step_avg:370.75ms
+step:939/1285 train_time:348406ms step_avg:371.04ms
+step:940/1285 train_time:349045ms step_avg:371.32ms
+step:941/1285 train_time:349685ms step_avg:371.61ms
+step:942/1285 train_time:350326ms step_avg:371.90ms
+step:943/1285 train_time:350965ms step_avg:372.18ms
+step:944/1285 train_time:351604ms step_avg:372.46ms
+step:945/1285 train_time:352244ms step_avg:372.74ms
+step:946/1285 train_time:352884ms step_avg:373.03ms
+step:947/1285 train_time:353524ms step_avg:373.31ms
+step:948/1285 train_time:354166ms step_avg:373.59ms
+step:949/1285 train_time:354805ms step_avg:373.87ms
+step:950/1285 train_time:355443ms step_avg:374.15ms
+step:951/1285 train_time:356085ms step_avg:374.43ms
+step:952/1285 train_time:356726ms step_avg:374.71ms
+step:953/1285 train_time:357366ms step_avg:374.99ms
+step:954/1285 train_time:358006ms step_avg:375.27ms
+step:955/1285 train_time:358645ms step_avg:375.55ms
+step:956/1285 train_time:359285ms step_avg:375.82ms
+step:957/1285 train_time:359926ms step_avg:376.10ms
+step:958/1285 train_time:360562ms step_avg:376.37ms
+step:959/1285 train_time:361203ms step_avg:376.65ms
+step:960/1285 train_time:361839ms step_avg:376.92ms
+step:961/1285 train_time:362475ms step_avg:377.19ms
+step:962/1285 train_time:363109ms step_avg:377.45ms
+step:963/1285 train_time:363748ms step_avg:377.72ms
+step:964/1285 train_time:364386ms step_avg:377.99ms
+step:965/1285 train_time:365024ms step_avg:378.26ms
+step:966/1285 train_time:365663ms step_avg:378.53ms
+step:967/1285 train_time:366305ms step_avg:378.81ms
+step:968/1285 train_time:366945ms step_avg:379.08ms
+step:969/1285 train_time:367584ms step_avg:379.34ms
+step:970/1285 train_time:368221ms step_avg:379.61ms
+step:971/1285 train_time:368863ms step_avg:379.88ms
+step:972/1285 train_time:369504ms step_avg:380.15ms
+step:973/1285 train_time:370145ms step_avg:380.42ms
+step:974/1285 train_time:370786ms step_avg:380.68ms
+step:975/1285 train_time:371426ms step_avg:380.95ms
+step:976/1285 train_time:372065ms step_avg:381.21ms
+step:977/1285 train_time:372704ms step_avg:381.48ms
+step:978/1285 train_time:373340ms step_avg:381.74ms
+step:979/1285 train_time:373977ms step_avg:382.00ms
+step:980/1285 train_time:374612ms step_avg:382.26ms
+step:981/1285 train_time:375247ms step_avg:382.52ms
+step:982/1285 train_time:375886ms step_avg:382.78ms
+step:983/1285 train_time:376524ms step_avg:383.04ms
+step:984/1285 train_time:377164ms step_avg:383.30ms
+step:985/1285 train_time:377803ms step_avg:383.56ms
+step:986/1285 train_time:378444ms step_avg:383.82ms
+step:987/1285 train_time:379086ms step_avg:384.08ms
+step:988/1285 train_time:379723ms step_avg:384.33ms
+step:989/1285 train_time:380364ms step_avg:384.59ms
+step:990/1285 train_time:381005ms step_avg:384.85ms
+step:991/1285 train_time:381644ms step_avg:385.11ms
+step:992/1285 train_time:382285ms step_avg:385.37ms
+step:993/1285 train_time:382925ms step_avg:385.62ms
+step:994/1285 train_time:383564ms step_avg:385.88ms
+step:995/1285 train_time:384206ms step_avg:386.14ms
+step:996/1285 train_time:384844ms step_avg:386.39ms
+step:997/1285 train_time:385485ms step_avg:386.65ms
+step:998/1285 train_time:386125ms step_avg:386.90ms
+step:999/1285 train_time:386766ms step_avg:387.15ms
+step:1000/1285 train_time:387407ms step_avg:387.41ms
+step:1000/1285 val_loss:3.4175 train_time:388894ms step_avg:388.89ms
+step:1000/1285 copy_mix base:3.417500 mix:3.411673 gain:0.005827 match_ms:193 fit_ms:1488
+copy_mix_table step:1000 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:1000 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:3.3679 mix:3.3679 gain:0.000000 p_miss:1259206,1070882,1197545,593369,282264 p_hit:1523,6364,15510,8212,2854
+copy_mix_table step:1000 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.001 loss:3.7193 mix:3.7190 gain:0.000133 p_miss:1232539,891569,747829,257062,78793 p_hit:6586,35686,132750,141400,156133
+copy_mix_table step:1000 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.015 loss:3.3993 mix:3.3873 gain:0.000202 p_miss:49368,40819,41093,15984,4322 p_hit:1136,2391,7298,7639,5784
+copy_mix_table step:1000 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.031 loss:3.4465 mix:3.3976 gain:0.000243 p_miss:14292,11865,12054,4986,1541 p_hit:778,1120,2287,1994,1192
+copy_mix_table step:1000 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.003 loss:3.3138 mix:3.3129 gain:0.000091 p_miss:312239,222061,161824,46136,21600 p_hit:1927,13018,56368,75680,132859
+copy_mix_table step:1000 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.023 loss:3.6453 mix:3.6206 gain:0.000330 p_miss:44904,31991,25480,7107,1277 p_hit:1272,2644,7221,7960,10160
+copy_mix_table step:1000 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.047 loss:3.7819 mix:3.7070 gain:0.000409 p_miss:18364,12930,10646,3230,613 p_hit:1154,1509,3151,2980,2680
+copy_mix_table step:1000 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.005 loss:2.7279 mix:2.7268 gain:0.000037 p_miss:82737,62862,49782,15429,2919 p_hit:499,4364,22859,38571,72140
+copy_mix_table step:1000 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.062 loss:3.0851 mix:3.0199 gain:0.000329 p_miss:13449,10145,8246,2423,404 p_hit:841,1338,3664,4589,7769
+copy_mix_table step:1000 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.101 loss:3.5439 mix:3.3894 gain:0.000379 p_miss:7373,5142,4197,1200,227 p_hit:832,918,1812,1668,2323
+copy_mix_table step:1000 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.015 loss:2.3789 mix:2.3769 gain:0.000044 p_miss:46731,36758,28747,8771,1292 p_hit:309,2885,16536,31631,61164
+copy_mix_table step:1000 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.091 loss:2.7632 mix:2.6424 gain:0.000408 p_miss:7483,6010,4754,1555,242 p_hit:816,1140,2874,3957,6574
+copy_mix_table step:1000 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.176 loss:3.2156 mix:2.8966 gain:0.000501 p_miss:3750,2896,2175,692,161 p_hit:856,942,1398,1417,2163
+copy_mix_table step:1000 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.035 loss:1.9157 mix:1.9095 gain:0.000040 p_miss:10815,7976,6196,2045,253 p_hit:109,794,5158,11932,23065
+copy_mix_table step:1000 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.207 loss:2.4704 mix:2.2377 gain:0.000232 p_miss:1811,1364,1044,357,51 p_hit:365,468,1048,1490,2437
+copy_mix_table step:1000 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.302 loss:3.0733 mix:2.4927 gain:0.000294 p_miss:1011,772,533,197,48 p_hit:435,397,588,518,811
+copy_mix_table step:1000 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.068 loss:1.4851 mix:1.4745 gain:0.000044 p_miss:5044,3861,2932,923,150 p_hit:59,471,3255,8575,18316
+copy_mix_table step:1000 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.335 loss:2.0370 mix:1.6034 gain:0.000269 p_miss:743,529,466,176,31 p_hit:351,367,714,1189,1941
+copy_mix_table step:1000 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.445 loss:2.9250 mix:1.8059 gain:0.000310 p_miss:370,205,230,81,18 p_hit:373,330,459,359,476
+copy_mix_table step:1000 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.254 loss:1.0845 mix:1.0628 gain:0.000030 p_miss:1234,754,555,210,47 p_hit:23,144,946,3113,7459
+copy_mix_table step:1000 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.652 loss:1.8863 mix:1.1734 gain:0.000167 p_miss:183,136,136,45,7 p_hit:179,178,332,498,767
+copy_mix_table step:1000 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.611 loss:2.9016 mix:1.1498 gain:0.000189 p_miss:78,47,67,26,7 p_hit:220,158,206,150,175
+copy_mix_table step:1000 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.345 loss:0.9337 mix:0.9031 gain:0.000031 p_miss:760,456,296,111,25 p_hit:17,108,678,2205,5955
+copy_mix_table step:1000 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.743 loss:1.9823 mix:0.9539 gain:0.000192 p_miss:130,58,59,25,2 p_hit:205,168,283,380,646
+copy_mix_table step:1000 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.512 loss:3.1460 mix:1.1053 gain:0.000183 p_miss:64,33,34,6,4 p_hit:206,156,197,116,123
+copy_mix_table step:1000 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.298 loss:0.5407 mix:0.4938 gain:0.000019 p_miss:148,85,63,32,1 p_hit:7,33,205,851,2782
+copy_mix_table step:1000 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.761 loss:1.8511 mix:0.6941 gain:0.000090 p_miss:37,11,21,4,0 p_hit:86,79,122,176,280
+copy_mix_table step:1000 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.708 loss:3.2864 mix:0.4423 gain:0.000117 p_miss:5,5,8,5,0 p_hit:110,105,104,55,35
+copy_mix_table step:1000 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.475 loss:0.5403 mix:0.4833 gain:0.000027 p_miss:175,103,65,25,1 p_hit:9,55,219,836,3470
+copy_mix_table step:1000 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.749 loss:2.1980 mix:0.4284 gain:0.000232 p_miss:32,15,10,6,0 p_hit:231,171,262,252,398
+copy_mix_table step:1000 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.749 loss:3.4260 mix:0.4221 gain:0.000257 p_miss:13,9,15,4,1 p_hit:257,215,232,98,53
+step:1001/1285 train_time:389441ms step_avg:389.05ms
+step:1002/1285 train_time:390081ms step_avg:389.30ms
+step:1003/1285 train_time:390720ms step_avg:389.55ms
+step:1004/1285 train_time:391358ms step_avg:389.80ms
+step:1005/1285 train_time:391998ms step_avg:390.05ms
+step:1006/1285 train_time:392637ms step_avg:390.30ms
+step:1007/1285 train_time:393277ms step_avg:390.54ms
+step:1008/1285 train_time:393918ms step_avg:390.79ms
+step:1009/1285 train_time:394560ms step_avg:391.04ms
+step:1010/1285 train_time:395199ms step_avg:391.29ms
+step:1011/1285 train_time:395838ms step_avg:391.53ms
+step:1012/1285 train_time:396478ms step_avg:391.78ms
+step:1013/1285 train_time:397118ms step_avg:392.02ms
+step:1014/1285 train_time:397758ms step_avg:392.27ms
+step:1015/1285 train_time:398397ms step_avg:392.51ms
+step:1016/1285 train_time:399036ms step_avg:392.75ms
+step:1017/1285 train_time:399677ms step_avg:393.00ms
+step:1018/1285 train_time:400317ms step_avg:393.24ms
+step:1019/1285 train_time:400956ms step_avg:393.48ms
+step:1020/1285 train_time:401593ms step_avg:393.72ms
+step:1021/1285 train_time:402228ms step_avg:393.96ms
+step:1022/1285 train_time:402863ms step_avg:394.19ms
+step:1023/1285 train_time:403499ms step_avg:394.43ms
+step:1024/1285 train_time:404140ms step_avg:394.67ms
+step:1025/1285 train_time:404778ms step_avg:394.91ms
+step:1026/1285 train_time:405421ms step_avg:395.15ms
+step:1027/1285 train_time:406060ms step_avg:395.38ms
+step:1028/1285 train_time:406700ms step_avg:395.62ms
+step:1029/1285 train_time:407340ms step_avg:395.86ms
+step:1030/1285 train_time:407979ms step_avg:396.10ms
+step:1031/1285 train_time:408618ms step_avg:396.33ms
+step:1032/1285 train_time:409259ms step_avg:396.57ms
+step:1033/1285 train_time:409897ms step_avg:396.80ms
+step:1034/1285 train_time:410535ms step_avg:397.04ms
+step:1035/1285 train_time:411173ms step_avg:397.27ms
+step:1036/1285 train_time:411806ms step_avg:397.50ms
+step:1037/1285 train_time:412442ms step_avg:397.73ms
+step:1038/1285 train_time:413081ms step_avg:397.96ms
+step:1039/1285 train_time:413719ms step_avg:398.19ms
+step:1040/1285 train_time:414359ms step_avg:398.42ms
+step:1041/1285 train_time:414998ms step_avg:398.65ms
+step:1042/1285 train_time:415636ms step_avg:398.88ms
+step:1043/1285 train_time:416273ms step_avg:399.11ms
+step:1044/1285 train_time:416906ms step_avg:399.34ms
+step:1045/1285 train_time:417544ms step_avg:399.56ms
+step:1046/1285 train_time:418181ms step_avg:399.79ms
+step:1047/1285 train_time:418818ms step_avg:400.02ms
+step:1048/1285 train_time:419458ms step_avg:400.25ms
+step:1049/1285 train_time:420097ms step_avg:400.47ms
+step:1050/1285 train_time:420737ms step_avg:400.70ms
+step:1051/1285 train_time:421380ms step_avg:400.93ms
+step:1052/1285 train_time:422019ms step_avg:401.16ms
+step:1053/1285 train_time:422658ms step_avg:401.38ms
+step:1054/1285 train_time:423297ms step_avg:401.61ms
+step:1055/1285 train_time:423936ms step_avg:401.84ms
+step:1056/1285 train_time:424573ms step_avg:402.06ms
+step:1057/1285 train_time:425211ms step_avg:402.28ms
+step:1058/1285 train_time:425845ms step_avg:402.50ms
+step:1059/1285 train_time:426483ms step_avg:402.72ms
+step:1060/1285 train_time:427120ms step_avg:402.94ms
+step:1061/1285 train_time:427760ms step_avg:403.17ms
+step:1062/1285 train_time:428398ms step_avg:403.39ms
+step:1063/1285 train_time:429038ms step_avg:403.61ms
+step:1064/1285 train_time:429680ms step_avg:403.83ms
+step:1065/1285 train_time:430319ms step_avg:404.05ms
+step:1066/1285 train_time:430958ms step_avg:404.28ms
+step:1067/1285 train_time:431598ms step_avg:404.50ms
+step:1068/1285 train_time:432237ms step_avg:404.72ms
+step:1069/1285 train_time:432879ms step_avg:404.94ms
+step:1070/1285 train_time:433519ms step_avg:405.16ms
+step:1071/1285 train_time:434159ms step_avg:405.38ms
+step:1072/1285 train_time:434798ms step_avg:405.60ms
+step:1073/1285 train_time:435439ms step_avg:405.81ms
+step:1074/1285 train_time:436079ms step_avg:406.03ms
+step:1075/1285 train_time:436718ms step_avg:406.25ms
+step:1076/1285 train_time:437359ms step_avg:406.47ms
+step:1077/1285 train_time:437998ms step_avg:406.68ms
+step:1078/1285 train_time:438637ms step_avg:406.90ms
+step:1079/1285 train_time:439279ms step_avg:407.12ms
+step:1080/1285 train_time:439918ms step_avg:407.33ms
+step:1081/1285 train_time:440557ms step_avg:407.55ms
+step:1082/1285 train_time:441199ms step_avg:407.76ms
+step:1083/1285 train_time:441839ms step_avg:407.98ms
+step:1084/1285 train_time:442479ms step_avg:408.19ms
+step:1085/1285 train_time:443119ms step_avg:408.40ms
+step:1086/1285 train_time:443759ms step_avg:408.62ms
+step:1087/1285 train_time:444398ms step_avg:408.83ms
+step:1088/1285 train_time:445041ms step_avg:409.04ms
+step:1089/1285 train_time:445680ms step_avg:409.26ms
+step:1090/1285 train_time:446319ms step_avg:409.47ms
+step:1091/1285 train_time:446959ms step_avg:409.68ms
+step:1092/1285 train_time:447598ms step_avg:409.89ms
+step:1093/1285 train_time:448239ms step_avg:410.10ms
+step:1094/1285 train_time:448879ms step_avg:410.31ms
+step:1095/1285 train_time:449519ms step_avg:410.52ms
+step:1096/1285 train_time:450160ms step_avg:410.73ms
+step:1097/1285 train_time:450799ms step_avg:410.94ms
+step:1098/1285 train_time:451439ms step_avg:411.15ms
+step:1099/1285 train_time:452079ms step_avg:411.36ms
+step:1100/1285 train_time:452719ms step_avg:411.56ms
+step:1101/1285 train_time:453359ms step_avg:411.77ms
+step:1102/1285 train_time:453999ms step_avg:411.98ms
+step:1103/1285 train_time:454639ms step_avg:412.18ms
+step:1104/1285 train_time:455278ms step_avg:412.39ms
+step:1105/1285 train_time:455920ms step_avg:412.60ms
+step:1106/1285 train_time:456559ms step_avg:412.80ms
+step:1107/1285 train_time:457199ms step_avg:413.01ms
+step:1108/1285 train_time:457840ms step_avg:413.21ms
+step:1109/1285 train_time:458481ms step_avg:413.42ms
+step:1110/1285 train_time:459121ms step_avg:413.62ms
+step:1111/1285 train_time:459760ms step_avg:413.83ms
+step:1112/1285 train_time:460400ms step_avg:414.03ms
+step:1113/1285 train_time:461039ms step_avg:414.23ms
+step:1114/1285 train_time:461680ms step_avg:414.43ms
+step:1115/1285 train_time:462321ms step_avg:414.64ms
+step:1116/1285 train_time:462960ms step_avg:414.84ms
+step:1117/1285 train_time:463598ms step_avg:415.04ms
+step:1118/1285 train_time:464240ms step_avg:415.24ms
+step:1119/1285 train_time:464880ms step_avg:415.44ms
+step:1120/1285 train_time:465521ms step_avg:415.64ms
+step:1121/1285 train_time:466160ms step_avg:415.84ms
+step:1122/1285 train_time:466801ms step_avg:416.04ms
+step:1123/1285 train_time:467440ms step_avg:416.24ms
+step:1124/1285 train_time:468080ms step_avg:416.44ms
+step:1125/1285 train_time:468719ms step_avg:416.64ms
+step:1126/1285 train_time:469359ms step_avg:416.84ms
+step:1127/1285 train_time:470000ms step_avg:417.04ms
+step:1128/1285 train_time:470639ms step_avg:417.23ms
+step:1129/1285 train_time:471279ms step_avg:417.43ms
+step:1130/1285 train_time:471920ms step_avg:417.63ms
+step:1131/1285 train_time:472559ms step_avg:417.82ms
+step:1132/1285 train_time:473199ms step_avg:418.02ms
+step:1133/1285 train_time:473841ms step_avg:418.22ms
+step:1134/1285 train_time:474480ms step_avg:418.41ms
+step:1135/1285 train_time:475120ms step_avg:418.61ms
+step:1136/1285 train_time:475761ms step_avg:418.80ms
+step:1137/1285 train_time:476400ms step_avg:419.00ms
+step:1138/1285 train_time:477040ms step_avg:419.19ms
+step:1139/1285 train_time:477678ms step_avg:419.38ms
+step:1140/1285 train_time:478320ms step_avg:419.58ms
+step:1141/1285 train_time:478959ms step_avg:419.77ms
+step:1142/1285 train_time:479599ms step_avg:419.96ms
+step:1143/1285 train_time:480238ms step_avg:420.16ms
+step:1144/1285 train_time:480879ms step_avg:420.35ms
+step:1145/1285 train_time:481520ms step_avg:420.54ms
+step:1146/1285 train_time:482158ms step_avg:420.73ms
+step:1147/1285 train_time:482798ms step_avg:420.92ms
+step:1148/1285 train_time:483437ms step_avg:421.11ms
+step:1149/1285 train_time:484078ms step_avg:421.30ms
+step:1150/1285 train_time:484720ms step_avg:421.50ms
+step:1151/1285 train_time:485359ms step_avg:421.69ms
+step:1152/1285 train_time:485999ms step_avg:421.87ms
+step:1153/1285 train_time:486639ms step_avg:422.06ms
+step:1154/1285 train_time:487280ms step_avg:422.25ms
+step:1155/1285 train_time:487920ms step_avg:422.44ms
+step:1156/1285 train_time:488559ms step_avg:422.63ms
+step:1157/1285 train_time:489199ms step_avg:422.82ms
+step:1158/1285 train_time:489840ms step_avg:423.00ms
+step:1159/1285 train_time:490479ms step_avg:423.19ms
+step:1160/1285 train_time:491121ms step_avg:423.38ms
+step:1161/1285 train_time:491758ms step_avg:423.56ms
+step:1162/1285 train_time:492398ms step_avg:423.75ms
+step:1163/1285 train_time:493038ms step_avg:423.94ms
+step:1164/1285 train_time:493677ms step_avg:424.12ms
+step:1165/1285 train_time:494318ms step_avg:424.31ms
+step:1166/1285 train_time:494959ms step_avg:424.49ms
+step:1167/1285 train_time:495598ms step_avg:424.68ms
+step:1168/1285 train_time:496240ms step_avg:424.86ms
+step:1169/1285 train_time:496880ms step_avg:425.05ms
+step:1170/1285 train_time:497520ms step_avg:425.23ms
+step:1171/1285 train_time:498159ms step_avg:425.41ms
+step:1172/1285 train_time:498798ms step_avg:425.60ms
+step:1173/1285 train_time:499438ms step_avg:425.78ms
+step:1174/1285 train_time:500079ms step_avg:425.96ms
+step:1175/1285 train_time:500719ms step_avg:426.14ms
+step:1176/1285 train_time:501358ms step_avg:426.32ms
+step:1177/1285 train_time:501998ms step_avg:426.51ms
+step:1178/1285 train_time:502639ms step_avg:426.69ms
+step:1179/1285 train_time:503278ms step_avg:426.87ms
+step:1180/1285 train_time:503917ms step_avg:427.05ms
+step:1181/1285 train_time:504558ms step_avg:427.23ms
+step:1182/1285 train_time:505197ms step_avg:427.41ms
+step:1183/1285 train_time:505836ms step_avg:427.59ms
+step:1184/1285 train_time:506471ms step_avg:427.76ms
+step:1185/1285 train_time:507106ms step_avg:427.94ms
+step:1186/1285 train_time:507741ms step_avg:428.11ms
+step:1187/1285 train_time:508379ms step_avg:428.29ms
+step:1188/1285 train_time:509018ms step_avg:428.47ms
+step:1189/1285 train_time:509658ms step_avg:428.64ms
+step:1190/1285 train_time:510298ms step_avg:428.82ms
+step:1191/1285 train_time:510939ms step_avg:429.00ms
+step:1192/1285 train_time:511577ms step_avg:429.18ms
+step:1193/1285 train_time:512217ms step_avg:429.35ms
+step:1194/1285 train_time:512858ms step_avg:429.53ms
+step:1195/1285 train_time:513498ms step_avg:429.71ms
+step:1196/1285 train_time:514138ms step_avg:429.88ms
+step:1197/1285 train_time:514778ms step_avg:430.06ms
+step:1198/1285 train_time:515420ms step_avg:430.23ms
+step:1199/1285 train_time:516058ms step_avg:430.41ms
+step:1200/1285 train_time:516699ms step_avg:430.58ms
+step:1201/1285 train_time:517339ms step_avg:430.76ms
+step:1202/1285 train_time:517979ms step_avg:430.93ms
+step:1203/1285 train_time:518618ms step_avg:431.10ms
+step:1204/1285 train_time:519257ms step_avg:431.28ms
+step:1205/1285 train_time:519898ms step_avg:431.45ms
+step:1206/1285 train_time:520534ms step_avg:431.62ms
+step:1207/1285 train_time:521174ms step_avg:431.79ms
+step:1208/1285 train_time:521808ms step_avg:431.96ms
+step:1209/1285 train_time:522442ms step_avg:432.13ms
+step:1210/1285 train_time:523082ms step_avg:432.30ms
+step:1211/1285 train_time:523720ms step_avg:432.47ms
+step:1212/1285 train_time:524361ms step_avg:432.64ms
+step:1213/1285 train_time:524999ms step_avg:432.81ms
+step:1214/1285 train_time:525637ms step_avg:432.98ms
+step:1215/1285 train_time:526279ms step_avg:433.15ms
+step:1216/1285 train_time:526919ms step_avg:433.32ms
+step:1217/1285 train_time:527559ms step_avg:433.49ms
+step:1218/1285 train_time:528198ms step_avg:433.66ms
+step:1219/1285 train_time:528838ms step_avg:433.83ms
+step:1220/1285 train_time:529480ms step_avg:434.00ms
+step:1221/1285 train_time:530118ms step_avg:434.17ms
+step:1222/1285 train_time:530759ms step_avg:434.34ms
+step:1223/1285 train_time:531399ms step_avg:434.50ms
+step:1224/1285 train_time:532039ms step_avg:434.67ms
+step:1225/1285 train_time:532680ms step_avg:434.84ms
+step:1226/1285 train_time:533320ms step_avg:435.01ms
+step:1227/1285 train_time:533960ms step_avg:435.18ms
+step:1228/1285 train_time:534599ms step_avg:435.34ms
+step:1229/1285 train_time:535239ms step_avg:435.51ms
+step:1230/1285 train_time:535879ms step_avg:435.67ms
+step:1231/1285 train_time:536518ms step_avg:435.84ms
+step:1232/1285 train_time:537158ms step_avg:436.00ms
+step:1233/1285 train_time:537799ms step_avg:436.17ms
+step:1234/1285 train_time:538438ms step_avg:436.34ms
+step:1235/1285 train_time:539077ms step_avg:436.50ms
+step:1236/1285 train_time:539720ms step_avg:436.67ms
+step:1237/1285 train_time:540359ms step_avg:436.83ms
+step:1238/1285 train_time:541003ms step_avg:437.00ms
+step:1239/1285 train_time:541642ms step_avg:437.16ms
+step:1240/1285 train_time:542281ms step_avg:437.32ms
+step:1241/1285 train_time:542922ms step_avg:437.49ms
+step:1242/1285 train_time:543561ms step_avg:437.65ms
+step:1243/1285 train_time:544200ms step_avg:437.81ms
+step:1244/1285 train_time:544840ms step_avg:437.97ms
+step:1245/1285 train_time:545481ms step_avg:438.14ms
+step:1246/1285 train_time:546122ms step_avg:438.30ms
+step:1247/1285 train_time:546760ms step_avg:438.46ms
+step:1248/1285 train_time:547400ms step_avg:438.62ms
+step:1249/1285 train_time:548039ms step_avg:438.78ms
+step:1250/1285 train_time:548679ms step_avg:438.94ms
+step:1250/1285 val_loss:3.2953 train_time:550166ms step_avg:440.13ms
+step:1250/1285 copy_mix base:3.295295 mix:3.290206 gain:0.005088 match_ms:205 fit_ms:1487
+copy_mix_table step:1250 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:1250 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:3.2270 mix:3.2270 gain:0.000000 p_miss:1188972,1066388,1206068,620253,321585 p_hit:1436,6137,15439,8332,3119
+copy_mix_table step:1250 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.001 loss:3.6010 mix:3.6007 gain:0.000097 p_miss:1178039,902472,773299,265096,88886 p_hit:6050,34502,132322,138199,161482
+copy_mix_table step:1250 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.013 loss:3.2765 mix:3.2665 gain:0.000167 p_miss:47097,40849,41763,16941,4936 p_hit:1038,2253,7087,7700,6170
+copy_mix_table step:1250 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.029 loss:3.3094 mix:3.2681 gain:0.000205 p_miss:13576,11883,12205,5267,1807 p_hit:699,1063,2282,1991,1336
+copy_mix_table step:1250 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.003 loss:3.2188 mix:3.2181 gain:0.000070 p_miss:300605,224262,167056,48707,23230 p_hit:1765,12570,54742,74623,136152
+copy_mix_table step:1250 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.020 loss:3.5360 mix:3.5156 gain:0.000273 p_miss:43242,32141,26399,7509,1468 p_hit:1158,2444,7112,7972,10571
+copy_mix_table step:1250 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.043 loss:3.6651 mix:3.6006 gain:0.000353 p_miss:17623,13190,10861,3429,680 p_hit:1039,1453,3163,2984,2835
+copy_mix_table step:1250 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.004 loss:2.6454 mix:2.6445 gain:0.000028 p_miss:79371,63656,51219,15994,3489 p_hit:445,4065,22035,37699,74189
+copy_mix_table step:1250 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.056 loss:2.9930 mix:2.9376 gain:0.000279 p_miss:12906,10353,8411,2537,460 p_hit:754,1292,3540,4530,8085
+copy_mix_table step:1250 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.093 loss:3.4419 mix:3.3061 gain:0.000333 p_miss:7158,5202,4276,1259,244 p_hit:762,895,1784,1712,2400
+copy_mix_table step:1250 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.011 loss:2.3048 mix:2.3035 gain:0.000029 p_miss:44951,36978,29577,9104,1689 p_hit:272,2705,15555,30780,63213
+copy_mix_table step:1250 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.082 loss:2.6777 mix:2.5721 gain:0.000357 p_miss:7213,6051,4926,1578,276 p_hit:748,1089,2740,3900,6884
+copy_mix_table step:1250 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.167 loss:3.1039 mix:2.8180 gain:0.000448 p_miss:3625,2880,2280,721,168 p_hit:774,925,1384,1449,2244
+copy_mix_table step:1250 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.025 loss:1.8484 mix:1.8450 gain:0.000022 p_miss:10452,8016,6322,2155,340 p_hit:77,706,4731,11396,24148
+copy_mix_table step:1250 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.194 loss:2.3882 mix:2.1814 gain:0.000206 p_miss:1753,1375,1067,367,65 p_hit:337,426,979,1487,2579
+copy_mix_table step:1250 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.292 loss:2.9511 mix:2.4229 gain:0.000267 p_miss:966,768,572,205,50 p_hit:394,403,570,550,832
+copy_mix_table step:1250 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.038 loss:1.4313 mix:1.4255 gain:0.000024 p_miss:4909,3874,2950,969,208 p_hit:49,387,2857,8080,19303
+copy_mix_table step:1250 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.314 loss:1.9352 mix:1.5476 gain:0.000241 p_miss:710,543,483,172,37 p_hit:336,307,653,1132,2134
+copy_mix_table step:1250 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.437 loss:2.7929 mix:1.7546 gain:0.000287 p_miss:358,218,224,85,19 p_hit:337,345,442,372,501
+copy_mix_table step:1250 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.193 loss:1.0368 mix:1.0234 gain:0.000019 p_miss:1190,777,562,213,58 p_hit:20,126,738,2858,7943
+copy_mix_table step:1250 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.642 loss:1.7767 mix:1.1396 gain:0.000150 p_miss:183,141,124,50,9 p_hit:162,166,296,474,856
+copy_mix_table step:1250 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.602 loss:2.8354 mix:1.1436 gain:0.000183 p_miss:70,56,68,24,7 p_hit:210,171,193,129,206
+copy_mix_table step:1250 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.274 loss:0.8870 mix:0.8706 gain:0.000017 p_miss:748,460,304,116,20 p_hit:11,80,561,1879,6432
+copy_mix_table step:1250 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.735 loss:1.8763 mix:0.9397 gain:0.000175 p_miss:136,50,59,25,4 p_hit:187,162,258,347,728
+copy_mix_table step:1250 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.503 loss:3.0161 mix:1.0807 gain:0.000173 p_miss:63,31,31,10,6 p_hit:191,167,183,122,135
+copy_mix_table step:1250 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.191 loss:0.4947 mix:0.4690 gain:0.000010 p_miss:142,86,70,27,4 p_hit:6,20,152,716,2984
+copy_mix_table step:1250 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.753 loss:1.7436 mix:0.6713 gain:0.000083 p_miss:36,12,19,5,1 p_hit:82,69,107,172,313
+copy_mix_table step:1250 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.692 loss:3.1707 mix:0.4550 gain:0.000112 p_miss:6,3,9,4,1 p_hit:104,107,105,55,38
+copy_mix_table step:1250 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.338 loss:0.4935 mix:0.4636 gain:0.000014 p_miss:167,114,64,23,1 p_hit:3,40,166,728,3652
+copy_mix_table step:1250 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.737 loss:2.0876 mix:0.4248 gain:0.000218 p_miss:30,16,11,6,0 p_hit:217,178,240,248,431
+copy_mix_table step:1250 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.748 loss:3.3262 mix:0.4124 gain:0.000249 p_miss:11,10,15,5,1 p_hit:244,209,237,104,61
+step:1251/1285 train_time:550715ms step_avg:440.22ms
+step:1252/1285 train_time:551355ms step_avg:440.38ms
+step:1253/1285 train_time:551993ms step_avg:440.54ms
+step:1254/1285 train_time:552629ms step_avg:440.69ms
+step:1255/1285 train_time:553266ms step_avg:440.85ms
+step:1256/1285 train_time:553900ms step_avg:441.00ms
+step:1257/1285 train_time:554534ms step_avg:441.16ms
+step:1258/1285 train_time:555174ms step_avg:441.31ms
+step:1259/1285 train_time:555812ms step_avg:441.47ms
+step:1260/1285 train_time:556453ms step_avg:441.63ms
+step:1261/1285 train_time:557091ms step_avg:441.78ms
+step:1262/1285 train_time:557723ms step_avg:441.94ms
+step:1263/1285 train_time:558358ms step_avg:442.09ms
+step:1264/1285 train_time:558994ms step_avg:442.24ms
+step:1265/1285 train_time:559630ms step_avg:442.40ms
+step:1266/1285 train_time:560262ms step_avg:442.55ms
+step:1267/1285 train_time:560895ms step_avg:442.70ms
+step:1268/1285 train_time:561529ms step_avg:442.85ms
+step:1269/1285 train_time:562162ms step_avg:443.00ms
+step:1270/1285 train_time:562795ms step_avg:443.15ms
+step:1271/1285 train_time:563437ms step_avg:443.30ms
+step:1272/1285 train_time:564075ms step_avg:443.46ms
+step:1273/1285 train_time:564713ms step_avg:443.61ms
+step:1274/1285 train_time:565353ms step_avg:443.76ms
+step:1275/1285 train_time:565992ms step_avg:443.92ms
+step:1276/1285 train_time:566629ms step_avg:444.07ms
+step:1277/1285 train_time:567265ms step_avg:444.22ms
+step:1278/1285 train_time:567900ms step_avg:444.37ms
+step:1279/1285 train_time:568536ms step_avg:444.52ms
+step:1280/1285 train_time:569174ms step_avg:444.67ms
+step:1281/1285 train_time:569814ms step_avg:444.82ms
+step:1282/1285 train_time:570454ms step_avg:444.97ms
+step:1283/1285 train_time:571093ms step_avg:445.12ms
+step:1284/1285 train_time:571732ms step_avg:445.27ms
+step:1285/1285 train_time:572371ms step_avg:445.42ms
+step:1285/1285 val_loss:3.2790 train_time:573850ms step_avg:446.58ms
+step:1285/1285 copy_mix base:3.279048 mix:3.275974 gain:0.003074 match_ms:194 fit_ms:1478
+copy_mix_table step:1285 columns p_miss/p_hit: tokens by model probability of the target, bin edges 0.01,0.1,0.5,0.9
+copy_mix_table step:1285 len:0 dist:- share:0.42321 hit:0.008 lam:0.000 loss:3.2140 mix:3.2140 gain:0.000000 p_miss:1180949,1065437,1211995,624146,320739 p_hit:1398,6127,15463,8396,3079
+copy_mix_table step:1285 len:1 dist:<=768 share:0.35099 hit:0.128 lam:0.001 loss:3.5889 mix:3.5887 gain:0.000095 p_miss:1172267,903022,776895,267133,88475 p_hit:6035,34892,133366,138777,159485
+copy_mix_table step:1285 len:1 dist:<=2560 share:0.01677 hit:0.138 lam:0.002 loss:3.2209 mix:3.2198 gain:0.000018 p_miss:46468,41091,42303,16882,4842 p_hit:407,1756,7055,8218,6812
+copy_mix_table step:1285 len:1 dist:>2560 share:0.00497 hit:0.141 lam:0.028 loss:3.2887 mix:3.2498 gain:0.000194 p_miss:13481,11804,12450,5270,1733 p_hit:681,1045,2294,2024,1327
+copy_mix_table step:1285 len:2 dist:<=768 share:0.09954 hit:0.268 lam:0.003 loss:3.2081 mix:3.2073 gain:0.000080 p_miss:298889,225202,167650,48950,23169 p_hit:1861,12948,55446,75228,134369
+copy_mix_table step:1285 len:2 dist:<=2560 share:0.01335 hit:0.209 lam:0.004 loss:3.4606 mix:3.4586 gain:0.000026 p_miss:42896,32296,26628,7577,1362 p_hit:408,1828,6948,8598,11475
+copy_mix_table step:1285 len:2 dist:>2560 share:0.00546 hit:0.200 lam:0.040 loss:3.6388 mix:3.5808 gain:0.000317 p_miss:17491,13261,10988,3428,615 p_hit:976,1422,3158,3068,2850
+copy_mix_table step:1285 len:3 dist:<=768 share:0.03358 hit:0.393 lam:0.005 loss:2.6365 mix:2.6353 gain:0.000038 p_miss:78598,63976,51577,16123,3455 p_hit:511,4278,22548,38081,73015
+copy_mix_table step:1285 len:3 dist:<=2560 share:0.00504 hit:0.344 lam:0.018 loss:2.8700 mix:2.8633 gain:0.000034 p_miss:12769,10446,8530,2527,395 p_hit:202,872,3440,4854,8833
+copy_mix_table step:1285 len:3 dist:>2560 share:0.00245 hit:0.294 lam:0.086 loss:3.4019 mix:3.2796 gain:0.000300 p_miss:7106,5218,4371,1209,235 p_hit:714,847,1785,1772,2435
+copy_mix_table step:1285 len:4 dist:<=768 share:0.02239 hit:0.479 lam:0.014 loss:2.2969 mix:2.2950 gain:0.000043 p_miss:44468,37247,29736,9187,1661 p_hit:315,2896,16157,31163,61994
+copy_mix_table step:1285 len:4 dist:<=2560 share:0.00338 hit:0.434 lam:0.021 loss:2.4789 mix:2.4692 gain:0.000033 p_miss:7045,6170,5037,1553,239 p_hit:137,656,2574,4282,7712
+copy_mix_table step:1285 len:4 dist:>2560 share:0.00157 hit:0.412 lam:0.156 loss:3.0505 mix:2.7920 gain:0.000406 p_miss:3597,2867,2361,701,148 p_hit:712,879,1409,1487,2289
+copy_mix_table step:1285 len:6 dist:<=768 share:0.00652 hit:0.601 lam:0.032 loss:1.8430 mix:1.8380 gain:0.000033 p_miss:10275,8079,6418,2180,333 p_hit:101,754,5015,11699,23489
+copy_mix_table step:1285 len:6 dist:<=2560 share:0.00100 hit:0.557 lam:0.086 loss:2.0898 mix:2.0649 gain:0.000025 p_miss:1722,1404,1096,352,53 p_hit:50,227,891,1655,2985
+copy_mix_table step:1285 len:6 dist:>2560 share:0.00051 hit:0.518 lam:0.278 loss:2.8754 mix:2.3998 gain:0.000241 p_miss:957,761,605,193,45 p_hit:358,394,575,561,861
+copy_mix_table step:1285 len:8 dist:<=768 share:0.00416 hit:0.704 lam:0.056 loss:1.4298 mix:1.4213 gain:0.000036 p_miss:4826,3894,3026,958,206 p_hit:47,450,3050,8434,18695
+copy_mix_table step:1285 len:8 dist:<=2560 share:0.00062 hit:0.701 lam:0.145 loss:1.4997 mix:1.4469 gain:0.000033 p_miss:713,554,474,180,24 p_hit:38,158,569,1270,2527
+copy_mix_table step:1285 len:8 dist:>2560 share:0.00028 hit:0.688 lam:0.414 loss:2.7071 mix:1.7425 gain:0.000267 p_miss:352,220,226,92,14 p_hit:320,339,430,400,508
+copy_mix_table step:1285 len:12 dist:<=768 share:0.00138 hit:0.807 lam:0.239 loss:1.0386 mix:1.0219 gain:0.000023 p_miss:1168,798,560,216,58 p_hit:19,134,810,3053,7669
+copy_mix_table step:1285 len:12 dist:<=2560 share:0.00023 hit:0.794 lam:0.484 loss:1.1555 mix:1.0445 gain:0.000026 p_miss:177,135,136,52,7 p_hit:23,74,252,534,1071
+copy_mix_table step:1285 len:12 dist:>2560 share:0.00011 hit:0.802 lam:0.597 loss:2.7437 mix:1.1262 gain:0.000175 p_miss:64,60,73,23,5 p_hit:199,163,199,148,200
+copy_mix_table step:1285 len:16 dist:<=768 share:0.00101 hit:0.845 lam:0.322 loss:0.8896 mix:0.8697 gain:0.000020 p_miss:733,481,297,116,21 p_hit:10,81,624,2044,6204
+copy_mix_table step:1285 len:16 dist:<=2560 share:0.00019 hit:0.860 lam:0.540 loss:0.9469 mix:0.8232 gain:0.000023 p_miss:120,65,61,25,3 p_hit:8,49,208,466,951
+copy_mix_table step:1285 len:16 dist:>2560 share:0.00009 hit:0.850 lam:0.517 loss:2.9476 mix:1.0698 gain:0.000168 p_miss:59,34,33,11,4 p_hit:186,159,188,133,132
+copy_mix_table step:1285 len:24 dist:<=768 share:0.00040 hit:0.922 lam:0.260 loss:0.5088 mix:0.4713 gain:0.000015 p_miss:144,83,71,27,4 p_hit:6,30,175,766,2901
+copy_mix_table step:1285 len:24 dist:<=2560 share:0.00008 hit:0.911 lam:0.596 loss:0.7711 mix:0.6041 gain:0.000013 p_miss:35,14,19,5,0 p_hit:7,19,76,214,427
+copy_mix_table step:1285 len:24 dist:>2560 share:0.00004 hit:0.947 lam:0.694 loss:2.9835 mix:0.4374 gain:0.000105 p_miss:3,6,9,4,1 p_hit:96,105,107,60,41
+copy_mix_table step:1285 len:32 dist:<=768 share:0.00047 hit:0.926 lam:0.376 loss:0.4974 mix:0.4607 gain:0.000017 p_miss:165,115,64,24,1 p_hit:3,44,180,779,3583
+copy_mix_table step:1285 len:32 dist:<=2560 share:0.00013 hit:0.954 lam:0.478 loss:0.5561 mix:0.3579 gain:0.000026 p_miss:29,17,11,6,0 p_hit:10,26,153,371,754
+copy_mix_table step:1285 len:32 dist:>2560 share:0.00009 hit:0.953 lam:0.747 loss:3.3047 mix:0.4105 gain:0.000248 p_miss:11,11,12,7,1 p_hit:240,213,236,103,63
+step:1285/1285 eval_ws:6:20 loss:3.279048 (the record's windows)
+step:1285/1285 eval_ws:6:16 loss:3.279549
+step:1285/1285 eval_ws:6:16 copy_mix base:3.279549 mix:3.276044 gain:0.003505 match_ms:206
+step:1285/1285 eval_ws:6:26 loss:3.279413
+step:1285/1285 eval_ws:6:26 copy_mix base:3.279413 mix:3.276754 gain:0.002659 match_ms:192
+step:1285/1285 eval_ws:6:32 loss:3.279607
+step:1285/1285 eval_ws:6:32 copy_mix base:3.279607 mix:3.277155 gain:0.002451 match_ms:200
+step:1285/1285 eval_ws:8:20 loss:3.285463
+step:1285/1285 eval_ws:8:20 copy_mix base:3.285463 mix:3.282401 gain:0.003061 match_ms:192
+step:1285/1285 eval_ws:10:20 loss:3.301402
+step:1285/1285 eval_ws:10:20 copy_mix base:3.301402 mix:3.298244 gain:0.003158 match_ms:200
+step:1285/1285 eval_ws:8:26 loss:3.285676
+step:1285/1285 eval_ws:8:26 copy_mix base:3.285676 mix:3.283045 gain:0.002630 match_ms:201
+peak memory allocated: 39435 MiB reserved: 46506 MiB

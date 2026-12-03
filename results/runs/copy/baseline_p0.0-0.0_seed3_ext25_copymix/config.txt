@@ -1,0 +1,12 @@
+commit:  bc3a0c2d640d0d73dedaef87eae26148d2e32afb
+dirty:   1 tracked change(s) to train_gpt.py
+arm:     baseline
+p:       0.0 -> 0.0
+seed:    3 (init and mask)
+steps:   default
+ext:     25
+rep:     1
+gpus:    1
+copy_mix: 1
+gpu_name: NVIDIA H100 80GB HBM3, 580.95.05
+cpu:     unknown
