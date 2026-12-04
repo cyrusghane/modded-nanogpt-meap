@@ -100,6 +100,15 @@ def copy_by_repeat_length(s):
     return ["repeat_length_tokens", "loss_in_view_model", "loss_out_of_view_model", "loss_out_of_view_copy", "tokens_in_view", "tokens_out_of_view"], rows
 
 
+@table("lookup")
+def lookup(s):
+    """The offline lookup estimate by shards searched, beside the fitted power law."""
+    fit = s["lookup_fit"]
+    rows = [[r["shards"], fx(r["positions_matched_pct"], 1), fx(r["gain_millinats"], 3),
+             fx(fit["scale_millinats"] * r["shards"] ** fit["exponent"], 3), fx(r["val_loss"], 6)] for r in s["lookup"]]
+    return ["shards_searched", "positions_matched_pct", "gain_millinats", "power_law_fit_millinats", "val_loss"], rows
+
+
 def render(header, rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
