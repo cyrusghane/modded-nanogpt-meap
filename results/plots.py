@@ -117,6 +117,32 @@ def masking_gap(s):
     return svg.render()
 
 
+# ---- plot: copy_vs_target
+@plot("copy_vs_target")
+def copy_vs_target(s):
+    runs = sorted((r for r in s["copy"]["runs"] if r["steps"] == 1275 and r["gpus"] == 1), key=lambda r: r["seed"])
+    cut = s["copy"]["shorter_run_test"]
+    svg = Svg()
+    sx, sy = scale(0.5, len(runs) + 0.5, 84, 560), scale(3.2755, 3.2820, 320, 104)
+    frame(svg, "Stopping 15 steps early, every run clears 3.28 with copying",
+          "Six runs at 1,275 steps, each scored on the same weights without the copy rule and with it",
+          "Final validation loss", "Seed", sx, sy, (0.5, len(runs) + 0.5), (3.2755, 3.2820),
+          list(range(1, len(runs) + 1)), [3.276, 3.278, 3.280, 3.282],
+          xfmt=lambda i: str(runs[i - 1]["seed"]), yfmt=lambda v: "%.3f" % v)
+    svg.line(sx(0.5), sy(S.TARGET), sx(len(runs) + 0.5), sy(S.TARGET), width=1.25)
+    svg.text(sx(len(runs) + 0.5) + 10, sy(S.TARGET) + 17, "target: %.2f" % S.TARGET, size=14.5, weight=600)
+    for i, r in enumerate(runs, 1):
+        svg.line(sx(i), sy(r["model_alone"]), sx(i), sy(r["with_copy"]), stroke=BLUE, width=2, stroke_opacity=0.45)
+        svg.dot(sx(i), sy(r["model_alone"]), r=4.5, fill="#ffffff", stroke=INK, width=1.75)
+        svg.dot(sx(i), sy(r["with_copy"]), r=5, fill=BLUE)
+    lx = sx(len(runs) + 0.5) + 10
+    svg.text(lx, sy(cut["model_alone"]["mean"]) - 22, "model alone", size=14.5)
+    svg.text(lx, sy(cut["model_alone"]["mean"]) - 4, "mean %.4f" % cut["model_alone"]["mean"], size=13.5, fill=INK2, style="italic")
+    svg.text(lx, sy(cut["with_copy"]["mean"]) - 2, "with copying", size=14.5, fill=BLUE_INK, weight=600)
+    svg.text(lx, sy(cut["with_copy"]["mean"]) + 16, "mean %.4f, p = %.5f" % (cut["with_copy"]["mean"], cut["with_copy"]["p_one_sided"]), size=13.5, fill=INK2, style="italic")
+    return svg.render()
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     check = "--check" in argv
