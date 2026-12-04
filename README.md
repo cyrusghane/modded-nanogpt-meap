@@ -69,16 +69,22 @@ More in [`results/notes/noise.md`](results/notes/noise.md).
 | [`results/runs/`](results/runs) | console logs for every run in the figures (17 full training runs on H100s) |
 | [`results/offline/`](results/offline) | the offline reports behind the lookup estimate |
 | [`results/summarize.py`](results/summarize.py) | recomputes every number above from those logs |
+| [`results/notes/`](results/notes) | a short write-up of each experiment, and one on noise |
+| [`results/tables/`](results/tables) | the numbers as CSV (GitHub renders them as tables) |
+| [`results/plots/`](results/plots) | the supporting plots, drawn by `results/plots.py` |
+| [`results/tests/`](results/tests) | tests that pin every number above to the logs |
 | [`results/figure.html`](results/figure.html) | the interactive figures (download it and open it in a browser) |
 
 ## Check the numbers
 
 ```
-python3 results/summarize.py
+python3 results/summarize.py   # print every number, straight from the logs
+make -C results test           # the tests that pin them down
+make -C results check          # the summary, tables and plots are current
 ```
 
-It needs only the standard library.
-It reads the logs, prints each table, and rewrites `results/summary.json`.
+Everything runs on the standard library (no installs).
+The two `make` targets also run on every push.
 
 ## Caveats
 
