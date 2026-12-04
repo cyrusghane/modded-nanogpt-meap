@@ -18,6 +18,11 @@ class Results(unittest.TestCase):
         self.assertAlmostEqual(rate["millinats_per_step"], 0.131, places=3)
         self.assertAlmostEqual(rate["steps_per_millinat"], 7.6, places=1)
 
+    def test_upstream_runs_spread_by_about_two_millinats(self):
+        rate = self.s["exchange_rate"]
+        self.assertAlmostEqual(rate["sd_1375_millinats"], 2.5, delta=0.1)
+        self.assertAlmostEqual(rate["sd_1390_millinats"], 2.0, delta=0.1)
+
     def test_masking_loses_in_every_pair(self):
         m = self.s["masking"]
         gains = [p["gain_millinats"] for p in m["pairs"]]

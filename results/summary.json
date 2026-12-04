@@ -4,6 +4,8 @@
   "n_1375": 10,
   "mean_1390": 3.27894,
   "n_1390": 5,
+  "sd_1375_millinats": 2.507965089,
+  "sd_1390_millinats": 1.971801207,
   "millinats_per_step": 0.131333333,
   "steps_per_millinat": 7.614213198
  },

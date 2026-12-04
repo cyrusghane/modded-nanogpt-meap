@@ -104,6 +104,7 @@ def exchange_rate():
     a, b = groups["baseline-1375"], groups["baseline-1390"]
     per_step = mn(mean(a) - mean(b)) / 15
     return {"mean_1375": mean(a), "n_1375": len(a), "mean_1390": mean(b), "n_1390": len(b),
+            "sd_1375_millinats": mn(sd(a)), "sd_1390_millinats": mn(sd(b)),
             "millinats_per_step": per_step, "steps_per_millinat": 1 / per_step}
 
 
@@ -277,6 +278,7 @@ def report(s):
     print("What a step is worth (upstream record logs, same stack)")
     print("  1,375 steps: %.5f (n=%d)   1,390 steps: %.5f (n=%d)" % (rate["mean_1375"], rate["n_1375"], rate["mean_1390"], rate["n_1390"]))
     print("  %.3f millinats per step, so 1 millinat is worth %.1f steps" % (per_step, rate["steps_per_millinat"]))
+    print("  those runs are unseeded: their sd is %.1f and %.1f millinats" % (rate["sd_1375_millinats"], rate["sd_1390_millinats"]))
 
     print("\nMasking the input, 15% fading to 0% (same-seed pairs, 1xH100, 1,285 steps)")
     for p in m["pairs"]:
