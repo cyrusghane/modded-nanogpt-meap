@@ -39,6 +39,11 @@ class Tables(unittest.TestCase):
         self.assertEqual(sum(r[0] == "masking" for r in rows), 8)
 
 
+    def test_step_value_lists_all_fifteen_upstream_runs(self):
+        rows = self.read("step_value")[1:]
+        self.assertEqual([sum(r[0] == n for r in rows) for n in ("1375", "1390")], [10, 5])
+
+
 class Plots(unittest.TestCase):
     def test_every_plot_is_current(self):
         self.assertEqual(quiet(P.main, ["--check"]), 0)

@@ -104,7 +104,7 @@ def exchange_rate():
     a, b = groups["baseline-1375"], groups["baseline-1390"]
     per_step = mn(mean(a) - mean(b)) / 15
     return {"mean_1375": mean(a), "n_1375": len(a), "mean_1390": mean(b), "n_1390": len(b),
-            "sd_1375_millinats": mn(sd(a)), "sd_1390_millinats": mn(sd(b)),
+            "sd_1375_millinats": mn(sd(a)), "sd_1390_millinats": mn(sd(b)), "runs_1375": a, "runs_1390": b,
             "millinats_per_step": per_step, "steps_per_millinat": 1 / per_step}
 
 

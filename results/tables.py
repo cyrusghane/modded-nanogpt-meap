@@ -109,6 +109,14 @@ def lookup(s):
     return ["shards_searched", "positions_matched_pct", "gain_millinats", "power_law_fit_millinats", "val_loss"], rows
 
 
+@table("step_value")
+def step_value(s):
+    """Upstream's own baseline runs at two step counts: where the millinats-per-step rate comes from."""
+    rate = s["exchange_rate"]
+    rows = [[steps, fx(v, 4)] for steps, key in ((1375, "runs_1375"), (1390, "runs_1390")) for v in rate[key]]
+    return ["steps", "val_loss"], rows
+
+
 def render(header, rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
