@@ -10,6 +10,11 @@ Everything behind the two figures in the top-level README.
 | `summarize.py` | reads all of the above and recomputes every number |
 | `summary.json` | what `summarize.py` last wrote |
 | `figure.html`, `figure-1.png`, `figure-2.png` | the interactive figures and static renders of them |
+| `tables.py`, `tables/` | the same numbers as CSV files, one table each |
+| `plots.py`, `plots/` | the supporting plots, drawn as SVG |
+| `notes/` | a short write-up of each experiment, and one on noise |
+| `tests/` | tests that pin the numbers to the logs |
+| `Makefile` | `make all` rebuilds everything, `make check` verifies it is current, `make test` runs the tests |
 
 ## A run folder
 
