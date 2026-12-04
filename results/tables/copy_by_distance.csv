@@ -1,0 +1,5 @@
+earlier_copy_is,token_share_pct,gain_millinats,gain_share_pct
+no repeat,42.32,0.000,0.0
+within 768 tokens,52.04,0.395,12.9
+"768 to 2,560 back",4.08,0.258,8.4
+"past 2,560 back",1.56,2.416,78.7

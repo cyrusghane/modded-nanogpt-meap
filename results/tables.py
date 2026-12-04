@@ -77,6 +77,29 @@ def reruns(s):
     return ["step"] + ["difference_millinats_seed_%d" % r["seed"] for r in reps], [[st] + [fx(d[st], 1) for d in drift] for st in steps]
 
 
+@table("copy_runs")
+def copy_runs(s):
+    """The copy rule in every run: the same weights scored without it and with it."""
+    rows = [[r["tag"], r["seed"], r["gpus"], r["steps"], fx(r["model_alone"], 6), fx(r["with_copy"], 6),
+             fx(r["gain_millinats"], 3), r["fit_ms"]] for r in s["copy"]["runs"]]
+    return ["run", "seed", "gpus", "steps", "val_loss_model_alone", "val_loss_with_copy", "gain_millinats", "fit_ms"], rows
+
+
+@table("copy_by_distance")
+def copy_by_distance(s):
+    """Where the copy gain comes from, by how far back the earlier copy sits."""
+    rows = [[d["where"], fx(d["token_share_pct"], 2), fx(d["gain_millinats"], 3), fx(d["gain_share_pct"], 1)] for d in s["copy_table"]["by_distance"]]
+    return ["earlier_copy_is", "token_share_pct", "gain_millinats", "gain_share_pct"], rows
+
+
+@table("copy_by_repeat_length")
+def copy_by_repeat_length(s):
+    """Loss on the token after a repeat, by repeat length: in view, out of view, and out of view with copying."""
+    rows = [[r["len"], fx(r["in_view_model"], 3), fx(r["out_of_view_model"], 3), fx(r["out_of_view_copy"], 3),
+             r["n_in_view"], r["n_out_of_view"]] for r in s["copy_table"]["by_repeat_length"]]
+    return ["repeat_length_tokens", "loss_in_view_model", "loss_out_of_view_model", "loss_out_of_view_copy", "tokens_in_view", "tokens_out_of_view"], rows
+
+
 def render(header, rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")

@@ -1,0 +1,10 @@
+run,seed,gpus,steps,val_loss_model_alone,val_loss_with_copy,gain_millinats,fit_ms
+baseline_p0.0-0.0_seed1_copymix,1,1,1290,3.276373,3.273305,3.069,1381
+baseline_p0.0-0.0_seed2_ext25_copymix,2,1,1275,3.280668,3.277526,3.143,1384
+baseline_p0.0-0.0_seed3_ext25_copymix,3,1,1275,3.280198,3.277032,3.166,1384
+baseline_p0.0-0.0_seed4_copymix,4,1,1285,3.279048,3.275974,3.074,1478
+baseline_p0.0-0.0_seed4_ext25_copymix,4,1,1275,3.279821,3.276674,3.148,1374
+baseline_p0.0-0.0_seed5_ext25_copymix,5,1,1275,3.280316,3.277208,3.107,1366
+baseline_p0.0-0.0_seed6_ext25_copymix,6,1,1275,3.279609,3.276529,3.080,1399
+baseline_p0.0-0.0_seed7_ext25_copymix,7,1,1275,3.281076,3.277956,3.120,1399
+baseline_p0.0-0.0_seed8_ext25_copymix_8gpu,8,8,1275,3.280600,3.277462,3.138,440
