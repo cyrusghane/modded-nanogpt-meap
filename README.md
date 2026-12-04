@@ -1,5 +1,7 @@
 # Masking vs. copying on the nanoGPT speedrun
 
+[![results](https://github.com/cyrusghane/modded-nanogpt-meap/actions/workflows/results.yml/badge.svg)](https://github.com/cyrusghane/modded-nanogpt-meap/actions/workflows/results.yml)
+
 This is my fork of [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt), the nanoGPT speedrun (train a GPT-2-size model to 3.28 validation loss on FineWeb, as fast as possible).
 I tested three changes against the unchanged record.
 The diffusion-style idea I started with made the model worse.
