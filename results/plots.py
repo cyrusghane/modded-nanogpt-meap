@@ -166,6 +166,26 @@ def lookup_scaling(s):
     return svg.render()
 
 
+# ---- plot: rerun_drift
+@plot("rerun_drift")
+def rerun_drift(s):
+    reps = s["masking"]["replicates"]
+    svg = Svg()
+    sx, sy = scale(0, 1285, 64, 600), scale(0, 12, 320, 104)
+    frame(svg, "Two identical runs drift apart, then mostly back together",
+          "Absolute difference in validation loss between two runs of the same code and seed",
+          "Difference (millinats)", "Training step", sx, sy, (0, 1285), (0, 12),
+          [0, 250, 500, 750, 1000, 1285], [0, 3, 6, 9, 12])
+    for r, color in zip(reps, (INK, INK2)):
+        pts = [(sx(st), sy(d)) for st, d in r["diff_by_step"]]
+        svg.path(pts, stroke=color, width=2)
+        for x, y in pts:
+            svg.dot(x, y, r=3.5, fill=color)
+        end = r["diff_by_step"][-1]
+        svg.text(sx(end[0]) + 12, sy(end[1]) + 5, "seed %d: %.1f at the end" % (r["seed"], end[1]), size=14.5, fill=color)
+    return svg.render()
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     check = "--check" in argv
