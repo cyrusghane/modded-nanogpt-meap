@@ -51,6 +51,32 @@ def runs(s):
     return ["group", "run", "seed", "gpus", "steps", "code_commit", "val_loss", "val_loss_with_copy"], rows
 
 
+@table("masking_pairs")
+def masking_pairs(s):
+    """Each masked run against the unchanged run with the same seed."""
+    rows = [[p["seed"], fx(p["baseline"], 4), fx(p["masked"], 4), fx(p["gain_millinats"], 1)] for p in s["masking"]["pairs"]]
+    return ["seed", "val_loss_baseline", "val_loss_masked", "gain_millinats"], rows
+
+
+@table("masking_gap")
+def masking_gap(s):
+    """Masked minus baseline validation loss at every checkpoint, beside the mask ratio at that step."""
+    m = s["masking"]
+    ratio = dict(m["mask_ratio_by_step"])
+    per_seed = [dict(p["gap_by_step"]) for p in m["pairs"]]
+    rows = [[step, fx(100 * ratio[step], 1)] + [fx(g[step], 1) for g in per_seed] + [fx(avg, 1)] for step, avg in m["mean_gap_by_step"]]
+    return ["step", "mask_ratio_pct"] + ["gap_millinats_seed_%d" % p["seed"] for p in m["pairs"]] + ["gap_millinats_mean"], rows
+
+
+@table("reruns")
+def reruns(s):
+    """How far two runs of the same code and seed sit apart at every checkpoint."""
+    reps = s["masking"]["replicates"]
+    steps = [st for st, _ in reps[0]["diff_by_step"]]
+    drift = [dict(r["diff_by_step"]) for r in reps]
+    return ["step"] + ["difference_millinats_seed_%d" % r["seed"] for r in reps], [[st] + [fx(d[st], 1) for d in drift] for st in steps]
+
+
 def render(header, rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
