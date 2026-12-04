@@ -143,6 +143,29 @@ def copy_vs_target(s):
     return svg.render()
 
 
+# ---- plot: lookup_scaling
+@plot("lookup_scaling")
+def lookup_scaling(s):
+    rows, fit = s["lookup"], s["lookup_fit"]
+    svg = Svg()
+    lx = scale(math.log(1), math.log(8), 84, 560)
+    sx, sy = (lambda v: lx(math.log(v))), scale(0, 40, 320, 104)
+    frame(svg, "The lookup gain keeps growing with the text it can search",
+          "Offline estimate on one run. The curve is the fitted power law: %.2f x shards^%.2f" % (fit["scale_millinats"], fit["exponent"]),
+          "Gain on top of copying (millinats)", "Training shards searched (100M tokens each)", sx, sy, (1, 8), (0, 40),
+          [r["shards"] for r in rows], [0, 10, 20, 30, 40])
+    curve = [1 + i * 7 / 60 for i in range(61)]
+    svg.path([(sx(v), sy(fit["scale_millinats"] * v ** fit["exponent"])) for v in curve], stroke=BLUE, width=1.75, stroke_opacity=0.5)
+    for r in rows:
+        svg.dot(sx(r["shards"]), sy(r["gain_millinats"]), r=5, fill="#ffffff", stroke=BLUE, width=2)
+    three = next(r for r in rows if r["shards"] == 3)
+    svg.text(sx(3) - 12, sy(three["gain_millinats"]) - 12, "%.1f" % (round(three["gain_millinats"] * 10 + 1e-9) / 10), size=15, fill=BLUE_INK, weight=600, anchor="end")
+    svg.text(sx(3) - 12, sy(three["gain_millinats"]) - 30, "about what one run reads", size=13.5, fill=INK2, style="italic", anchor="end")
+    last = rows[-1]
+    svg.text(sx(last["shards"]) + 12, sy(last["gain_millinats"]) + 5, "%.1f" % last["gain_millinats"], size=15, fill=BLUE_INK, weight=600)
+    return svg.render()
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     check = "--check" in argv

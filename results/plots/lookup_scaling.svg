@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="'EB Garamond', Georgia, 'Times New Roman', serif">
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="20" y="30" font-size="20" fill="#262320" text-anchor="start" font-weight="600" font-style="normal">The lookup gain keeps growing with the text it can search</text>
+<text x="20" y="52" font-size="14.5" fill="#6b6865" text-anchor="start" font-weight="400" font-style="italic">Offline estimate on one run. The curve is the fitted power law: 8.45 x shards^0.67</text>
+<text x="20" y="84" font-size="14" fill="#262320" text-anchor="start" font-weight="400" font-style="normal">Gain on top of copying (millinats)</text>
+<line x1="84" y1="320" x2="560" y2="320" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="74" y="324.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">0</text>
+<line x1="84" y1="266" x2="560" y2="266" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="74" y="270.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">10</text>
+<line x1="84" y1="212" x2="560" y2="212" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="74" y="216.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">20</text>
+<line x1="84" y1="158" x2="560" y2="158" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="74" y="162.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">30</text>
+<line x1="84" y1="104" x2="560" y2="104" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="74" y="108.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">40</text>
+<line x1="84" y1="320" x2="560" y2="320" stroke="#262320" stroke-width="1"/>
+<line x1="84" y1="320" x2="84" y2="325" stroke="#262320" stroke-width="1"/>
+<text x="84" y="342" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">1</text>
+<line x1="242.7" y1="320" x2="242.7" y2="325" stroke="#262320" stroke-width="1"/>
+<text x="242.7" y="342" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">2</text>
+<line x1="335.5" y1="320" x2="335.5" y2="325" stroke="#262320" stroke-width="1"/>
+<text x="335.5" y="342" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">3</text>
+<line x1="401.3" y1="320" x2="401.3" y2="325" stroke="#262320" stroke-width="1"/>
+<text x="401.3" y="342" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">4</text>
+<line x1="494.1" y1="320" x2="494.1" y2="325" stroke="#262320" stroke-width="1"/>
+<text x="494.1" y="342" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">6</text>
+<line x1="560" y1="320" x2="560" y2="325" stroke="#262320" stroke-width="1"/>
+<text x="560" y="342" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">8</text>
+<text x="322" y="366" font-size="14" fill="#262320" text-anchor="middle" font-weight="400" font-style="normal">Training shards searched (100M tokens each)</text>
+<polyline points="84,274.4 109.3,270.9 132,267.5 152.7,264.2 171.7,261 189.2,257.9 205.5,254.9 220.7,251.9 234.9,249 248.3,246.1 261,243.3 273,240.6 284.4,237.9 295.3,235.2 305.6,232.6 315.6,230 325.1,227.5 334.2,225 343,222.5 351.4,220 359.6,217.6 367.5,215.2 375.1,212.8 382.5,210.5 389.6,208.2 396.5,205.9 403.2,203.6 409.8,201.4 416.1,199.1 422.3,196.9 428.3,194.7 434.2,192.5 439.9,190.4 445.4,188.3 450.9,186.1 456.2,184 461.4,181.9 466.5,179.9 471.4,177.8 476.3,175.8 481.1,173.7 485.7,171.7 490.3,169.7 494.8,167.7 499.2,165.7 503.5,163.8 507.7,161.8 511.9,159.9 516,158 520,156 523.9,154.1 527.8,152.2 531.6,150.3 535.4,148.5 539,146.6 542.7,144.7 546.2,142.9 549.8,141.1 553.2,139.2 556.6,137.4 560,135.6" fill="none" stroke="#257de0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.5"/>
+<circle cx="84" cy="272.1" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="242.7" cy="248.9" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="335.5" cy="228.5" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="401.3" cy="210.6" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="494.1" cy="162.5" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="560" cy="128.8" r="5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="323.5" y="216.5" font-size="15" fill="#1b64be" text-anchor="end" font-weight="600" font-style="normal">17.0</text>
+<text x="323.5" y="198.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="italic">about what one run reads</text>
+<text x="572" y="133.8" font-size="15" fill="#1b64be" text-anchor="start" font-weight="600" font-style="normal">35.4</text>
+</svg>
