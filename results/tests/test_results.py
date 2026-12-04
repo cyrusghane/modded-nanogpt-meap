@@ -104,6 +104,16 @@ class Results(unittest.TestCase):
         self.assertEqual(gains, sorted(gains))
         self.assertAlmostEqual(gains[2], 16.95, places=3)
 
+    def test_lookup_gain_follows_a_power_law(self):
+        fit = self.s["lookup_fit"]
+        self.assertAlmostEqual(fit["exponent"], 0.67, delta=0.02)
+        self.assertGreater(fit["r2_power_law"], 0.98)
+        self.assertGreater(fit["r2_power_law"], fit["r2_log_line"])
+
+    def test_log_line_matches_the_offline_report(self):
+        # The offline report prints its own straight-line fit: 0.008782 nats per doubling.
+        self.assertAlmostEqual(self.s["lookup_fit"]["per_doubling_millinats"], 8.78, delta=0.02)
+
     def test_summary_json_is_current(self):
         with open(os.path.join(S.HERE, "summary.json")) as f:
             self.assertEqual(f.read(), S.dumps(self.s))

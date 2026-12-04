@@ -223,14 +223,36 @@ def lookup():
     return rows
 
 
+def lookup_fit(rows):
+    """How the gain grows with shards searched: a power law (a straight line in log-log) against a
+    straight line in log2(shards). Both r2 values are computed on the gains themselves."""
+    xs = [math.log(r["shards"]) for r in rows]
+    gs = [r["gain_millinats"] for r in rows]
+
+    def line(x, y):
+        mx, my = mean(x), mean(y)
+        slope = sum((a - mx) * (c - my) for a, c in zip(x, y)) / sum((a - mx) ** 2 for a in x)
+        return my - slope * mx, slope
+
+    def r2(pred):
+        return 1 - sum((g - q) ** 2 for g, q in zip(gs, pred)) / sum((g - mean(gs)) ** 2 for g in gs)
+
+    log_scale, exponent = line(xs, [math.log(g) for g in gs])
+    intercept, slope = line(xs, gs)
+    return {"scale_millinats": math.exp(log_scale), "exponent": exponent,
+            "r2_power_law": r2([math.exp(log_scale + exponent * x) for x in xs]),
+            "per_doubling_millinats": slope * math.log(2), "r2_log_line": r2([intercept + slope * x for x in xs])}
+
+
 def build():
     """Every number, as one nested dict."""
     runs = copy_runs()
     gains = [r["gain_millinats"] for r in runs]
+    look = lookup()
     return {"exchange_rate": exchange_rate(), "masking": masking(),
             "copy": {"runs": runs, "mean_gain_millinats": mean(gains), "sd_gain_millinats": sd(gains),
                      "shorter_run_test": shorter_run_test(runs)},
-            "copy_table": copy_table(), "lookup": lookup()}
+            "copy_table": copy_table(), "lookup": look, "lookup_fit": lookup_fit(look)}
 
 
 def tidy(obj, digits=9):
@@ -299,6 +321,9 @@ def report(s):
     print("\nLooking up training text (offline estimate, on top of the copy gain)")
     for r in look:
         print("  %d shard%s: %+.3f millinats   %.1f%% of positions matched" % (r["shards"], "" if r["shards"] == 1 else "s", r["gain_millinats"], r["positions_matched_pct"]))
+    fit = s["lookup_fit"]
+    print("  power law: gain = %.2f x shards^%.2f (r2 %.4f)" % (fit["scale_millinats"], fit["exponent"], fit["r2_power_law"]))
+    print("  straight line in log2(shards): %.2f millinats per doubling (r2 %.4f)" % (fit["per_doubling_millinats"], fit["r2_log_line"]))
 
 
 def main(argv=None):

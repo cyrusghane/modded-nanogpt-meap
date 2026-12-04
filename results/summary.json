@@ -525,5 +525,12 @@
    "gain_millinats": 35.405,
    "val_loss": 3.237656
   }
- ]
+ ],
+ "lookup_fit": {
+  "scale_millinats": 8.445640293,
+  "exponent": 0.671841817,
+  "r2_power_law": 0.990476842,
+  "per_doubling_millinats": 8.781857374,
+  "r2_log_line": 0.920438471
+ }
 }
