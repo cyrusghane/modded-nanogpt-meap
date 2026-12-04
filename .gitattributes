@@ -1,0 +1,7 @@
+# Run logs and generated files are data, not source: keep them out of the language bar and collapsed in diffs.
+results/runs/** linguist-generated
+results/offline/** linguist-generated
+results/summary.json linguist-generated
+results/tables/*.csv linguist-generated
+results/plots/*.svg linguist-generated
+results/figure.html linguist-generated
