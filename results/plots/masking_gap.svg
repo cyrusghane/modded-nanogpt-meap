@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="'EB Garamond', Georgia, 'Times New Roman', serif">
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="20" y="30" font-size="20" fill="#262320" text-anchor="start" font-weight="600" font-style="normal">The gap shrinks as the mask fades, and never closes</text>
+<text x="20" y="52" font-size="14.5" fill="#6b6865" text-anchor="start" font-weight="400" font-style="italic">Validation loss of each masked run minus its same-seed unchanged run, at every checkpoint</text>
+<text x="20" y="84" font-size="14" fill="#262320" text-anchor="start" font-weight="400" font-style="normal">Masked minus unchanged (millinats)</text>
+<line x1="64" y1="300" x2="640" y2="300" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="54" y="304.5" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">0</text>
+<line x1="64" y1="255.5" x2="640" y2="255.5" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="54" y="260" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">25</text>
+<line x1="64" y1="210.9" x2="640" y2="210.9" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="54" y="215.4" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">50</text>
+<line x1="64" y1="166.4" x2="640" y2="166.4" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="54" y="170.9" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">75</text>
+<line x1="64" y1="121.8" x2="640" y2="121.8" stroke="#cdc9c3" stroke-width="1.5" stroke-dasharray="0.01 6" stroke-linecap="round"/>
+<text x="54" y="126.3" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">100</text>
+<line x1="64" y1="300" x2="640" y2="300" stroke="#262320" stroke-width="1"/>
+<line x1="64" y1="300" x2="64" y2="305" stroke="#262320" stroke-width="1"/>
+<text x="64" y="322" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">0</text>
+<line x1="176.1" y1="300" x2="176.1" y2="305" stroke="#262320" stroke-width="1"/>
+<text x="176.1" y="322" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">250</text>
+<line x1="288.1" y1="300" x2="288.1" y2="305" stroke="#262320" stroke-width="1"/>
+<text x="288.1" y="322" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">500</text>
+<line x1="400.2" y1="300" x2="400.2" y2="305" stroke="#262320" stroke-width="1"/>
+<text x="400.2" y="322" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">750</text>
+<line x1="512.2" y1="300" x2="512.2" y2="305" stroke="#262320" stroke-width="1"/>
+<text x="512.2" y="322" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">1000</text>
+<line x1="640" y1="300" x2="640" y2="305" stroke="#262320" stroke-width="1"/>
+<text x="640" y="322" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="normal">1285</text>
+<text x="352" y="346" font-size="14" fill="#262320" text-anchor="middle" font-weight="400" font-style="normal">Training step</text>
+<polyline points="176.1,122.4 288.1,215 400.2,257.8 512.2,267.4 624.3,273.1 640,274.7" fill="none" stroke="#ec4647" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.5"/>
+<polyline points="176.1,169.9 288.1,267.2 400.2,249.6 512.2,261.5 624.3,271.5 640,272.6" fill="none" stroke="#ec4647" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.5"/>
+<polyline points="176.1,227.1 288.1,250.8 400.2,252.2 512.2,267.2 624.3,273.1 640,273.8" fill="none" stroke="#ec4647" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.5"/>
+<polyline points="176.1,173.1 288.1,244.3 400.2,253.2 512.2,265.4 624.3,272.6 640,273.7" fill="none" stroke="#ec4647" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="176.1" cy="173.1" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="288.1" cy="244.3" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="400.2" cy="253.2" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="512.2" cy="265.4" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="624.3" cy="272.6" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="640" cy="273.7" r="4" fill="#ec4647" stroke="#ffffff" stroke-width="1.5"/>
+<text x="186.1" y="177.1" font-size="15" fill="#c93334" text-anchor="start" font-weight="600" font-style="normal">71.2</text>
+<text x="650" y="278.7" font-size="15" fill="#c93334" text-anchor="start" font-weight="600" font-style="normal">14.8</text>
+<text x="297.1" y="136.1" font-size="13.5" fill="#6b6865" text-anchor="start" font-weight="400" font-style="italic">thin lines: the three seeds</text>
+<text x="297.1" y="154.1" font-size="13.5" fill="#6b6865" text-anchor="start" font-weight="400" font-style="italic">thick line: their mean</text>
+<polygon points="64,398 64,364 640,398" fill="#ec4647" fill-opacity="0.2"/>
+<line x1="64" y1="398" x2="640" y2="398" stroke="#cdc9c3" stroke-width="1"/>
+<text x="54" y="373" font-size="13.5" fill="#6b6865" text-anchor="end" font-weight="400" font-style="normal">15%</text>
+<text x="650" y="399" font-size="13.5" fill="#6b6865" text-anchor="start" font-weight="400" font-style="normal">0%</text>
+<text x="352" y="420" font-size="13.5" fill="#6b6865" text-anchor="middle" font-weight="400" font-style="italic">share of input tokens hidden, over the same steps</text>
+</svg>
