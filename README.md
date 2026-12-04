@@ -40,6 +40,15 @@ Cut 15 steps and the model alone averages 3.2803, on the wrong side.
 With the copy rule the same six runs average 3.2772 (p = 0.00002), so the copy rule pays for the shorter run.
 More in [`results/notes/copy.md`](results/notes/copy.md).
 
+## How the lookup scales
+
+![Lookup gain against shards searched, with a power-law fit](results/plots/lookup_scaling.svg)
+
+Searching more training text keeps helping: the gain grows roughly as shards^0.67.
+A run reads ~3 shards, which is where the 17 millinats comes from.
+This is offline arithmetic on one run's saved losses, so treat it as an estimate (I'd want it on the clock before believing it).
+More in [`results/notes/lookup.md`](results/notes/lookup.md).
+
 ## Where things are
 
 | Where | What |
