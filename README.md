@@ -23,6 +23,14 @@ Two identical runs differ by ~2 millinats, so anything inside that band could be
 The model already learns to copy by itself, as long as the earlier passage sits inside its 2,560-token attention window.
 Past that it gets no help, and that is where my copy rule earns its keep: 1.6% of tokens carry ~80% of the gain (!).
 
+## The mask, step by step
+
+![Masked minus unchanged validation loss at every checkpoint](results/plots/masking_gap.svg)
+
+The gap starts at ~71 millinats and falls as the mask ratio falls.
+It is still 14.8 with the mask fully off, so the model never makes back what it lost early (at least not in a run that sees each token about once).
+More in [`results/notes/masking.md`](results/notes/masking.md).
+
 ## Where things are
 
 | Where | What |
