@@ -14,6 +14,7 @@ import math
 import os
 import re
 import sys
+from statistics import NormalDist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(HERE, "runs")
@@ -54,6 +55,13 @@ def t_upper(t, df, n=200000):
         w = 1 if i in (0, n) else (4 if i % 2 else 2)
         s += w * c * (1 + x * x / df) ** (-(df + 1) / 2)
     return s * h / 3
+
+
+def pairs_needed(effect, sd_diff, alpha=0.05, power=0.8):
+    """Same-seed pairs needed to detect a difference of `effect` (two-sided), by the normal approximation.
+    It undercounts a little when the answer is only a handful of pairs."""
+    z = NormalDist().inv_cdf
+    return math.ceil(((z(1 - alpha / 2) + z(power)) * sd_diff / effect) ** 2)
 
 
 def curve(log):
@@ -126,7 +134,8 @@ def masking():
     return {"pairs": pairs, "mean_gain_millinats": mean(gains), "sd_gain_millinats": sd(gains),
             "replicates": replicates, "single_run_sd_millinats": run_sd,
             "paired_difference_sd_millinats": run_sd * math.sqrt(2), "mean_gap_by_step": gap,
-            "mask_ratio_by_step": [(s, MASK_START * (1 - min(1.0, s / max(steps)))) for s in steps]}
+            "mask_ratio_by_step": [(s, MASK_START * (1 - min(1.0, s / max(steps)))) for s in steps],
+            "pairs_needed": [{"effect_millinats": e, "pairs": pairs_needed(e, run_sd * math.sqrt(2))} for e in (1, 2, 3, 5)]}
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -261,6 +270,8 @@ def report(s):
         print("  seed %d: %.4f vs %.4f   differ by %.1f millinats" % (r["seed"], r["first"], r["second"], r["diff_millinats"]))
         print("    at each checkpoint: " + "   ".join("%d: %.1f" % (st, d) for st, d in r["diff_by_step"]))
     print("  single-run sd %.2f, so a difference between two runs has sd %.2f" % (m["single_run_sd_millinats"], m["paired_difference_sd_millinats"]))
+    print("  same-seed pairs needed to detect a training-side effect (two-sided 5%, 80% power, normal approximation):")
+    print("    " + "   ".join("%d millinat%s: %d" % (n["effect_millinats"], "" if n["effect_millinats"] == 1 else "s", n["pairs"]) for n in m["pairs_needed"]))
 
     print("\nCopying within a document (scored on the same weights as its baseline)")
     for r in runs:

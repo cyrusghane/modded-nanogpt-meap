@@ -235,6 +235,24 @@
     1285,
     0.0
    ]
+  ],
+  "pairs_needed": [
+   {
+    "effect_millinats": 1,
+    "pairs": 36
+   },
+   {
+    "effect_millinats": 2,
+    "pairs": 9
+   },
+   {
+    "effect_millinats": 3,
+    "pairs": 4
+   },
+   {
+    "effect_millinats": 5,
+    "pairs": 2
+   }
   ]
  },
  "copy": {

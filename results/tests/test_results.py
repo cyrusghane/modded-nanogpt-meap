@@ -53,6 +53,10 @@ class Results(unittest.TestCase):
             self.assertAlmostEqual(r["diff_by_step"][-1][1], r["diff_millinats"], places=9)
             self.assertGreater(max(d for _, d in r["diff_by_step"]), 3.0)
 
+    def test_small_training_side_effects_need_many_pairs(self):
+        need = {n["effect_millinats"]: n["pairs"] for n in self.s["masking"]["pairs_needed"]}
+        self.assertEqual(need, {1: 36, 2: 9, 3: 4, 5: 2})
+
     def test_copying_gains_in_all_nine_runs(self):
         runs = self.s["copy"]["runs"]
         self.assertEqual(len(runs), 9)

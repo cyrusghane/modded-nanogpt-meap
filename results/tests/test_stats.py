@@ -41,6 +41,15 @@ class StudentTail(unittest.TestCase):
         self.assertTrue(0 < p < 1e-4)
 
 
+class PairsNeeded(unittest.TestCase):
+    def test_textbook_case(self):
+        # Two-sided 5%, 80% power, effect of one sd: (1.96 + 0.84)^2 = 7.85, so 8.
+        self.assertEqual(S.pairs_needed(1.0, 1.0), 8)
+
+    def test_halving_the_effect_quadruples_the_pairs(self):
+        self.assertAlmostEqual(S.pairs_needed(0.5, 1.0) / S.pairs_needed(1.0, 1.0), 4, delta=0.1)
+
+
 class Tidy(unittest.TestCase):
     def test_rounds_nested_floats(self):
         out = S.tidy({"a": 0.1 + 0.2, "b": [(1, 2.00000000004)], "c": "text", "d": 3})
