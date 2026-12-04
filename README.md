@@ -31,6 +31,15 @@ The gap starts at ~71 millinats and falls as the mask ratio falls.
 It is still 14.8 with the mask fully off, so the model never makes back what it lost early (at least not in a run that sees each token about once).
 More in [`results/notes/masking.md`](results/notes/masking.md).
 
+## What 3 millinats buys
+
+![Six runs at 1,275 steps, scored without and with the copy rule](results/plots/copy_vs_target.svg)
+
+A record has to show a mean validation loss under 3.28 (at p < 0.01).
+Cut 15 steps and the model alone averages 3.2803, on the wrong side.
+With the copy rule the same six runs average 3.2772 (p = 0.00002), so the copy rule pays for the shorter run.
+More in [`results/notes/copy.md`](results/notes/copy.md).
+
 ## Where things are
 
 | Where | What |
