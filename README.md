@@ -49,6 +49,16 @@ A run reads ~3 shards, which is where the 17 millinats comes from.
 This is offline arithmetic on one run's saved losses, so treat it as an estimate (I'd want it on the clock before believing it).
 More in [`results/notes/lookup.md`](results/notes/lookup.md).
 
+## How much is noise
+
+![Difference between two runs of the same code and seed](results/plots/rerun_drift.svg)
+
+Two runs with the same code and seed start identical and still drift apart (the GPU kernels aren't deterministic).
+At the end they differ by 0.2 and 3.0 millinats, which puts the sd of a difference between two runs at ~2.1.
+A training-side idea worth 2 millinats would need ~9 same-seed pairs to detect.
+That is the appeal of the copy rule: both of its scores come from one run, so this noise cancels.
+More in [`results/notes/noise.md`](results/notes/noise.md).
+
 ## Where things are
 
 | Where | What |
